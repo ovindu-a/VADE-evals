@@ -811,6 +811,42 @@ holds the CPU-only re-analyses (`--out_dir` for new inputs, never the committed 
 **DBM's anomaly (Z1) is not the 518cf31 cache bug** -- DBM never shares a cache across position
 specs; P1 decides it.
 
+## X4: LLaVA-1.5-7B (a Vicuna / Llama-2 LM), scripts/run_x4_llava.sh
+
+`methods/adapters/llava.py`, registered for `llava-1.5` / `llava-v1.5` `-hf` ids only (1.6/NeXT tile
+with anyres; OneVision's LM is Qwen2):
+- **Text stack:** `model.model.language_model.{layers,norm}`; `model.lm_head` untied and bias-free;
+  32x32 heads of 128 (7B).
+- **Image tokens:** CLIP ViT-L/14-336 gives 576 tokens in a 24x24 raster grid (CLS dropped,
+  `vision_feature_select_strategy="default"`, asserted). VADE's 336px canvas is the native size, so
+  there is no resize, no tiling and no processor kwargs, and each token covers exactly 14 canvas px.
+- **Image block:** the processor expands `<image>` into 576 copies, with no wrapper tokens.
+- **BOS:** the chat template (`USER: <image>\n{q} ASSISTANT: {prefill}`) does NOT write BOS.
+  `_add_special` adds the tokenizer's only when the rendered text lacks it, and `_check_bos` asserts
+  exactly one. `circuit_common.text_prompt` calls the adapter's `_add_special` if it has one, so
+  LLaVA's text-entity runs get the same single BOS; adapters without it tokenize exactly as before.
+- **Assistant header:** `assistant_start_col` finds `ASSISTANT:` as the largest column whose
+  decoded suffix starts with it. SentencePiece splits the word over several tokens.
+- `shares_object_grid = False`.
+
+The launcher mirrors X3's, plus what X3 taught:
+- `--n_rows_ceiling 128`;
+- `--own_golds` routers at 16 countries;
+- `X4_PATCH/X4_BLOCKS/X4_ROUTER_PATCH/X4_ROUTER_BLOCKS` overrides, so a hand-picked window is
+  recorded in the command;
+- `X4_SCORING`;
+- no `--out` with `--positions_list` in smoke;
+- a `crossmodal` step (X1 on LLaVA's consensus movers: heads in >= 3 of the 4 flags top-8s);
+- `VADE_PROMPT_STYLE=what_is` (`X4_PROMPT_STYLE`) plus a prompt gate in `gate`. On images, LLaVA answers
+  the default controlled wording with the country NAME (X9). `attribute_switch_sweep.PROMPT_STYLES`
+  holds the candidates, and `methods/prompt_style_check.py` measures them. The env var is read at
+  import and sets `question()`, `PREFILL` and `circuit_common.text_question`; when it is unset, every
+  prompt is byte-identical to before (`tests/test_prompt_styles.py`). Only styles with one prefill
+  and a paraphrase can be selected.
+
+Tests: `tests/test_llava_adapter.py`. Its real-processor tests skip unless `llava-hf/llava-1.5-7b-hf`
+is cached.
+
 ## X3: Idefics3-8B-Llama3 (a Llama-3.1 LM), scripts/run_x3_idefics3.sh
 
 `methods/adapters/idefics3.py` (registered for any `*idefics3*` id): text stack
