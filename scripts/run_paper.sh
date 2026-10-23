@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Paper experiments (PAPER_RUNBOOK.md X-numbers), one log per step.
 #
-#   Batch 2 (X2b, X3, X2 cross-question rerun):
+#   Batch 3 (X4, LLaVA-1.5-7B):
+#   bash scripts/run_paper.sh smoke3                 # X4's smoke on the real model (downloads it)
+#   GPU=a100 bash scripts/run_paper.sh b3_lane1      # X4: scripts/run_x4_llava.sh all
+#
+#   Batch 2 (X2b, X3, X2 cross-question rerun; ran 2026-10-19, RUN_REPORT_PAPER_BATCH2.md):
 #   bash scripts/run_paper.sh smoke2                 # every batch-2 step at tiny size (X3's downloads the model)
 #   GPU=a100 bash scripts/run_paper.sh b2_lane1      # X3: Idefics3 (scripts/run_x3_idefics3.sh all)
 #   GPU=a100 bash scripts/run_paper.sh b2_lane2      # X2b brands, then the brands cross rerun
@@ -224,6 +228,14 @@ x2b_entity() {  # x2b_entity <entity> <movers> <sweep items> <trace items>
 x2b_brands() { heads; x2b_entity brands "$BH" 24 128; }
 x2b_celeb() { heads; x2b_entity celebrities "$CN" 16 84; }
 
+x4() {  # X4 has its own launcher (logs logs/paper/x4_*); GPU and X4_* overrides pass through
+  bash scripts/run_x4_llava.sh all
+}
+
+smoke3() {
+  bash scripts/run_x4_llava.sh smoke
+}
+
 x3() {  # X3 has its own launcher (logs logs/paper/x3_*); GPU passes through
   bash scripts/run_x3_idefics3.sh all
 }
@@ -266,10 +278,11 @@ smoke() {
       --out_dir $S/x2_severed
 }
 
-[ $# -eq 0 ] && { sed -n 2,19p "$0"; exit 1; }
+[ $# -eq 0 ] && { sed -n 2,23p "$0"; exit 1; }
 for step in "$@"; do
   case $step in
     # Batch 2 (PAPER_RUNBOOK.md section 2): one model chain per lane.
+    b3_lane1) x4 ;;
     b2_lane1) x3 ;;
     b2_lane2) x2b_brands; x2r_cross_brands ;;
     b2_lane3) x2b_celeb; x2r_cross_celeb ;;
@@ -278,7 +291,7 @@ for step in "$@"; do
     b1_lane2|lane2) x2_swap_brands; x2_cross_brands; x2_severed_brands ;;
     b1_lane3|lane3) x2_swap_celeb_b; x2_cross_celeb; x2_severed_celeb; x1 ;;
     smoke|smoke2|x1|x2_swap_brands|x2_swap_celeb_a|x2_swap_celeb_b|x2_cross_brands|x2_cross_celeb|x2_severed_brands|x2_severed_celeb|x2_score) $step ;;
-    x2r_cross_brands|x2r_cross_celeb|x2b_brands|x2b_celeb|x3) $step ;;
+    x2r_cross_brands|x2r_cross_celeb|x2b_brands|x2b_celeb|x3|x4|smoke3) $step ;;
     *) echo "unknown step: $step"; exit 1 ;;
   esac
 done
