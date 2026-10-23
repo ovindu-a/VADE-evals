@@ -30,12 +30,184 @@ answer position, not enriched at the subject.
     non-Qwen models; `methods/vade_accuracy_sweep.py --processor_kwargs` (runs VADE's sweep unmodified). `tests/test_idefics3_adapter.py`
     (26 tests) passed off-pod on CPU torch 2.13 / transformers 5.16 with the real tokenizer, but
     without the 8B weights.
-  - [ ] **X3** is queued in batch 2, lane 1 (PAPER_RUNBOOK.md §3, `scripts/run_x3_idefics3.sh`): accuracy gate,
-    prune, pipeline on flags + brands, within-model overlap, relative depth, routers (flags) and
-    `head_severed`. Every window and head list comes from Idefics3's own runs via
-    `methods/circuit_windows.py`.
+  - [x] ~~**X3** on Idefics3 (2026-10-19, RUN_REPORT_PAPER_BATCH2.md §4)~~:
+    - **Movers:** a six-head consensus (16.9, 16.11, 16.18, 22.20, 24.1, 24.3) is shared across
+      the five top-8s (p = 0.0005). The read is DISTRIBUTED over blocks 16-24: no window of ≤3
+      blocks exceeds 4.7%, against Qwen's 21-23.
+    - **Routers** exist and are redundant (all 192 heads needed for the shuffled-donor
+      confirmation). They sit at blocks 12-17, depth 0.38-0.50, BEFORE the movers; on Qwen the
+      two overlap.
+    - **MLP lookup replicates on flags:** freezing MLPs 23-31 at base gives 0-4%, and freezing
+      them @other writes that other country's value (63-79%). Brands is weak throughout.
+    - **The 8-head install is weaker** (17-74% vs ~90% on Qwen).
+  - [ ] **[P0]** X3's windows were CHOSEN BY HAND (mover patch 16 / blocks 16-24, router 12 /
+    12-17). Both automatic rules misfired on noisy 32-row ceilings. Reviewers will ask, so:
+    rerun stage 1 at n=128 (`--n_rows`) and make the plateau rules robust (smoothing, or a
+    minimum run length), then check they reproduce the hand-picked windows.
+  - [ ] **[P1]** Fix `run_x3_idefics3.sh smoke`: it passes `--out` together with
+    `--positions_list` to ceiling_sweep. Document `--own_golds` (the pod's batch-2 change) in
+    CLAUDE.md.
+  - [ ] **[P0] X4: LLaVA-1.5-7B** (queued as batch 3, PAPER_RUNBOOK.md §3,
+    `scripts/run_x4_llava.sh`). It is the reference VLM of the papers this work is positioned
+    against, and a second non-Qwen language model (Vicuna / Llama-2). The run covers movers, routers,
+    the MLP lookup, and X1's crossmodal swap on LLaVA's own consensus movers. Built in from X3:
+    - n=128 stage-1 curves;
+    - `--own_golds` routers;
+    - recorded window overrides;
+    - the smoke bug fixed.
+
+    The adapter is `methods/adapters/llava.py`, with `tests/test_llava_adapter.py`: all 19 tests pass
+    off-pod, including the 6 against the real tokenizer and processor (2026-10-21, no weights). The
+    7B weights have never been loaded.
+  - [x] ~~**X8: first LLaVA window search on molab**~~ (2026-10-23; notebook
+    `notebooks/x8_llava_window.py` on the `molab` branch, run as `nb_oCxqTU2wvQwisbjXTb8qpr`).
+    Setup: flags capital and language, 64 rows, unpruned tuples, text scoring. LLaVA's source accuracy
+    on these rows is 39.1% (capital) and 65.6% (language).
+    - **Stage 1 (residual swap):**
+      - the image swap holds its full value through layer 16, then falls over layers 17-21;
+      - the last-token swap rises over layers 18-25;
+      - they cross around blocks 18-21;
+      - the rule's handoff is 17-24 for capital (depth 0.53-0.78) and 14-26 for language. Language's
+        patch layer of 14 is a one-row dip; its plateau really runs to 16.
+    - **Stage 2 (all heads of a window installed at the last token, first-token transfer):**
+      - **No compact window.** The best ≤3-block window carries only part of the transfer:
+        | | best ≤3-block window | 17-24 | 17-26 | 17-31 (full coverage = image patch) |
+        |---|---|---|---|---|
+        | capital | 19-21: 12.7% | 46.0% | 57.1% | 76.2% |
+        | language | 18-20: 39.7% | — | — (14-26: 84.5%) | 94.8% |
+      - The full-coverage identity check passed on both.
+    - **Reading:** like Idefics3 and unlike Qwen (21-23), LLaVA's image→text read is distributed. It
+      starts around block 17, and blocks 25-31 still add about 20 points for capital: the entity keeps
+      arriving late.
+    - **Consequence for X4:** set `X4_BLOCKS` to a wide window (e.g. 17-26) for head_trace rather than
+      expecting the ≤3-block rule to find one. Repeat at 128 rows on pruned tuples to confirm.
+  - [x] ~~**X9: LLaVA logit-lens top-20 at the last prompt column**~~ (2026-10-23; notebook
+    `notebooks/x9_llava_toptokens.py`, molab `nb_qCPZaox8HiqHevKKP3GmeS`). X7's `toptokens` phase
+    (`mlp_lookup.py --phase toptokens --write_blocks 14..31`) on 8 flags x 4 questions, image vs
+    country named in text, using the CONTROLLED prompts (`... of this country. ASSISTANT: Answer:`).
+    - **On image prompts, LLaVA answers the country NAME to every question.** The 32 image rows give
+      9 distinct answers ('Japan', 'Brazil', ...). The text-named prompts answer the asked value
+      (Mexico City, MXN, Spanish, +254, ...), with one miss (Kenya / language -> 'Kenya').
+    - **Lens, image:**
+      - layers 16-18 hold noise;
+      - the country name enters the top-20 at L19-21 and is rank 1 from about L20-26 (Japan rank 1 at
+        L20; Egypt rank 4 at L22, rank 1 from L26);
+      - question words ('capital', 'Capital', 'currency') appear at L22-24;
+      - the asked value climbs from about L22 and peaks at L26-30: rank 1-2 for Tokyo L28, J(PY) L30,
+        Japanese L28, Arab(ic) L26-28, C(airo) L32 rank 3;
+      - it then loses to the name at the final layer.
+    - **Lens, text:**
+      - the name is rank 1 from L20-22;
+      - question words appear earlier (L18);
+      - the value reaches rank 1 at L28-32 (Japanese L28, C(airo) L30, E(GP) L32) and wins.
+    - **Reading:** the entity arrives at the last column at L19-21. That matches X8's handoff (blocks
+      18-21) and dates the read independently of patching. The value lookup happens late (L22-30),
+      as on Qwen's MLPs 23-26 (scaled: 0.72-0.94 of depth vs 0.82-0.96). With an image, the name stays
+      the strongest token and the model just names the country.
+    - ~~**Consequence for X4:** the controlled `Answer:` prompts are invalid on LLaVA images.~~
+      **Fixed (2026-10-23).**
+      - `attribute_switch_sweep.PROMPT_STYLES` and `methods/prompt_style_check.py` were measured on
+        all 84 flags on molab (X9 part B, `nb_QKxnszVdjcDx2jHtCmbwR1`). Image accuracy / name answers,
+        capital / currency / language / calling:
+        | style | image | text |
+        |---|---|---|
+        | default | 1/55, 0/51, 1/50, 0/55 | 79-95% |
+        | **what_is** | 52/0, 40/1, 52/0, 37/0 | 76-95% |
+        | answer_is | 23/35, 18/27, 29/24, 0/46 | 83-96% |
+        | field_prefill | 56/0, 42/0, 61/0, 46/0 | 83-98% |
+        | no_instruction | 56, 46, 67, 46 (not aligned) | 85-99% |
+      - **Chose `what_is`:** "What is the {field} of this country?" with the same `Answer:` prefill.
+        It keeps Qwen's design: the field appears only in the question, there is one differing column
+        per attribute pair, and the paraphrase arm aligns. `field_prefill` is about 5 points better,
+        but its prefill differs per attribute, which would put the field next to the answer and
+        change what the routers see.
+      - It is selected by `VADE_PROMPT_STYLE`; unset reproduces every earlier prompt (tested).
+        `run_x4_llava.sh` exports it (`X4_PROMPT_STYLE`), and `gate` now includes a prompt gate.
+      - **Re-checked with X9 under `what_is`** (`nb_K93aMdmYyukBbHWj2royvG`): image prompts answer
+        Tokyo, JPY, Japanese, +81, Brasilia, ... The name still arrives at L19-21; the asked value
+        overtakes it around L28 and is lens top-1 from L29 to 32.
+    - Write-share tables are dominated by 'other'. LLaVA splits values into single-letter first
+      tokens ('C', 'E', 'J'), so the class shares are noisy. MLPs 28-30 promote
+      same-attribute-other-country tokens at 11-23% on image prompts, probably those letters.
+  - [x] ~~**X10: once the entity is in the residual, do the MLPs write the value alone? (molab pilot)**~~
+    (2026-10-23; `methods/attn_cutoff.py`, `notebooks/x10_attn_cutoff.py`, molab
+    `nb_91y6DUATxjKP2rJn9R5CzG`).
+    - **Setup:**
+      - 16 flags × 4 attributes; prompt styles: default for Qwen and InternVL, `what_is` for LLaVA;
+      - scored on rows the clean model gets right: Qwen 60/64, InternVL 41/64, LLaVA 33/64;
+      - from block L on, the answer position is cut off at the last prompt token AND every generated
+        token, so the whole answer must come from that position's own residual;
+      - arms:
+        - `attn_self`: attend only to itself; tested equal to a real attention mask;
+        - `attn_zero`: the attention output is removed;
+        - `mlp_zero`: control, the MLP output is removed instead.
+    - **Answer kept, % correct:**
+      | cut from | Qwen self / zero / mlp | InternVL self / zero / mlp | LLaVA self / zero / mlp |
+      |---|---|---|---|
+      | ≤ L16 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / ≤3 / ≤9 |
+      | L18 | 0 / 0 / 0 | 0 / 0 / 2 | 0 / 30 / 9 |
+      | L20 | 5 / 3 / 0 | 2 / 0 / 7 | 0 / 58 / 9 |
+      | L22 | 50 / 13 / 0 | 71 / 15 / 12 | 0 / 79 / 21 |
+      | L24 | **82** / 65 / **2** | **88** / 51 / **24** | 0 / 79 / 33 |
+      | L26 | 88 / 80 / 43 | 95 / 42 / 63 | 6 / 82 / 46 |
+      | L28 | — | — | 30 / 91 / 58 |
+      | L30 | — | — | 70 / 94 / 85 |
+    - **Logit lens** (median rank of the asked value at the answer position):
+      - with attention cut, the value still climbs to rank 1 and tracks the clean curve:
+        - Qwen, `attn_self@24`: 563 → 879 → 10 → 2 → 1 over L24-28 (clean: 563 → 50 → 6 → 2 → 1);
+        - InternVL, `attn_self@22`: 1262 → 57 → 2 → 1;
+        - LLaVA, `attn_zero@22`: 20 → 9 → … → 2, matching clean;
+      - with the MLPs removed, the value stalls at rank 5-6 (Qwen `mlp_zero@24`, InternVL
+        `mlp_zero@24`).
+    - **Reading:**
+      - **Qwen and InternVL (the same Qwen2.5-7B language model):** the answer position needs to read
+        other positions only up to about block 22-23, the mover blocks 21-23. From L24 the value is
+        written from the residual alone: 82-88% correct with attention cut, vs 2-24% with the MLPs
+        cut. This is the "move, then look up in the MLPs" split, shown directly.
+      - **LLaVA:** attention can go from about L20-22 (`attn_zero`: 58% at L20, 79% at L22), just
+        after the name arrives (L19-21, X9). Removing its MLPs hurts less (21-58% kept), so the lookup
+        is more spread out, as X8 also suggested.
+    - **Caveat on `attn_self` for LLaVA:** it fails until L28. Forcing all attention weight onto the
+      position itself is off-distribution for Llama-2, which normally parks most weight on an
+      attention sink. `attn_zero` is the valid arm there. Both arms remove all information from
+      other positions, so the better of the two is a lower bound on what the residual suffices for.
+    - **Follow-ups:**
+      - a sink-preserving arm (attend to the first token + itself);
+      - 84 flags at step 1 around L18-26;
+      - brands / celebrities;
+      - Qwen's lens never shows the English NAME at median rank ≤ 10 at the answer position, unlike
+        InternVL (L25) and LLaVA (L23).
+        - **Checked, 2026-10-23:** re-read X7's saved top-20 tokens (8 flags × 4 questions).
+        - **Chinese is part of the picture, but it hides no earlier arrival.**
+          - L20-22 are 61-83% CJK tokens. These are noise: generic words such as 官方网站 "official
+            website", 发展前景 "development prospects", 换句话 "in other words", and 快三, a lottery
+            game.
+          - At L23-26 the Chinese tokens turn semantic. They name the answer TYPE with
+            Chinese-default prototypes: 英语/汉语/普通话/中文 (English / Chinese / Mandarin), 首都/京城
+            (capital), 北京/华盛顿/拉萨 (Beijing / Washington / Lhasa), 人民币 (RMB), 本国 ("this
+            country").
+          - The country names also appear in Chinese: 墨西哥, 巴西, 西班牙, 德国, 印度, 埃及, 日本.
+        - **Timing** (image prompts, 32 per layer; name in the top-20 in English / Chinese / either):
+          | layer | English | Chinese | either | English name, median full-vocab rank |
+          |---|---|---|---|---|
+          | L23 | 0 | 0 | 0 | 11,800 |
+          | L24 | 4 | 6 | 7 | 1,626 |
+          | L25 | 11 | 17 | 20 | 85 |
+          | L26 | 16 | 13 | 19 | 23 |
+          | L28 | 20 | 5 | 21 | 12 |
+
+          Text prompts are similar (L28: English 25/32, median rank 8).
+        - **Reading:**
+          - the name arrives at L24-25, right after the movers (21-23);
+          - it shows up in Chinese first, peaking at L25, then switches to English;
+          - it STAYS through L28, ranked behind the asked value.
+        - **Why X10 said "never":** its threshold, a median English rank of 10 or better at one layer,
+          is a near miss. Qwen's median reaches 12 at L28, against 1 for LLaVA. It also ignored the
+          Chinese form. This agrees with the "Synthetic model" session's X7 table (median rank 11,800
+          → 1,627 → 85 → 23 → 13 over L23-28), which was computed from the same data.
   - [ ] **[P1]** Brands routers on Idefics3. This is now possible, since X2b's per-entity prompts
-    have landed, but it is not in batch 2: X3's `routers` step is flags-only.
+    have landed, but it is not in batch 2: X3's `routers` step is flags-only. Needs `--own_golds`
+    (Idefics3 answers in lowercase).
   - [ ] **[P2]** VADE `object_location.json` override for Idefics3's 13 × 13 grid. Only needed for
     object-set experiments (E11-style ring / side / seq positions); X3 uses `full_image` and
     `last_token` only.
@@ -53,26 +225,42 @@ answer position, not enriched at the subject.
     - **Category attributes** (industry, occupation) barely move with the movers (0-14%), like
       the animals traits in P14. Occupation's `full_image` at L19 is also only 5.5%, so its
       information may leave the image earlier.
-  - [ ] **[P0] X2r** (queued in batch 2, PAPER_RUNBOOK.md §3): the cross-question test on these
-    entities is WEAKER than on flags and not yet trustworthy. A by-hand own-answer rescore of
-    X2's rows on the entity facts gave same question 39-61% and another question 6-38%, against
-    flags' 81% / 65%. Three confounds:
-    - it used each entity's top-8, not common10 (which installs much better);
-    - stored-label scoring;
-    - n of only 18-31 per cell.
-
-    X2r reruns `head_cross --gold own --q1_attributes <entity facts>` with common10, at n=256
-    (brands) and n=128 (celebrities), matched + step0, plus the top-8 for comparison.
-  - [ ] **X2b** (queued in batch 2, PAPER_RUNBOOK.md §3): routers (attribute-switch sweep →
-    `attr_head_trace`), composition and text contrast (+ crossmodal). Code landed 2026-10-19:
-    - per-entity controlled prompts (`attribute_switch_sweep.ENTITY_SPECS`);
-    - own-answer golds;
-    - `--entity` on every script;
-    - `head_cross` skips AIRBUS/industry;
-    - offline tests in `tests/test_x2b_entities.py`.
-
-    The trace window comes from the sweep by a fixed rule (`attribute_switch_report.py --window`,
-    which reproduces flags' 15 / 15-22).
+  - [x] ~~**X2r**, cross-question with common10 and own golds (2026-10-19,
+    RUN_REPORT_PAPER_BATCH2.md §3.5)~~:
+    - **Same question:** 70-86% (flags 81%).
+    - **Another question:** 37-47%, and the shift (−21 to −34) survives step0.
+    - **The shift depends on WHAT the donor was asked** (split by donor question, from the rows):
+      - donor asked another entity fact (nationality ↔ native_language): 62-77% ≈ same, NO shift;
+      - donor asked a year: 44-58%;
+      - donor asked a category (industry, occupation): 16-34%, with the base answer kept 59-77%.
+    - **B's answer to Q2 is 0% in every cell**, so the heads never carry the donor's extracted
+      answer.
+    - **Reading:** the movers carry entity identity, not attribute content, but how much entity
+      they carry is gated by the TYPE of question. Category questions recruit little entity
+      through these heads, consistent with category attributes taking another route (P14, X2).
+      Flags' four attributes are all entity facts, which is why flags showed no such gating.
+  - [ ] **[P1]** Gating follow-up: (a) the same per-donor-question split on flags (R11 rows, all
+    entity facts, so the prediction is flat); (b) the mover heads' norm / name-rank write under
+    category vs fact donor questions (head_vocab_projection on brands / celebrities by question).
+  - [x] ~~**X2b**, routers, composition and text contrast on brands / celebrities (2026-10-19,
+    RUN_REPORT_PAPER_BATCH2.md §3.2-3.4)~~:
+    - **Routers replicate.** The question→last-token crossover falls in blocks 17-19 (flags 17-21),
+      and the window rule gives 15 / 15-22 (= flags) and 16 / 16-22. Five of flags' router8
+      recur in each entity's top-8, and four (21.0, 20.17, 20.18, 19.21) are in all three. BUT the
+      top-8 alone transfers only 16-24%, against flags' 87%: off flags the routing is redundant,
+      and the shuffled-donor confirmation needs all heads.
+    - **Composition does NOT replicate with each entity's own heads:** compose B.A is 0% (brands)
+      and 15.6% (celebrities, partial n=64), against flags' 78.8%. The whole window still
+      composes, at 82-88%. Confound: the movers arm used each entity's top-8, which installs
+      only 25-42%.
+    - **Text contrast:** image and text runs share 7-8 of their top-10 heads. The entity arrives
+      at the SAME depth when shown or named (L_e 12-13 in both). Freezing the readout 22-27
+      kills the transfer in both conditions.
+    - **Crossmodal:** cross ≈ same on both entities (modality-invariant payload, as X1), but at
+      30-47% transfer. Same confound: the entity top-8, not common10.
+  - [ ] **[P0]** Rerun X2b's compose and crossmodal with `--movers common10` (and router top-16).
+    The two negative / weak X2b results used the weak entity top-8 movers, while common10
+    installs at 89-96% on these entities.
 - [ ] **[P1]** Relative-depth (~0.8) claim: Qwen2.5-VL-32B stage 1 (P34, F1). Otherwise weaken the
   claim to "late, block window per model".
 - [ ] **[P1]** 3B two-step handoff: separate windows plus a continuous install for calling_code

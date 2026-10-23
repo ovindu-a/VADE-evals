@@ -29,17 +29,74 @@ If the pod is new, do `GPU_RUNBOOK.md` section 1 (clone both repos side by side 
 cd /workspace/VADE-evals && export HF_HOME=/workspace/hf_home PYTORCH_ALLOC_CONF=expandable_segments:True
 git pull
 python -c "from huggingface_hub import snapshot_download as d; d('HuggingFaceM4/Idefics3-8B-Llama3')"   # ~17 GB, X3
+python -c "from huggingface_hub import snapshot_download as d; d('llava-hf/llava-1.5-7b-hf')"            # ~14 GB, X4
 python -c "import torch, transformers; print(torch.__version__, transformers.__version__, torch.cuda.is_available())"
-python -m pytest -q -rs tests/            # expect 0 failures and 0 skips (Idefics3 tokenizer now cached)
+python -m pytest -q -rs tests/            # expect 0 failures and 0 skips (both tokenizers now cached)
 ```
 
-Off-pod (2026-10-19, CPU, torch 2.14.1, transformers 5.16.1): 465 passed, 8 skipped (the 8 Idefics3
-real-tokenizer tests, which need the download above). If any test fails on the pod, stop and report it
+Off-pod (2026-10-21, CPU, torch 2.14.1, transformers 5.16.1, with LLaVA's tokenizer/processor files
+cached but no weights): 487 passed, 8 skipped. The skips are the Idefics3 real-tokenizer tests, which need
+the download above. If any test fails on the pod, stop and report it
 verbatim. A failure in `test_idefics3_adapter.py` blocks X3, one in `test_x2b_entities.py` blocks
-X2b, and one in `test_head_cross.py` blocks the X2 rerun. The other lanes may still run.
+X2b, one in `test_head_cross.py` blocks the X2 rerun, and one in `test_llava_adapter.py` blocks X4.
+The other lanes may still run.
+
+**X4's six real-processor tests passed off-pod** (2026-10-21, real tokenizer and processor, no weights).
+They check:
+- the chat template and that it writes no BOS, with exactly one added;
+- 576 contiguous image tokens;
+- `tokenize_template` / `encode_image` matching `build_inputs`;
+- an unresampled 336 px canvas;
+- the assistant-header and phrase columns;
+- the controlled router prompts differing in exactly one column (each field word is one Llama-2 token);
+- the `entities.build_batch` path.
+
+VADE's unmodified accuracy-sweep call was also checked: one BOS and 576 image tokens per row. On the pod
+the six must still show as PASSED, not skipped.
 
 
-## 2. Batch 2 (next): X2b, X3 and the X2 cross-question rerun
+## 2. Batch 3 (next): X4, LLaVA-1.5-7B
+
+| ID | Experiment | PAPER_TODO item | Steps | Lane |
+|---|---|---|---|---|
+| X4 | LLaVA-1.5-7B: movers, routers, MLP lookup, plus X1's crossmodal swap | §0 non-Qwen model | `x4` (= `scripts/run_x4_llava.sh all`) | 1 |
+
+X4 is one dependent chain: gate → prep → pipeline → overlap → depth → routers → severed → crossmodal.
+It is a single lane. Running it beside anything else is fine memory-wise: Idefics3, a model of the same
+size, peaked at roughly 25-35 GB alone in batch 2.
+
+**Steps:**
+
+```bash
+tmux new -s paper3
+cd /workspace/VADE-evals && export HF_HOME=/workspace/hf_home PYTORCH_ALLOC_CONF=expandable_segments:True
+python -m pytest -q -rs tests/test_llava_adapter.py tests/test_prompt_styles.py   # 20 + 4 passed, 0 skipped
+bash scripts/run_paper.sh smoke3                         # every X4 stage at tiny size on the real model
+GPU=a100 bash scripts/run_paper.sh b3_lane1              # X4 in full
+```
+
+If you need to stop partway, each X4 stage can be rerun alone:
+`GPU=a100 bash scripts/run_x4_llava.sh <step>`, where step is gate, prep, pipeline, overlap, depth,
+routers, severed or crossmodal.
+
+**If an automatic window misfires** (as both did on X3), do NOT run the stage by hand. Rerun it through
+the launcher with the override variables, so the choice is in the command line and the log:
+
+```bash
+X4_PATCH=<layer> X4_BLOCKS="<b1> <b2> ..." GPU=a100 bash scripts/run_x4_llava.sh pipeline
+X4_ROUTER_PATCH=<layer> X4_ROUTER_BLOCKS="<b1> ..." GPU=a100 bash scripts/run_x4_llava.sh routers
+```
+
+Before overriding, the user must approve the window. Report both the rule's choice and the override.
+
+**Time is not estimated.** Expect about X3's (stage 1 about 40 min, stages 2-3 about 80 min, routers about
+90 min, severed about 30 min). Add about 3× for stage 1 at n=128 rows, and about 2× for the router sweep at 16
+countries.
+
+## 2a. Batch 2 (X2b, X3, X2 cross-question rerun): done 2026-10-19, RUN_REPORT_PAPER_BATCH2.md
+
+Kept for reference.
+
 
 | ID | Experiment | PAPER_TODO item | Steps | Lane |
 |---|---|---|---|---|
@@ -566,9 +623,133 @@ flags attribute whose trace was voided by self-check 4:
 | movers found but the MLP freeze leaves transfer intact | the lookup sits elsewhere in this model |
 | no router crossover (warnings) | the controlled prompts do not elicit a routed read here |
 
+### X4. LLaVA-1.5-7B: the circuit, and the cross-modal swap, on the reference VLM
+
+**Question.** Do the three stages appear on LLaVA-1.5, the model most prior work uses?
+- movers carrying the entity;
+- routers carrying the asked attribute;
+- a late last-token MLP lookup;
+
+Does X1's result hold there too: are mover outputs from a text-named run interchangeable with those from
+an image run? Cohen et al. and Venhoff et al. report that LLaVA resolves an image's entity too late to
+reuse its language model's recall circuit, so a later or weaker circuit here is itself a finding. Closes
+PAPER_TODO §0's non-Qwen item, with X3.
+
+**Model facts the code relies on** (transformers 5.16; the offline tests assert them):
+- **Language model:** Vicuna-7B (Llama-2), 32 blocks × 32 heads × 128, RMSNorm, untied bias-free
+  `lm_head`, causal 1-D RoPE.
+- **Image tokens:** CLIP ViT-L/14 at 336 px gives 576 image tokens in a 24 × 24 raster grid with the CLS
+  token dropped. VADE's canvas is 336 × 336, the native size, so there is no resize and no tiling. Each
+  token covers exactly 14 canvas px.
+- **No processor kwargs:** the accuracy sweep runs VADE's script unmodified through
+  `methods/vade_accuracy_sweep.py`.
+- **Position sets:** `shares_object_grid = False`, so only `full_image` and `last_token` are valid.
+- **BOS:** the chat template (`USER: <image>\n{question} ASSISTANT: {prefill}`) does not write BOS. The
+  adapter adds exactly one, and so does `circuit_common.text_prompt` for the text-entity runs.
+- **Controlled prompts (`VADE_PROMPT_STYLE=what_is`, set by the launcher):** on images, LLaVA answers
+  the Qwen wording (`... Report the capital of this country.` + `Answer:`) with the country NAME. X9
+  measured 0-1% accuracy, with 50-55% of answers being the name. The routers and crossmodal steps
+  therefore ask `... What is the capital of this country?` with the same `Answer:` prefill:
+  - image accuracy over 84 flags is 52 / 40 / 52 / 37% (capital / currency / language / calling code),
+    with 0-1% name answers;
+  - text accuracy is 76-95%;
+  - each attribute pair still differs in exactly one token, and so does the paraphrase arm;
+  - in the logit lens, the asked value is top-1 from layer 29.
+
+  `field_prefill` (`The capital of this country is`) scored about 5 points higher, but its prefill
+  differs per attribute, so it cannot be selected. `X4_PROMPT_STYLE=default` restores the Qwen wording
+  for comparison. Steps that use VADE's own templates (pipeline, severed) are unaffected.
+
+**What differs from X3's launcher, on purpose:**
+- stage-1 curves at n=128 rows (`X4_N_CEIL`);
+- the router sweep at 16 countries (`X4_N_ROUTER_COUNTRIES`);
+- `--own_golds` on every router step;
+- window overrides through `X4_PATCH` / `X4_BLOCKS` / `X4_ROUTER_PATCH` / `X4_ROUTER_BLOCKS`;
+- `X4_SCORING=text` if flags' pipeline scoring guard fails on casing;
+- the controlled-prompt style (`X4_PROMPT_STYLE`, default `what_is`), checked by a prompt gate in `gate`;
+- a final `crossmodal` step: X1 on flags, using LLaVA's own consensus movers (heads in ≥ 3 of the 4 flags
+  top-8s, or `X4_MOVERS`). It never uses Qwen's common10.
+
+**Self-checks** (report each as pass/fail with the number):
+
+0. `tests/test_llava_adapter.py`: 19 passed, 0 skipped, on the pod.
+1. Gate: `GATE PASSED` (flags capital, flags language and brands hq_country each ≥ 50%), with the three
+   accuracies. If it fails, X4 stops; report the table. That is a result: LLaVA's recognition is too
+   weak for this design.
+1b. Prompt gate: `PROMPT GATE PASSED`. Every attribute's image accuracy is ≥ 25% under the chosen style,
+   ≤ 10% of answers name the country, and the prompts are aligned. Quote the printed line. If it fails,
+   rerun `methods/prompt_style_check.py` with all styles, report its table, and stop before routers.
+2. Pruning keeps ≥ 64 test cause rows for each traced attribute.
+3. Pipeline: every attribute passes its scoring guard (layer-0 `full_image` ≥ 85% source match). If flags
+   fails on casing, rerun the pipeline with `X4_SCORING=text` and say so.
+4. Pipeline: the automatic window. Report the rule's patch layer and blocks per attribute, and whether
+   phase 1c says `MATCHES` or `diverges, --blocks omits ...`. If a window is clearly off a dip, follow
+   section 2's override procedure; do not run by hand.
+5. Routers: `ROUTER GATE PASSED` (≥ 24 eligible rows); `/self` donor_first ≤ 5%; `circuit_windows router`
+   prints no `WARNING:` (quote any that appear).
+6. Severed: every run prints `identity: bit-exact`.
+7. Crossmodal: X1's self-checks 1-3 and 5 (clean 0% / source 100%; random-10 ≤ 5%; self keeps base ≥ 85%;
+   `resid@0` top-1 ≈ chance). Report the mover list the launcher echoes.
+8. Only new paths under `results/x4_llava/`, `results/image_head_pipeline_llava-1.5-7b-hf/`,
+   `logs/image_head_pipeline_llava-1.5-7b-hf/`, `logs/paper/` and `../VADE/models/llava-1.5-7b-hf/`.
+
+**Outputs:**
+- `results/x4_llava/`: smoke, prompt_style_check, head_overlap, depth.json, switch_*, router_window*.json, attr_heads,
+  severed_args, severed, crossmodal_flags;
+- `results/image_head_pipeline_llava-1.5-7b-hf/`, with a `SUMMARY.md` per entity;
+- `../VADE/models/llava-1.5-7b-hf/`, the accuracy predictions and pruned tuples. These are new files in
+  the VADE tree; package them.
+
+**Report back:**
+- **Accuracy:** the accuracy table.
+- **Pipeline:**
+  - both pipeline `SUMMARY.md` files;
+  - the stage-1 curves, image and last-token, by layer;
+  - the depth table, next to Qwen-7B's flags movers at blocks 21-23 of 28 and Idefics3's 16-24 of 32;
+  - the overlap consensus table.
+- **Routers:** the crossover curves, the window, `attr_head_trace` phases 2-4, and how many router heads
+  overlap the movers.
+- **Severed:** the tables, next to Qwen's E7 / P10 and Idefics3's X3 §4.4.
+- **Crossmodal:** both install tables, and the resid / entity / per-head retrieval rows, next to X1 on
+  Qwen (cross 91.7% = same 91.7%).
+
+**How to read it:**
+
+| result | reading |
+|---|---|
+| compact movers, MLP freeze kills the install, cross ≈ same | the same circuit on LLaVA, modality-invariant payload included |
+| movers later or more spread than on Qwen, weak install | consistent with "too late to recall": LLaVA's entity resolves late |
+| gate fails | LLaVA does not recognize these entities well enough to trace; report, do not lower the bar |
+
 <!-- Template for the next experiment. Copy it, give it the next X-number, add its steps to
 scripts/run_paper.sh (a function per step, plus the case line), add it to section 2's table,
 and put each step in the lane with the fewest generations (dry-run it for the count).
+
+### X10. Attention cut-off at the answer position (molab pilot done; full run not batched yet)
+
+**Question.** Once the entity is in the answer position's residual, do the MLPs write the value from
+that residual alone? `methods/attn_cutoff.py` stops the answer position (the last prompt token and
+every generated token) from reading other positions in blocks >= L, and sweeps L:
+- `attn_self`: attend only to itself;
+- `attn_zero`: the attention output is removed;
+- `mlp_zero`: the control, removing the MLP output instead.
+
+It compares the answer and the logit lens with the clean run.
+
+**Pilot result** (PAPER_TODO X10, 16 flags × 4 attributes): on Qwen2.5-VL-7B and InternVL3-8B the
+answer survives with attention cut from L24 (82-88%) but not with the MLPs cut from L24 (2-24%).
+LLaVA keeps 79% with `attn_zero` from L22.
+
+**Full run, when batched** (one model per command; about 10 min each on an A100 at these sizes):
+
+```bash
+python -m pytest -q tests/test_attn_cutoff.py      # 8 passed, includes the attention-mask equivalence
+python methods/attn_cutoff.py --model_id Qwen/Qwen2.5-VL-7B-Instruct --n_items 84 --layer_step 1
+python methods/attn_cutoff.py --model_id OpenGVLab/InternVL3-8B-hf --n_items 84 --layer_step 1
+VADE_PROMPT_STYLE=what_is python methods/attn_cutoff.py --model_id llava-hf/llava-1.5-7b-hf --n_items 84 --layer_step 1
+```
+
+Outputs go to `results/attn_cutoff/<model slug>/` (`summary.json`, `rows.jsonl`).
 
 ### XN. Title
 
@@ -594,7 +775,7 @@ and put each step in the lane with the fewest generations (dry-run it for the co
 ## 4. Report
 
 When the batch is done, write its report: `RUN_REPORT_PAPER.md` (batch 1, written) or
-`RUN_REPORT_PAPER_BATCH2.md` (batch 2), with:
+`RUN_REPORT_PAPER_BATCH2.md` (batch 2) or `RUN_REPORT_PAPER_BATCH3.md` (batch 3), with:
 - the environment (GPU, torch and transformers versions, commit, MPS on/off);
 - per-step status and wall time (each step's `done in N min` line), and which lane ran it;
 - GPU usage from `logs/paper/gpu_usage.csv`: per-lane memory peaks, mean power, and whether
@@ -607,7 +788,10 @@ Then package for the user, including the gitignored `.pt` files:
 - batch 1: `results/paper/`, `results/text_entity_contrast/flags_crossmodal/`, `logs/paper/`;
 - batch 2: `results/paper/x2b_*`, `results/paper/x2r_*`, `results/paper/smoke2/`, `results/x3_idefics3/`,
   `results/image_head_pipeline_Idefics3-8B-Llama3/`, `logs/image_head_pipeline_Idefics3-8B-Llama3/`,
-  `logs/attr_head_trace/{brands,celebrities}/`, `logs/paper/`, and `../VADE/models/Idefics3-8B-Llama3/`.
+  `logs/attr_head_trace/{brands,celebrities}/`, `logs/paper/`, and `../VADE/models/Idefics3-8B-Llama3/`;
+- batch 3: `results/x4_llava/`, `results/image_head_pipeline_llava-1.5-7b-hf/`,
+  `logs/image_head_pipeline_llava-1.5-7b-hf/`, `logs/attr_head_trace/flags/` (X4's new files only),
+  `logs/paper/x4_*`, and `../VADE/models/llava-1.5-7b-hf/`.
 
 ## 5. Not runnable yet
 
