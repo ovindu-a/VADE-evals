@@ -880,3 +880,45 @@ false}'` makes pruning see the same single tile. It runs VADE's `models/run_accu
 UNMODIFIED: it loads the module by path, swaps its `run_batch` and calls its `main()`. VADE's code
 is never edited from this repo (tests: `tests/test_vade_accuracy_sweep.py`). Offline tests: `tests/test_idefics3_adapter.py`
 (tiny random Idefics3 + the real tokenizer when cached).
+
+## X15: Gemma-3 and Pixtral-12B adapters, notebooks/x15_cross_model_heads.py
+
+`methods/adapters/gemma3.py` (`google/gemma-3-{4b,12b,27b}-it`) and `methods/adapters/pixtral.py`
+(`mistral-community/pixtral-12b`, a LlavaForConditionalGeneration). Both have
+`n_heads * head_dim != hidden_size` (Gemma-3-12B 16 x 256 = 4096 vs 3840; Pixtral 32 x 128 = 4096 vs 5120),
+so **`adapter.head_dim(model)`, never `hidden // n_heads`**, and o_proj's input (the
+`attn_head_output` site, every head patch's z) is `n_heads * head_dim` wide. The base-class default
+reproduces the old value, so Qwen/Llama adapters are unchanged; head_trace / head_window_sweep /
+head_swap_vade use it, the older role-check scripts (head_severed, vrh_ablation, head_vocab_projection,
+circuit_common, mlp_lookup, ...) still compute `hidden // n_heads` and must be switched before they
+run on these models.
+- **Gemma-3 post-sublayer norms.** `h += post_attention_layernorm(attn(...))`, same for the MLP, so the
+  residual contribution is the post-norm tensor: `get_attn_output_module` / `get_mlp_output_module`
+  (new base methods, default = the attention / MLP module) return the norms, and `common/sites.py`'s
+  `attn_output` / `mlp_output` and dla.py's components use them. `get_attn_block` stays the attention
+  module (callers reach `.v_proj`, attention weights). `head_residual_writes` gives exact per-head
+  writes with the post-norm's scale frozen at the full sum; head_trace's phase-1 ranking and phase-1c
+  consistency check use it when an adapter overrides it. RMSNorm gain is `1 + weight` with `.eps`;
+  no final-logit softcap (asserted).
+- **Gemma-3 bidirectional image attention** needs `token_type_ids`, which nothing here passes: the
+  adapter's `prepare_model` installs a forward pre-hook AND wraps `prepare_inputs_for_generation`
+  (the checkpoint's `hybrid` cache builds the mask before forward). Tested against a no-cache
+  full-recompute reference. Consequence: `seq:before` is NOT a null on Gemma. `image_token_id` is
+  `<image_soft_token>` (262144), not `processor.image_token_id` (`<start_of_image>`).
+- **Pixtral row breaks.** 21 x 21 `[IMG]` tokens with `[IMG_BREAK]` after each row: the image block
+  is not contiguous. `common/entities.object_token_positions` accepts exactly that layout (one-token
+  gap per row) and indexes by image-token rank, so flat index = row * 21 + col still.
+- **Computed object boxes.** `ModelAdapter.object_location_override` (default None) lets both
+  adapters supply `entity_ring1` = smallest whole-cell box containing `object_bbox_px`
+  (InternVL3's convention, `adapters/base.containing_box_override`); VADE's own `models.<slug>`
+  entry wins if one exists.
+- `VADE_DEVICE=cpu` (these two adapters only) loads on CPU for smoke runs of the real CLIs on a tiny
+  random checkpoint built with the real processor.
+
+`methods/own_accuracy_prune.py` is VADE's accuracy sweep + prune_tuples rule through
+`adapter.build_inputs` (VADE's scripts are not in the molab bucket), writing VADE's layout under
+`<vade_root>/models/<slug>/`. `head_trace --null_ks K.. --null_draws N` adds block-matched random head
+sets (top-k's per-block counts) to phase 3; `image_head_pipeline` passes them through.
+`methods/x15_summary.py` reduces the pipeline outputs to k90 (smallest top-k install reaching 90% of the
+image swap) with the null at k90. Tests: `tests/test_{gemma3,pixtral}_adapter.py`,
+`tests/test_own_accuracy_prune.py`, `tests/test_x15_summary.py`.

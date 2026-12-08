@@ -1,0 +1,70 @@
+$ /tmp/uv-venv/bin/python methods/attn_cutoff.py --entity celebrities --batch_size 48 --n_items 84 --layer_step 2 --vade_root /tmp/x11/VADE --out_dir /tmp/x11/VADE-evals/results/x11_hold_checks/full/x12_celebrities
+[attn_cutoff] Qwen/Qwen2.5-VL-7B-Instruct: 84 celebrities x 4 attributes; prompt style 'default': 'ted value. Report the country of this person.' + 'Answer:'; arms ['attn_self', 'attn_zero', 'mlp_zero'] -> /tmp/x11/VADE-evals/results/x11_hold_checks/full/x12_celebrities
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/729 [00:00<01:22,  8.80it/s]
+Loading weights:   2%|▏         | 17/729 [00:00<00:12, 58.71it/s]
+Loading weights:   6%|▌         | 41/729 [00:00<00:05, 117.57it/s]
+Loading weights:   9%|▉         | 64/729 [00:00<00:04, 150.13it/s]
+Loading weights:  12%|█▏        | 88/729 [00:00<00:03, 169.21it/s]
+Loading weights:  15%|█▍        | 107/729 [00:00<00:03, 171.01it/s]
+Loading weights:  17%|█▋        | 126/729 [00:00<00:03, 167.24it/s]
+Loading weights:  21%|██        | 150/729 [00:01<00:03, 181.18it/s]
+Loading weights:  24%|██▍       | 174/729 [00:01<00:02, 190.68it/s]
+Loading weights:  27%|██▋       | 198/729 [00:01<00:02, 198.31it/s]
+Loading weights:  30%|███       | 221/729 [00:01<00:02, 204.83it/s]
+Loading weights:  33%|███▎      | 244/729 [00:01<00:02, 205.61it/s]
+Loading weights:  37%|███▋      | 268/729 [00:01<00:02, 189.09it/s]
+Loading weights:  40%|████      | 294/729 [00:01<00:02, 199.43it/s]
+Loading weights:  43%|████▎     | 317/729 [00:01<00:02, 201.78it/s]
+Loading weights:  48%|████▊     | 349/729 [00:01<00:01, 233.28it/s]
+Loading weights:  73%|███████▎  | 533/729 [00:02<00:00, 677.88it/s]
+Loading weights:  98%|█████████▊| 714/729 [00:02<00:00, 996.11it/s]
+Loading weights: 100%|██████████| 729/729 [00:02<00:00, 338.91it/s]
+  clean: accuracy 81.5%, said name 0.0%; lens@last top-1 == first answer token on 252/336 rows
+  clean lens (correct rows): name median rank <= 10 from LNone; asked value median rank 1 from L27
+  attn_self from L0   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    5183  nati 0% occu 0% birt 0% nati 0%
+  attn_self from L2   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   16438  nati 0% occu 0% birt 0% nati 0%
+  attn_self from L4   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   25049  nati 0% occu 0% birt 0% nati 0%
+  attn_self from L6   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   20881  nati 0% occu 0% birt 0% nati 0%
+  attn_self from L8   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   28146  nati 0% occu 0% birt 0% nati 0%
+  attn_self from L10  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    5208  nati 0% occu 0% birt 0% nati 0%
+  attn_self from L12  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    6062  nati 0% occu 0% birt 0% nati 0%
+  attn_self from L14  correct   0.0%  same 1st token   8.4%  said name  0.0%  value rank@final    1651  nati 0% occu 0% birt 0% nati 0%
+  attn_self from L16  correct   0.4%  same 1st token   1.1%  said name  0.0%  value rank@final    1340  nati 1% occu 0% birt 0% nati 0%
+  attn_self from L18  correct   1.1%  same 1st token  20.4%  said name  0.0%  value rank@final     193  nati 0% occu 0% birt 5% nati 0%
+  attn_self from L20  correct  24.8%  same 1st token  44.2%  said name  0.0%  value rank@final       3  nati 54% occu 5% birt 4% nati 37%
+  attn_self from L22  correct  53.3%  same 1st token  73.7%  said name  0.4%  value rank@final       1  nati 97% occu 19% birt 5% nati 90%
+  attn_self from L24  correct  72.3%  same 1st token  92.3%  said name  1.5%  value rank@final       1  nati 99% occu 79% birt 11% nati 89%
+  attn_self from L26  correct  74.5%  same 1st token  95.6%  said name  4.0%  value rank@final       1  nati 99% occu 86% birt 4% nati 94%
+  attn_zero from L0   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   20163  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L2   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   49151  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L4   correct   0.0%  same 1st token   0.4%  said name  0.0%  value rank@final   33061  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L6   correct   0.0%  same 1st token   6.6%  said name  0.0%  value rank@final   35197  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L8   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   20974  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L10  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    5048  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L12  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    3886  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L14  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   12139  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L16  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   11667  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L18  correct   0.7%  same 1st token   3.3%  said name  0.0%  value rank@final    2043  nati 3% occu 0% birt 0% nati 0%
+  attn_zero from L20  correct   0.0%  same 1st token   8.4%  said name  0.0%  value rank@final     186  nati 0% occu 0% birt 0% nati 0%
+  attn_zero from L22  correct   9.9%  same 1st token  13.9%  said name  0.0%  value rank@final      16  nati 13% occu 11% birt 4% nati 10%
+  attn_zero from L24  correct  59.5%  same 1st token  59.9%  said name  0.0%  value rank@final       2  nati 60% occu 38% birt 88% nati 61%
+  attn_zero from L26  correct  74.1%  same 1st token  72.6%  said name  0.0%  value rank@final       1  nati 67% occu 59% birt 96% nati 80%
+  mlp_zero  from L0   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final     108  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L2   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final      77  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L4   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final      92  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L6   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final     136  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L8   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final     123  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L10  correct   0.0%  same 1st token   0.4%  said name  0.0%  value rank@final     158  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L12  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final     298  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L14  correct   0.0%  same 1st token   8.0%  said name  0.0%  value rank@final     174  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L16  correct   0.0%  same 1st token  19.7%  said name  0.0%  value rank@final      45  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L18  correct   0.0%  same 1st token  21.9%  said name  0.0%  value rank@final      13  nati 0% occu 0% birt 0% nati 0%
+  mlp_zero  from L20  correct   5.1%  same 1st token  29.9%  said name  0.0%  value rank@final       4  nati 0% occu 17% birt 0% nati 0%
+  mlp_zero  from L22  correct  10.6%  same 1st token  30.3%  said name  0.0%  value rank@final       3  nati 1% occu 25% birt 0% nati 11%
+  mlp_zero  from L24  correct  24.5%  same 1st token  48.9%  said name  0.0%  value rank@final       2  nati 42% occu 10% birt 0% nati 44%
+  mlp_zero  from L26  correct  54.7%  same 1st token  65.3%  said name  0.0%  value rank@final       2  nati 79% occu 10% birt 45% nati 91%
+wrote /tmp/x11/VADE-evals/results/x11_hold_checks/full/x12_celebrities/summary.json and rows.jsonl
+[exit 0 after 7.1 min]

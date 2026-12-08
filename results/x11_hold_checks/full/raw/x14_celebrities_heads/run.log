@@ -1,0 +1,583 @@
+$ /tmp/uv-venv/bin/python methods/readout_jacobian.py --entity celebrities --attributes nationality occupation native_language --phase all --batch_size 48 --vade_root /tmp/x11/VADE --out_dir /tmp/x11/VADE-evals/results/x11_hold_checks/full/x14_celebrities_heads
+[readout_jacobian] celebrities phase=all site=attn_head_output: 21.1, 21.5, 22.13, 22.15, 22.17, 22.19, 23.3, 23.4, 23.6, 23.17
+  attributes: ['nationality', 'occupation', 'native_language']; fit on 59 train items x templates ['v1', 'v2', 'v3', 'v4'] x 4 probes = 2832 sketch rows
+  -> /tmp/x11/VADE-evals/results/x11_hold_checks/full/x14_celebrities_heads
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/729 [00:00<01:20,  9.03it/s]
+Loading weights:   2%|▏         | 18/729 [00:00<00:10, 65.11it/s]
+Loading weights:   6%|▌         | 42/729 [00:00<00:05, 121.00it/s]
+Loading weights:   9%|▉         | 66/729 [00:00<00:04, 153.71it/s]
+Loading weights:  12%|█▏        | 89/729 [00:00<00:03, 168.72it/s]
+Loading weights:  15%|█▌        | 112/729 [00:00<00:03, 181.17it/s]
+Loading weights:  19%|█▊        | 136/729 [00:00<00:03, 197.20it/s]
+Loading weights:  22%|██▏       | 160/729 [00:00<00:02, 202.89it/s]
+Loading weights:  25%|██▌       | 184/729 [00:01<00:02, 207.13it/s]
+Loading weights:  28%|██▊       | 207/729 [00:01<00:02, 206.85it/s]
+Loading weights:  32%|███▏      | 231/729 [00:01<00:02, 216.19it/s]
+Loading weights:  35%|███▍      | 253/729 [00:01<00:02, 208.51it/s]
+Loading weights:  38%|███▊      | 275/729 [00:01<00:02, 207.29it/s]
+Loading weights:  41%|████      | 296/729 [00:01<00:02, 204.38it/s]
+Loading weights:  43%|████▎     | 317/729 [00:01<00:02, 204.66it/s]
+Loading weights:  49%|████▉     | 359/729 [00:01<00:01, 266.23it/s]
+Loading weights:  77%|███████▋  | 560/729 [00:01<00:00, 772.99it/s]
+Loading weights: 100%|██████████| 729/729 [00:02<00:00, 356.73it/s]
+  2832 probe rows over 59 items; batch 8
+    8/2832
+    16/2832
+    24/2832
+    32/2832
+    40/2832
+    48/2832
+    56/2832
+    64/2832
+    72/2832
+    80/2832
+    88/2832
+    96/2832
+    104/2832
+    112/2832
+    120/2832
+    128/2832
+    136/2832
+    144/2832
+    152/2832
+    160/2832
+    168/2832
+    176/2832
+    184/2832
+    192/2832
+    200/2832
+    208/2832
+    216/2832
+    224/2832
+    232/2832
+    240/2832
+    248/2832
+    256/2832
+    264/2832
+    272/2832
+    280/2832
+    288/2832
+    296/2832
+    304/2832
+    312/2832
+    320/2832
+    328/2832
+    336/2832
+    344/2832
+    352/2832
+    360/2832
+    368/2832
+    376/2832
+    384/2832
+    392/2832
+    400/2832
+    408/2832
+    416/2832
+    424/2832
+    432/2832
+    440/2832
+    448/2832
+    456/2832
+    464/2832
+    472/2832
+    480/2832
+    488/2832
+    496/2832
+    504/2832
+    512/2832
+    520/2832
+    528/2832
+    536/2832
+    544/2832
+    552/2832
+    560/2832
+    568/2832
+    576/2832
+    584/2832
+    592/2832
+    600/2832
+    608/2832
+    616/2832
+    624/2832
+    632/2832
+    640/2832
+    648/2832
+    656/2832
+    664/2832
+    672/2832
+    680/2832
+    688/2832
+    696/2832
+    704/2832
+    712/2832
+    720/2832
+    728/2832
+    736/2832
+    744/2832
+    752/2832
+    760/2832
+    768/2832
+    776/2832
+    784/2832
+    792/2832
+    800/2832
+    808/2832
+    816/2832
+    824/2832
+    832/2832
+    840/2832
+    848/2832
+    856/2832
+    864/2832
+    872/2832
+    880/2832
+    888/2832
+    896/2832
+    904/2832
+    912/2832
+    920/2832
+    928/2832
+    936/2832
+    944/2832
+    952/2832
+    960/2832
+    968/2832
+    976/2832
+    984/2832
+    992/2832
+    1000/2832
+    1008/2832
+    1016/2832
+    1024/2832
+    1032/2832
+    1040/2832
+    1048/2832
+    1056/2832
+    1064/2832
+    1072/2832
+    1080/2832
+    1088/2832
+    1096/2832
+    1104/2832
+    1112/2832
+    1120/2832
+    1128/2832
+    1136/2832
+    1144/2832
+    1152/2832
+    1160/2832
+    1168/2832
+    1176/2832
+    1184/2832
+    1192/2832
+    1200/2832
+    1208/2832
+    1216/2832
+    1224/2832
+    1232/2832
+    1240/2832
+    1248/2832
+    1256/2832
+    1264/2832
+    1272/2832
+    1280/2832
+    1288/2832
+    1296/2832
+    1304/2832
+    1312/2832
+    1320/2832
+    1328/2832
+    1336/2832
+    1344/2832
+    1352/2832
+    1360/2832
+    1368/2832
+    1376/2832
+    1384/2832
+    1392/2832
+    1400/2832
+    1408/2832
+    1416/2832
+    1424/2832
+    1432/2832
+    1440/2832
+    1448/2832
+    1456/2832
+    1464/2832
+    1472/2832
+    1480/2832
+    1488/2832
+    1496/2832
+    1504/2832
+    1512/2832
+    1520/2832
+    1528/2832
+    1536/2832
+    1544/2832
+    1552/2832
+    1560/2832
+    1568/2832
+    1576/2832
+    1584/2832
+    1592/2832
+    1600/2832
+    1608/2832
+    1616/2832
+    1624/2832
+    1632/2832
+    1640/2832
+    1648/2832
+    1656/2832
+    1664/2832
+    1672/2832
+    1680/2832
+    1688/2832
+    1696/2832
+    1704/2832
+    1712/2832
+    1720/2832
+    1728/2832
+    1736/2832
+    1744/2832
+    1752/2832
+    1760/2832
+    1768/2832
+    1776/2832
+    1784/2832
+    1792/2832
+    1800/2832
+    1808/2832
+    1816/2832
+    1824/2832
+    1832/2832
+    1840/2832
+    1848/2832
+    1856/2832
+    1864/2832
+    1872/2832
+    1880/2832
+    1888/2832
+    1896/2832
+    1904/2832
+    1912/2832
+    1920/2832
+    1928/2832
+    1936/2832
+    1944/2832
+    1952/2832
+    1960/2832
+    1968/2832
+    1976/2832
+    1984/2832
+    1992/2832
+    2000/2832
+    2008/2832
+    2016/2832
+    2024/2832
+    2032/2832
+    2040/2832
+    2048/2832
+    2056/2832
+    2064/2832
+    2072/2832
+    2080/2832
+    2088/2832
+    2096/2832
+    2104/2832
+    2112/2832
+    2120/2832
+    2128/2832
+    2136/2832
+    2144/2832
+    2152/2832
+    2160/2832
+    2168/2832
+    2176/2832
+    2184/2832
+    2192/2832
+    2200/2832
+    2208/2832
+    2216/2832
+    2224/2832
+    2232/2832
+    2240/2832
+    2248/2832
+    2256/2832
+    2264/2832
+    2272/2832
+    2280/2832
+    2288/2832
+    2296/2832
+    2304/2832
+    2312/2832
+    2320/2832
+    2328/2832
+    2336/2832
+    2344/2832
+    2352/2832
+    2360/2832
+    2368/2832
+    2376/2832
+    2384/2832
+    2392/2832
+    2400/2832
+    2408/2832
+    2416/2832
+    2424/2832
+    2432/2832
+    2440/2832
+    2448/2832
+    2456/2832
+    2464/2832
+    2472/2832
+    2480/2832
+    2488/2832
+    2496/2832
+    2504/2832
+    2512/2832
+    2520/2832
+    2528/2832
+    2536/2832
+    2544/2832
+    2552/2832
+    2560/2832
+    2568/2832
+    2576/2832
+    2584/2832
+    2592/2832
+    2600/2832
+    2608/2832
+    2616/2832
+    2624/2832
+    2632/2832
+    2640/2832
+    2648/2832
+    2656/2832
+    2664/2832
+    2672/2832
+    2680/2832
+    2688/2832
+    2696/2832
+    2704/2832
+    2712/2832
+    2720/2832
+    2728/2832
+    2736/2832
+    2744/2832
+    2752/2832
+    2760/2832
+    2768/2832
+    2776/2832
+    2784/2832
+    2792/2832
+    2800/2832
+    2808/2832
+    2816/2832
+    2824/2832
+    2832/2832
+  clean first-token accuracy among candidates: nationality 67.4%, occupation 94.9%, native_language 60.6%
+  wrote /tmp/x11/VADE-evals/results/x11_hold_checks/full/x14_celebrities_heads/readout_fit.pt
+
+=== block 21 (d=256) ranks per fold: [{'nationality': 64, 'native_language': 62, 'occupation': 21}, {'nationality': 64, 'native_language': 58, 'occupation': 23}]  [held-out items (2-fold mean)]
+  own-subspace energy held-out vs in-sample (a large gap = the subspace is fitting noise): nationality 0.776/0.857, occupation 0.868/0.900, native_language 0.817/0.890
+  cross-energy r->s = share of r's readout inside s's subspace (chance in brackets):
+      nationality            -- 0.120[0.086] 0.529[0.234]
+       occupation  0.311[0.250]           -- 0.324[0.234]
+    native_language  0.571[0.250] 0.128[0.086]           --
+  shared subspace (k=21) energy: nationality 0.404, native_language 0.514, occupation 0.793
+  reach[readout] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.776   0.311   0.571   sel   1.76
+       occupation    0.120   0.868   0.128   sel   6.99
+    native_language    0.529   0.324   0.817   sel   1.92
+  reach[isolated] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.175   0.018   0.039   sel   6.10
+       occupation    0.010   0.158   0.008   sel  17.71
+    native_language    0.041   0.015   0.152   sel   5.38
+  reach[random] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.246   0.274   0.253   sel   0.93
+       occupation    0.084   0.087   0.086   sel   1.02
+    native_language    0.238   0.236   0.236   sel   1.00
+
+=== block 22 (d=512) ranks per fold: [{'nationality': 64, 'native_language': 55, 'occupation': 19}, {'nationality': 64, 'native_language': 49, 'occupation': 20}]  [held-out items (2-fold mean)]
+  own-subspace energy held-out vs in-sample (a large gap = the subspace is fitting noise): nationality 0.802/0.871, occupation 0.874/0.901, native_language 0.834/0.901
+  cross-energy r->s = share of r's readout inside s's subspace (chance in brackets):
+      nationality            -- 0.095[0.038] 0.533[0.102]
+       occupation  0.234[0.125]           -- 0.206[0.102]
+    native_language  0.618[0.125] 0.091[0.038]           --
+  shared subspace (k=19) energy: nationality 0.455, native_language 0.558, occupation 0.799
+  reach[readout] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.802   0.234   0.618   sel   1.88
+       occupation    0.095   0.874   0.091   sel   9.42
+    native_language    0.533   0.206   0.834   sel   2.26
+  reach[isolated] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.196   0.014   0.029   sel   9.30
+       occupation    0.007   0.331   0.005   sel  53.74
+    native_language    0.023   0.009   0.137   sel   8.49
+  reach[random] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.124   0.124   0.126   sel   1.00
+       occupation    0.038   0.037   0.038   sel   0.99
+    native_language    0.104   0.105   0.104   sel   0.99
+
+=== block 23 (d=512) ranks per fold: [{'nationality': 63, 'native_language': 48, 'occupation': 25}, {'nationality': 57, 'native_language': 42, 'occupation': 27}]  [held-out items (2-fold mean)]
+  own-subspace energy held-out vs in-sample (a large gap = the subspace is fitting noise): nationality 0.824/0.891, occupation 0.863/0.901, native_language 0.842/0.900
+  cross-energy r->s = share of r's readout inside s's subspace (chance in brackets):
+      nationality            -- 0.110[0.051] 0.501[0.088]
+       occupation  0.196[0.117]           -- 0.154[0.088]
+    native_language  0.617[0.117] 0.106[0.051]           --
+  shared subspace (k=25) energy: nationality 0.535, native_language 0.645, occupation 0.767
+  reach[readout] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.824   0.196   0.617   sel   2.03
+       occupation    0.110   0.863   0.106   sel   8.00
+    native_language    0.501   0.154   0.842   sel   2.57
+  reach[isolated] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.215   0.014   0.029   sel   9.98
+       occupation    0.008   0.446   0.006   sel  64.21
+    native_language    0.017   0.007   0.125   sel  10.52
+  reach[random] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.116   0.120   0.118   sel   0.97
+       occupation    0.049   0.050   0.048   sel   1.03
+    native_language    0.087   0.097   0.085   sel   0.92
+
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/729 [00:00<01:20,  9.05it/s]
+Loading weights:   2%|▏         | 16/729 [00:00<00:12, 57.49it/s]
+Loading weights:   6%|▌         | 41/729 [00:00<00:05, 120.52it/s]
+Loading weights:   9%|▉         | 64/729 [00:00<00:04, 153.79it/s]
+Loading weights:  11%|█         | 82/729 [00:00<00:03, 161.82it/s]
+Loading weights:  14%|█▍        | 101/729 [00:00<00:03, 167.46it/s]
+Loading weights:  17%|█▋        | 124/729 [00:00<00:03, 180.16it/s]
+Loading weights:  20%|██        | 148/729 [00:00<00:03, 189.15it/s]
+Loading weights:  23%|██▎       | 170/729 [00:01<00:02, 190.92it/s]
+Loading weights:  27%|██▋       | 196/729 [00:01<00:02, 187.69it/s]
+Loading weights:  30%|███       | 222/729 [00:01<00:02, 198.93it/s]
+Loading weights:  34%|███▎      | 245/729 [00:01<00:02, 206.91it/s]
+Loading weights:  37%|███▋      | 269/729 [00:01<00:02, 211.29it/s]
+Loading weights:  40%|███▉      | 291/729 [00:01<00:02, 207.08it/s]
+Loading weights:  43%|████▎     | 315/729 [00:01<00:02, 205.76it/s]
+Loading weights:  49%|████▉     | 357/729 [00:01<00:01, 263.99it/s]
+Loading weights:  76%|███████▌  | 553/729 [00:01<00:00, 740.50it/s]
+Loading weights: 100%|██████████| 729/729 [00:02<00:00, 348.88it/s]
+[vade_matcher] /tmp/x11/VADE/eval/score.py not found; using methods/common/text_match.py (the same matcher, copied)
+  [nationality] transform gate: M=0 == clean (exact); M=I == full on 100% of rows
+  [nationality] 48 rows
+  [nationality] 96 rows
+  [nationality] 144 rows
+  [nationality] 192 rows
+  [nationality] 240 rows
+  [nationality] 288 rows
+  [nationality] 336 rows
+  [nationality] 360 rows
+  [nationality] 408 rows
+  [nationality] 456 rows
+  [nationality] 504 rows
+  [nationality] 552 rows
+  [nationality] 600 rows
+  [nationality] 648 rows
+  [nationality] 696 rows
+  [nationality] 720 rows
+  [nationality] 768 rows
+  [nationality] 816 rows
+  [nationality] 864 rows
+  [nationality] 912 rows
+  [nationality] 960 rows
+  [nationality] 1008 rows
+  [nationality] 1032 rows
+  [nationality] 1080 rows
+  [nationality] 1128 rows
+  [nationality] 1176 rows
+  [nationality] 1224 rows
+  [nationality] 1242 rows
+  [occupation] transform gate: M=0 == clean (exact); M=I == full on 100% of rows
+  [occupation] 48 rows
+  [occupation] 96 rows
+  [occupation] 144 rows
+  [occupation] 192 rows
+  [occupation] 240 rows
+  [occupation] 288 rows
+  [occupation] 336 rows
+  [occupation] 360 rows
+  [occupation] 408 rows
+  [occupation] 456 rows
+  [occupation] 504 rows
+  [occupation] 552 rows
+  [occupation] 600 rows
+  [occupation] 648 rows
+  [occupation] 690 rows
+  [occupation] 738 rows
+  [occupation] 786 rows
+  [occupation] 834 rows
+  [occupation] 882 rows
+  [occupation] 930 rows
+  [occupation] 948 rows
+  [occupation] 996 rows
+  [occupation] 1044 rows
+  [occupation] 1092 rows
+  [occupation] 1140 rows
+  [occupation] 1188 rows
+  [occupation] 1236 rows
+  [occupation] 1248 rows
+  [native_language] transform gate: M=0 == clean (exact); M=I == full on 100% of rows
+  [native_language] 48 rows
+  [native_language] 96 rows
+  [native_language] 144 rows
+  [native_language] 192 rows
+  [native_language] 240 rows
+  [native_language] 288 rows
+  [native_language] 336 rows
+  [native_language] 360 rows
+  [native_language] 408 rows
+  [native_language] 456 rows
+  [native_language] 504 rows
+  [native_language] 552 rows
+  [native_language] 600 rows
+  [native_language] 648 rows
+  [native_language] 696 rows
+  [native_language] 720 rows
+  [native_language] 768 rows
+  [native_language] 816 rows
+  [native_language] 864 rows
+  [native_language] 912 rows
+  [native_language] 960 rows
+  [native_language] 1008 rows
+  [native_language] 1056 rows
+  [native_language] 1080 rows
+  [native_language] 1128 rows
+  [native_language] 1176 rows
+  [native_language] 1224 rows
+  [native_language] 1272 rows
+  [native_language] 1275 rows
+
+=== target nationality ===
+      arm   cause     iso   final   iso by queried
+    clean    1.9%   87.7%   44.8%   birth_year 73%, native_language 90%, occupation 100%
+     full   61.9%   40.7%   51.3%   birth_year 17%, native_language 5%, occupation 100%
+  readout   57.8%   53.3%   55.6%   birth_year 41%, native_language 19%, occupation 100%
+ isolated    1.9%   85.8%   43.9%   birth_year 67%, native_language 90%, occupation 100%
+   random    1.9%   85.6%   43.8%   birth_year 68%, native_language 89%, occupation 100%
+
+=== target occupation ===
+      arm   cause     iso   final   iso by queried
+    clean    0.0%   69.7%   34.9%   birth_year 59%, nationality 72%, native_language 78%
+     full    0.0%   13.1%    6.5%   birth_year 18%, nationality 11%, native_language 10%
+  readout    0.0%   66.4%   33.2%   birth_year 55%, nationality 72%, native_language 72%
+ isolated    0.0%   70.1%   35.0%   birth_year 59%, nationality 72%, native_language 78%
+   random    0.0%   69.8%   34.9%   birth_year 60%, nationality 73%, native_language 76%
+
+=== target native_language ===
+      arm   cause     iso   final   iso by queried
+    clean    0.8%   79.7%   40.3%   birth_year 68%, nationality 72%, occupation 98%
+     full   85.0%   38.0%   61.5%   birth_year 10%, nationality 5%, occupation 98%
+  readout   82.5%   53.1%   67.8%   birth_year 33%, nationality 29%, occupation 98%
+ isolated    2.5%   77.4%   39.9%   birth_year 61%, nationality 73%, occupation 98%
+   random    3.1%   79.1%   41.1%   birth_year 65%, nationality 74%, occupation 98%
+
+Score each arm with VADE's own scorer (the number of record):
+  python /tmp/x11/VADE/eval/score.py --entity celebrities --attribute all --predictions /tmp/x11/VADE-evals/results/x11_hold_checks/full/x14_celebrities_heads/clean.jsonl
+  python /tmp/x11/VADE/eval/score.py --entity celebrities --attribute all --predictions /tmp/x11/VADE-evals/results/x11_hold_checks/full/x14_celebrities_heads/full.jsonl
+  python /tmp/x11/VADE/eval/score.py --entity celebrities --attribute all --predictions /tmp/x11/VADE-evals/results/x11_hold_checks/full/x14_celebrities_heads/readout.jsonl
+  python /tmp/x11/VADE/eval/score.py --entity celebrities --attribute all --predictions /tmp/x11/VADE-evals/results/x11_hold_checks/full/x14_celebrities_heads/isolated.jsonl
+  python /tmp/x11/VADE/eval/score.py --entity celebrities --attribute all --predictions /tmp/x11/VADE-evals/results/x11_hold_checks/full/x14_celebrities_heads/random.jsonl
+[exit 0 after 11.4 min]

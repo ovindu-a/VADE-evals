@@ -772,6 +772,78 @@ Outputs go to `results/attn_cutoff/<model slug>/` (`summary.json`, `rows.jsonl`)
 **Report back:** what to paste into the report.
 -->
 
+### X11-X14. Hold checks on molab (done 2026-10-29)
+
+**Question.** Do the headline results hold up under the controls reviewers will ask for? The four checks are:
+- mean ablation of the movers, with 10 random draws;
+- the attention cut-off on every entity;
+- the common10 cross-modal swap and composition on brands and celebrities;
+- the head vs MLP editing contrast on celebrities.
+
+**Run:** molab notebook `notebooks/x11_hold_checks.py` (`molab` branch). Press **1. Set up**, then **2. Run**: smoke
+first, then full. A full run takes ~2.5 h on an RTX Pro 6000. New options: `vrh_ablation --ablation zero mean` and
+`attn_cutoff --entity`. `head_cross.vade_matcher` falls back to `common/text_match.py` when `VADE/eval/score.py`
+is absent.
+
+**Outputs:** `results/x11_hold_checks/{SUMMARY.md, full/X11_transcribed.md}`. Raw rows are in the notebook's zip.
+
+### X15. Same role, model-specific sparsity: the head-discovery procedure on Gemma-3, Pixtral, Idefics3
+
+**Question.** Does the rule-based procedure that found Qwen's movers (`methods/image_head_pipeline.py`:
+handoff window from the two ceiling curves, then head_window_sweep, then head_trace) find an
+entity-mover bottleneck on three more language-model families, and how concentrated is it? Closes the
+PAPER_TODO §0 X15 item. Models: `google/gemma-3-12b-it` (Gemma; `gemma-3-4b-it` for smoke),
+`mistral-community/pixtral-12b` (Mistral-Nemo), `HuggingFaceM4/Idefics3-8B-Llama3` (Llama-3.1, rerun by
+rule at n=64 rather than X3's hand-picked 16-24).
+
+**Model facts the code relies on** (transformers 5.16; asserted in the adapters and offline tests):
+- Gemma-3: 896 px SigLIP, 4×4 average pool, 16 × 16 = 256 soft tokens (21 canvas px each), pan-and-scan
+  off; post-attention / post-MLP norms BEFORE the residual add (the `attn_output` / `mlp_output` sites
+  are the post-norms); RMSNorm gain is `1 + weight`; head_dim 256 (12B: 16 × 256 = 4096 ≠ hidden 3840);
+  image tokens attend bidirectionally (the adapter derives `token_type_ids`, in forward and in
+  generate's static-cache path), so `seq:before` is not a null; template writes BOS, the processor's
+  default call doubles it; no final-logit softcap (asserted).
+- Pixtral-12B: 336 px canvas kept at native size, 16 px patches, 21 × 21 = 441 `[IMG]` tokens with an
+  `[IMG_BREAK]` after each row (`[IMG_END]` last), so the image block is 462 tokens and not contiguous;
+  head_dim 128 (32 × 128 = 4096 ≠ hidden 5120); `extra` adds `image_sizes`.
+- Both: `shares_object_grid = False`; `entity_ring1` is COMPUTED as the smallest whole-cell box
+  containing the object (InternVL3's convention; VADE's file wins if it ever has an entry).
+
+**Run (molab):** `notebooks/x15_cross_model_heads.py` on the `molab` branch, RTX Pro 6000. Paste an HF
+token whose account accepted Gemma-3's licence, press **1. Set up** (adapter tests must show 0 skipped),
+then **2. Run** with Gemma-3 4B at smoke size, then the three models at full size. Per model it runs:
+
+```bash
+python methods/ndm/verify_sites.py --model_id M --entity flags --attribute language --layer <L/2> --positions full_image
+python methods/own_accuracy_prune.py --model_id M --entities flags --attributes language capital
+python methods/image_head_pipeline.py --model_id M --entity flags --attributes language capital \
+    --n_layers L --n_heads H --n_rows_ceiling 64 --n_rows 64 --scoring text \
+    --knockout_ks 1 2 3 4 6 8 12 16 24 32 48 64 96 --null_ks 1 2 3 4 6 8 12 16 24 32 48 64 96 --null_draws 3 \
+    --control_k 1 2 4 8 16 --out_root results/x15_cross_model_heads/<slug>/pipeline
+python methods/x15_summary.py
+```
+
+(L × H: Gemma-3-12B 48 × 16, 4B 34 × 8; Pixtral 40 × 32; Idefics3 32 × 32. The notebook reads them
+from each config.) Brands/hq_country is a notebook option for the second entity.
+
+**Self-checks:**
+1. Adapter tests 0 skipped (`tests/test_{gemma3,pixtral,idefics3}_adapter.py`).
+2. `verify_sites`: every site "all checks passed" (the notebook stops the model otherwise).
+3. Stage 1 scoring guard: layer-0 image swap (`source_read`) ≥ 85% on the pruned rows.
+4. head_trace phase 1c: read-back exact, `o_proj` consistency < 5% in the clean run, and with full
+   coverage the identity ~0.
+5. head_trace phase 3 `k=0` reproduces the unhooked row.
+
+**Outputs:** `results/x15_cross_model_heads/<slug>/{summary.json, SUMMARY.md, verify_sites.log,
+accuracy/, pipeline/<entity>/<attribute>/}`, the cross-model table `results/x15_cross_model_heads/SUMMARY.md`,
+and stage logs `logs/image_head_pipeline_<slug>/` (all in the notebook's zip; unzip at the repo root).
+
+**Report back:** per model and attribute: clean accuracy, handoff blocks and depth, chosen window,
+image-swap cause, k90 with the block-matched null at k90 (mean/max) and k90 / all heads, the k90 head
+list; the k-curve for `language`; every warning. Compare with Qwen (21-23 of 28, common10 = 10 heads)
+and X3's hand-picked Idefics3 window (16-24, no ≤3-block window). Role checks (name rank, cross-modal
+swap, mean ablation) are a later step.
+
 ## 4. Report
 
 When the batch is done, write its report: `RUN_REPORT_PAPER.md` (batch 1, written) or

@@ -1,0 +1,54 @@
+$ /tmp/uv-venv/bin/python methods/circuit_compose.py --entity celebrities --movers 21.1,21.5,22.13,22.15,22.17,22.19,23.3,23.4,23.6,23.17 --router_trace results/paper/x2b_attr_trace_celebrities.json --router_k 8 --n_items 32 --arms clean movers routers compose compose_random --batch_size 48 --vade_root /tmp/x11/VADE --out_dir /tmp/x11/VADE-evals/results/x11_hold_checks/full/x13_compose_celebrities
+[circuit_compose] celebrities: 384 rows (32 items x 12 attribute pairs)
+  movers  (10): 21.1, 21.5, 22.13, 22.15, 22.17, 22.19, 23.3, 23.4, 23.6, 23.17
+  routers (8): 19.21, 20.2, 20.17, 20.18, 21.0, 21.17, 21.25, 22.8
+  random movers / routers: 21.11, 21.19, 21.21, 22.1, 22.10, 22.23, 23.7, 23.14, 23.18, 23.21 / 19.3, 19.12, 19.27, 20.25, 21.6, 21.13, 22.2, 22.27
+  window: blocks 19-23 (140 heads), complement 122
+  ~96 forwards + 4 generate calls per batch of 48
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/729 [00:00<01:21,  8.92it/s]
+Loading weights:   2%|▏         | 18/729 [00:00<00:10, 65.14it/s]
+Loading weights:   6%|▌         | 42/729 [00:00<00:05, 120.97it/s]
+Loading weights:   9%|▉         | 66/729 [00:00<00:04, 153.96it/s]
+Loading weights:  12%|█▏        | 89/729 [00:00<00:03, 168.66it/s]
+Loading weights:  16%|█▌        | 113/729 [00:00<00:03, 183.41it/s]
+Loading weights:  19%|█▊        | 136/729 [00:00<00:03, 196.05it/s]
+Loading weights:  22%|██▏       | 159/729 [00:00<00:02, 199.13it/s]
+Loading weights:  25%|██▌       | 184/729 [00:01<00:02, 207.00it/s]
+Loading weights:  28%|██▊       | 207/729 [00:01<00:02, 206.29it/s]
+Loading weights:  31%|███▏      | 228/729 [00:01<00:02, 207.04it/s]
+Loading weights:  34%|███▍      | 249/729 [00:01<00:02, 203.45it/s]
+Loading weights:  37%|███▋      | 270/729 [00:01<00:02, 199.21it/s]
+Loading weights:  40%|████      | 292/729 [00:01<00:02, 199.20it/s]
+Loading weights:  44%|████▎     | 318/729 [00:01<00:01, 206.53it/s]
+Loading weights:  54%|█████▍    | 396/729 [00:01<00:00, 365.20it/s]
+Loading weights:  82%|████████▏ | 599/729 [00:01<00:00, 836.19it/s]
+Loading weights: 100%|██████████| 729/729 [00:02<00:00, 356.94it/s]
+    [check] movers: read-back worst |installed - read| = 0.00e+00
+    [check] routers: read-back worst |installed - read| = 0.00e+00
+    [check] compose: read-back worst |installed - read| = 0.00e+00
+    [check] compose_random: read-back worst |installed - read| = 0.00e+00
+    [check] target_window: read-back worst |installed - read| = 0.00e+00
+    [check] self-install of 140 heads vs clean: max |dlogit| = 0.00e+00
+  48/384
+  96/384
+  144/384
+  192/384
+  240/384
+  288/384
+  336/384
+  384/384
+
+ELIGIBLE rows with four distinct golds: n=114 (all four reference runs give their own answer)
+  arm                       C.X      B.X      C.A      B.A    other
+  clean                 100.0%     0.0%     0.0%     0.0%     0.0%    (circuit predicts C.X)
+  movers                 38.6%    47.4%     0.0%     0.0%    14.0%    (circuit predicts B.X)
+  routers                74.6%     0.0%    21.1%     0.0%     4.4%    (circuit predicts C.A)
+  compose                38.6%    18.4%     6.1%    12.3%    24.6%    (circuit predicts B.A)
+  compose_random         99.1%     0.0%     0.0%     0.0%     0.9%    (circuit predicts C.X)
+  target_window           0.0%     0.0%     0.0%    82.5%    17.5%    (circuit predicts B.A)
+
+wrote /tmp/x11/VADE-evals/results/x11_hold_checks/full/x13_compose_celebrities/summary.json
+[exit 0 after 16.8 min]

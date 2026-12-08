@@ -1,0 +1,70 @@
+$ /tmp/uv-venv/bin/python methods/attn_cutoff.py --entity flags --batch_size 48 --n_items 84 --layer_step 2 --vade_root /tmp/x11/VADE --out_dir /tmp/x11/VADE-evals/results/x11_hold_checks/full/x12_flags
+[attn_cutoff] Qwen/Qwen2.5-VL-7B-Instruct: 84 flags x 4 attributes; prompt style 'default': 'ed value. Report the capital of this country.' + 'Answer:'; arms ['attn_self', 'attn_zero', 'mlp_zero'] -> /tmp/x11/VADE-evals/results/x11_hold_checks/full/x12_flags
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/729 [00:00<01:26,  8.37it/s]
+Loading weights:   2%|▏         | 18/729 [00:00<00:11, 61.24it/s]
+Loading weights:   5%|▌         | 40/729 [00:00<00:06, 110.72it/s]
+Loading weights:   9%|▉         | 64/729 [00:00<00:04, 141.32it/s]
+Loading weights:  12%|█▏        | 88/729 [00:00<00:03, 164.04it/s]
+Loading weights:  15%|█▍        | 106/729 [00:00<00:03, 164.99it/s]
+Loading weights:  17%|█▋        | 125/729 [00:00<00:03, 167.82it/s]
+Loading weights:  20%|██        | 148/729 [00:01<00:03, 174.90it/s]
+Loading weights:  24%|██▎       | 173/729 [00:01<00:02, 187.67it/s]
+Loading weights:  27%|██▋       | 197/729 [00:01<00:02, 194.50it/s]
+Loading weights:  30%|███       | 220/729 [00:01<00:02, 203.10it/s]
+Loading weights:  33%|███▎      | 241/729 [00:01<00:02, 203.58it/s]
+Loading weights:  36%|███▌      | 262/729 [00:01<00:02, 193.28it/s]
+Loading weights:  39%|███▊      | 282/729 [00:01<00:02, 184.24it/s]
+Loading weights:  42%|████▏     | 305/729 [00:01<00:02, 191.23it/s]
+Loading weights:  45%|████▍     | 328/729 [00:01<00:02, 194.65it/s]
+Loading weights:  59%|█████▉    | 431/729 [00:02<00:00, 423.57it/s]
+Loading weights:  85%|████████▌ | 621/729 [00:02<00:00, 838.27it/s]
+Loading weights: 100%|██████████| 729/729 [00:02<00:00, 330.37it/s]
+  clean: accuracy 92.6%, said name 1.8%; lens@last top-1 == first answer token on 252/336 rows
+  clean lens (correct rows): name median rank <= 10 from LNone; asked value median rank 1 from L28
+  attn_self from L0   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    6650  capi 0% curr 0% lang 0% call 0%
+  attn_self from L2   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    7717  capi 0% curr 0% lang 0% call 0%
+  attn_self from L4   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    4825  capi 0% curr 0% lang 0% call 0%
+  attn_self from L6   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   28785  capi 0% curr 0% lang 0% call 0%
+  attn_self from L8   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    8591  capi 0% curr 0% lang 0% call 0%
+  attn_self from L10  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   14982  capi 0% curr 0% lang 0% call 0%
+  attn_self from L12  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    3962  capi 0% curr 0% lang 0% call 0%
+  attn_self from L14  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    5630  capi 0% curr 0% lang 0% call 0%
+  attn_self from L16  correct   0.0%  same 1st token   0.3%  said name  0.0%  value rank@final    4066  capi 0% curr 0% lang 0% call 0%
+  attn_self from L18  correct   0.0%  same 1st token   1.9%  said name  0.0%  value rank@final    1692  capi 0% curr 0% lang 0% call 0%
+  attn_self from L20  correct   2.9%  same 1st token   6.1%  said name  0.3%  value rank@final      28  capi 6% curr 3% lang 3% call 0%
+  attn_self from L22  correct  50.2%  same 1st token  77.5%  said name  3.2%  value rank@final       1  capi 70% curr 37% lang 86% call 8%
+  attn_self from L24  correct  79.4%  same 1st token  92.6%  said name 15.1%  value rank@final       1  capi 95% curr 72% lang 93% call 56%
+  attn_self from L26  correct  89.1%  same 1st token  97.1%  said name 22.5%  value rank@final       1  capi 100% curr 89% lang 95% call 72%
+  attn_zero from L0   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    9270  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L2   correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   29076  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L4   correct   0.0%  same 1st token   1.3%  said name  0.0%  value rank@final   20214  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L6   correct   0.0%  same 1st token   0.3%  said name  0.0%  value rank@final   13009  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L8   correct   0.0%  same 1st token   0.6%  said name  0.0%  value rank@final   12098  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L10  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   26274  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L12  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final    5685  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L14  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   25170  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L16  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   16182  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L18  correct   0.0%  same 1st token   0.0%  said name  0.0%  value rank@final   11982  capi 0% curr 0% lang 0% call 0%
+  attn_zero from L20  correct   1.9%  same 1st token  11.9%  said name  0.0%  value rank@final     486  capi 4% curr 0% lang 0% call 4%
+  attn_zero from L22  correct  15.1%  same 1st token  35.4%  said name  0.6%  value rank@final      22  capi 28% curr 12% lang 7% call 13%
+  attn_zero from L24  correct  66.9%  same 1st token  73.3%  said name  1.6%  value rank@final       1  capi 71% curr 60% lang 58% call 78%
+  attn_zero from L26  correct  79.7%  same 1st token  83.6%  said name  2.3%  value rank@final       1  capi 79% curr 81% lang 68% call 90%
+  mlp_zero  from L0   correct   0.0%  same 1st token   1.3%  said name  0.0%  value rank@final    6715  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L2   correct   0.0%  same 1st token   1.9%  said name  0.0%  value rank@final    1048  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L4   correct   0.0%  same 1st token   0.6%  said name  0.0%  value rank@final    1303  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L6   correct   0.0%  same 1st token   0.3%  said name  0.0%  value rank@final    1360  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L8   correct   0.0%  same 1st token   1.0%  said name  0.0%  value rank@final     807  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L10  correct   0.0%  same 1st token   1.0%  said name  0.0%  value rank@final     927  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L12  correct   0.0%  same 1st token   0.6%  said name  0.0%  value rank@final     970  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L14  correct   0.0%  same 1st token   5.1%  said name  0.0%  value rank@final     509  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L16  correct   0.0%  same 1st token   4.5%  said name  0.0%  value rank@final     167  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L18  correct   0.0%  same 1st token   2.9%  said name  0.6%  value rank@final      68  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L20  correct   0.0%  same 1st token   1.3%  said name  1.3%  value rank@final      19  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L22  correct   0.0%  same 1st token   4.5%  said name  1.3%  value rank@final      13  capi 0% curr 0% lang 0% call 0%
+  mlp_zero  from L24  correct   2.3%  same 1st token  10.0%  said name  6.8%  value rank@final       6  capi 5% curr 0% lang 4% call 0%
+  mlp_zero  from L26  correct  43.7%  same 1st token  61.7%  said name  8.0%  value rank@final       2  capi 44% curr 7% lang 50% call 73%
+wrote /tmp/x11/VADE-evals/results/x11_hold_checks/full/x12_flags/summary.json and rows.jsonl
+[exit 0 after 6.7 min]

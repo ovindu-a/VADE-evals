@@ -224,3 +224,36 @@ reports:
 Same setup as X8: attach an RTX Pro 6000, press **1. Set up**, then **2. Run**. The adapter tests
 must pass first. Output goes to `results/mlp_lookup_llava-1.5-7b-hf/flags/`, and a zip download
 is at the bottom.
+
+## X15: `notebooks/x15_cross_model_heads.py` (the head-discovery procedure on Gemma-3, Pixtral, Idefics3)
+
+**Question.** Does the same rule-based procedure that found Qwen's ten movers find an entity-mover
+bottleneck on Gemma-3 (Gemma LM), Pixtral-12B (Mistral-Nemo LM) and Idefics3-8B (Llama-3.1 LM), and how
+concentrated is it? Per model: `verify_sites` -> `own_accuracy_prune.py` (recognition + pruning) ->
+`image_head_pipeline.py` stages 1-3 with block-matched random heads -> `x15_summary.py`.
+PAPER_RUNBOOK.md §3 X15 has the commands.
+
+**Before the first run:** the code must be on the `molab` branch (push it there), and the HF account
+whose token you paste must have accepted Gemma-3's licence on huggingface.co (Pixtral and Idefics3 are
+not gated).
+
+### Steps
+1. Fork the notebook into the workspace and attach the RTX Pro 6000, as for X5.
+2. Paste the HF token, press **1. Set up**. Self-checks: the adapter tests show **0 skipped** and pass;
+   every model reads `ok` under hub access; the GPU line is not "none".
+3. Choose ONE model (and the attributes; `language` first), then press the five stage buttons in order:
+   **1/5 verify_sites**, **2/5 recognition + pruning**, **3/5 handoff curves**, **4/5 window sweep**,
+   **5/5 head_trace**. Each stage ends with a **download of everything written so far**
+   (`x15_<slug>_after_<stage>.zip`): download it every time.
+4. **If the sandbox is reclaimed** ("Notebook stopped ... reclaimed"; it happened twice on Gemma-3-12B in one
+   go, at ~2 h): relaunch, paste the token, **1. Set up**, then upload the last zip in **Restore** and press
+   the next stage's button. Every stage skips work whose output exists (own_accuracy_prune skips cached
+   generations; the pipeline skips stages whose JSON exists; verify_sites skips if its log passed).
+   `resources.log` in the zip records free/df/nvidia-smi before each stage, for diagnosing the reclaims.
+5. Unzip the stage-5 zip at the repo root: `_VADE/...` entries belong under `../VADE/` (pruned tuples), the
+   rest fills `results/x15_cross_model_heads/<slug>/` and `logs/`. Do not commit unless the user asks.
+
+### What to report back
+- The notebook's two tables (recognition; handoff/window/k90 per model and attribute) and the k-curves.
+- `results/x15_cross_model_heads/SUMMARY.md` (cross-model) as written by `x15_summary.py`.
+- Every warning line, verbatim, and anything unexpected.
