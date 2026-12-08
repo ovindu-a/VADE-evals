@@ -1,0 +1,1244 @@
+{
+ "_method": "R6b -- X2r gating split (head_cross --gold own) re-scored on PAIRED rows.",
+ "runs": {
+  "brands/common10_n256_own_matched.jsonl": {
+   "path": "results/paper/x2r_cross_brands/common10_n256_own_matched.jsonl",
+   "n_rows": 1529,
+   "by_q1": {
+    "hq_country": {
+     "arms": {
+      "hq_country": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 163,
+        "k": 140,
+        "source_q1_pct": 85.9,
+        "n_rows_generated": 256,
+        "n_excluded": 32
+       },
+       "paired": {
+        "n": 47,
+        "k": 41,
+        "source_q1_pct": 87.2,
+        "base_q1_pct": 8.5,
+        "other_pct": 4.3,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         76.1,
+         95.8
+        ],
+        "ci_cluster_donor": [
+         77.1,
+         95.9
+        ]
+       }
+      },
+      "founded_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 78,
+        "k": 45,
+        "source_q1_pct": 57.7,
+        "n_rows_generated": 256,
+        "n_excluded": 145
+       },
+       "paired": {
+        "n": 47,
+        "k": 33,
+        "source_q1_pct": 70.2,
+        "base_q1_pct": 21.3,
+        "other_pct": 8.5,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         56.2,
+         83.8
+        ],
+        "ci_cluster_donor": [
+         54.8,
+         84.4
+        ],
+        "diff_vs_same_pp": -17.0,
+        "diff_ci_cluster_base": [
+         -29.5,
+         -4.8
+        ],
+        "diff_ci_cluster_donor": [
+         -29.8,
+         -6.5
+        ],
+        "only_same_transfers": 8,
+        "only_this_transfers": 0
+       }
+      },
+      "industry": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 105,
+        "k": 36,
+        "source_q1_pct": 34.3,
+        "n_rows_generated": 252,
+        "n_excluded": 108
+       },
+       "paired": {
+        "n": 47,
+        "k": 11,
+        "source_q1_pct": 23.4,
+        "base_q1_pct": 68.1,
+        "other_pct": 8.5,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         11.1,
+         36.2
+        ],
+        "ci_cluster_donor": [
+         11.4,
+         36.4
+        ],
+        "diff_vs_same_pp": -63.8,
+        "diff_ci_cluster_base": [
+         -78.6,
+         -48.8
+        ],
+        "diff_ci_cluster_donor": [
+         -78.7,
+         -47.8
+        ],
+        "only_same_transfers": 30,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 256,
+     "n_units_with_every_arm_generated": 252,
+     "n_paired_units": 47,
+     "n_paired_distinct_bases": 33,
+     "n_paired_distinct_donors": 36
+    }
+   }
+  },
+  "brands/common10_n256_own_step0.jsonl": {
+   "path": "results/paper/x2r_cross_brands/common10_n256_own_step0.jsonl",
+   "n_rows": 1529,
+   "by_q1": {
+    "hq_country": {
+     "arms": {
+      "hq_country": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 163,
+        "k": 124,
+        "source_q1_pct": 76.1,
+        "n_rows_generated": 256,
+        "n_excluded": 32
+       },
+       "paired": {
+        "n": 47,
+        "k": 38,
+        "source_q1_pct": 80.9,
+        "base_q1_pct": 8.5,
+        "other_pct": 10.6,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         69.0,
+         91.1
+        ],
+        "ci_cluster_donor": [
+         67.4,
+         92.0
+        ]
+       }
+      },
+      "founded_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 78,
+        "k": 43,
+        "source_q1_pct": 55.1,
+        "n_rows_generated": 256,
+        "n_excluded": 145
+       },
+       "paired": {
+        "n": 47,
+        "k": 32,
+        "source_q1_pct": 68.1,
+        "base_q1_pct": 25.5,
+        "other_pct": 6.4,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         54.0,
+         81.8
+        ],
+        "ci_cluster_donor": [
+         52.1,
+         83.0
+        ],
+        "diff_vs_same_pp": -12.8,
+        "diff_ci_cluster_base": [
+         -21.7,
+         -4.2
+        ],
+        "diff_ci_cluster_donor": [
+         -24.0,
+         -2.3
+        ],
+        "only_same_transfers": 6,
+        "only_this_transfers": 0
+       }
+      },
+      "industry": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 105,
+        "k": 34,
+        "source_q1_pct": 32.4,
+        "n_rows_generated": 252,
+        "n_excluded": 108
+       },
+       "paired": {
+        "n": 47,
+        "k": 10,
+        "source_q1_pct": 21.3,
+        "base_q1_pct": 68.1,
+        "other_pct": 10.6,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         9.3,
+         33.3
+        ],
+        "ci_cluster_donor": [
+         9.6,
+         34.0
+        ],
+        "diff_vs_same_pp": -59.6,
+        "diff_ci_cluster_base": [
+         -73.8,
+         -45.0
+        ],
+        "diff_ci_cluster_donor": [
+         -75.5,
+         -42.9
+        ],
+        "only_same_transfers": 28,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 256,
+     "n_units_with_every_arm_generated": 252,
+     "n_paired_units": 47,
+     "n_paired_distinct_bases": 33,
+     "n_paired_distinct_donors": 36
+    }
+   }
+  },
+  "brands/top8_n256_own_matched.jsonl": {
+   "path": "results/paper/x2r_cross_brands/top8_n256_own_matched.jsonl",
+   "n_rows": 1529,
+   "by_q1": {
+    "hq_country": {
+     "arms": {
+      "hq_country": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 163,
+        "k": 101,
+        "source_q1_pct": 62.0,
+        "n_rows_generated": 256,
+        "n_excluded": 32
+       },
+       "paired": {
+        "n": 47,
+        "k": 29,
+        "source_q1_pct": 61.7,
+        "base_q1_pct": 36.2,
+        "other_pct": 2.1,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         45.7,
+         78.0
+        ],
+        "ci_cluster_donor": [
+         45.7,
+         76.6
+        ]
+       }
+      },
+      "founded_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 78,
+        "k": 12,
+        "source_q1_pct": 15.4,
+        "n_rows_generated": 256,
+        "n_excluded": 145
+       },
+       "paired": {
+        "n": 47,
+        "k": 8,
+        "source_q1_pct": 17.0,
+        "base_q1_pct": 76.6,
+        "other_pct": 6.4,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         6.1,
+         30.8
+        ],
+        "ci_cluster_donor": [
+         6.5,
+         27.5
+        ],
+        "diff_vs_same_pp": -44.7,
+        "diff_ci_cluster_base": [
+         -62.2,
+         -28.6
+        ],
+        "diff_ci_cluster_donor": [
+         -58.7,
+         -30.8
+        ],
+        "only_same_transfers": 21,
+        "only_this_transfers": 0
+       }
+      },
+      "industry": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 105,
+        "k": 6,
+        "source_q1_pct": 5.7,
+        "n_rows_generated": 252,
+        "n_excluded": 108
+       },
+       "paired": {
+        "n": 47,
+        "k": 2,
+        "source_q1_pct": 4.3,
+        "base_q1_pct": 89.4,
+        "other_pct": 6.4,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         0.0,
+         10.9
+        ],
+        "ci_cluster_donor": [
+         0.0,
+         10.6
+        ],
+        "diff_vs_same_pp": -57.4,
+        "diff_ci_cluster_base": [
+         -73.9,
+         -41.2
+        ],
+        "diff_ci_cluster_donor": [
+         -72.3,
+         -41.7
+        ],
+        "only_same_transfers": 27,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 256,
+     "n_units_with_every_arm_generated": 252,
+     "n_paired_units": 47,
+     "n_paired_distinct_bases": 33,
+     "n_paired_distinct_donors": 36
+    }
+   }
+  },
+  "celebrities/common10_n128_own_matched.jsonl": {
+   "path": "results/paper/x2r_cross_celebrities/common10_n128_own_matched.jsonl",
+   "n_rows": 2048,
+   "by_q1": {
+    "nationality": {
+     "arms": {
+      "nationality": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 79,
+        "k": 58,
+        "source_q1_pct": 73.4,
+        "n_rows_generated": 128,
+        "n_excluded": 42
+       },
+       "paired": {
+        "n": 34,
+        "k": 27,
+        "source_q1_pct": 79.4,
+        "base_q1_pct": 11.8,
+        "other_pct": 8.8,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         65.6,
+         91.2
+        ],
+        "ci_cluster_donor": [
+         62.5,
+         94.1
+        ]
+       }
+      },
+      "native_language": {
+       "kind": "another entity fact",
+       "unpaired": {
+        "n": 63,
+        "k": 39,
+        "source_q1_pct": 61.9,
+        "n_rows_generated": 128,
+        "n_excluded": 58
+       },
+       "paired": {
+        "n": 34,
+        "k": 24,
+        "source_q1_pct": 70.6,
+        "base_q1_pct": 20.6,
+        "other_pct": 8.8,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         53.8,
+         85.2
+        ],
+        "ci_cluster_donor": [
+         51.5,
+         87.1
+        ],
+        "diff_vs_same_pp": -8.8,
+        "diff_ci_cluster_base": [
+         -19.4,
+         0.0
+        ],
+        "diff_ci_cluster_donor": [
+         -22.2,
+         0.0
+        ],
+        "only_same_transfers": 3,
+        "only_this_transfers": 0
+       }
+      },
+      "birth_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 39,
+        "k": 17,
+        "source_q1_pct": 43.6,
+        "n_rows_generated": 128,
+        "n_excluded": 85
+       },
+       "paired": {
+        "n": 34,
+        "k": 16,
+        "source_q1_pct": 47.1,
+        "base_q1_pct": 50.0,
+        "other_pct": 2.9,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         31.4,
+         64.5
+        ],
+        "ci_cluster_donor": [
+         29.4,
+         65.7
+        ],
+        "diff_vs_same_pp": -32.4,
+        "diff_ci_cluster_base": [
+         -48.4,
+         -17.2
+        ],
+        "diff_ci_cluster_donor": [
+         -48.6,
+         -15.6
+        ],
+        "only_same_transfers": 11,
+        "only_this_transfers": 0
+       }
+      },
+      "occupation": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 73,
+        "k": 12,
+        "source_q1_pct": 16.4,
+        "n_rows_generated": 128,
+        "n_excluded": 48
+       },
+       "paired": {
+        "n": 34,
+        "k": 4,
+        "source_q1_pct": 11.8,
+        "base_q1_pct": 85.3,
+        "other_pct": 2.9,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         2.7,
+         23.5
+        ],
+        "ci_cluster_donor": [
+         2.8,
+         23.5
+        ],
+        "diff_vs_same_pp": -67.6,
+        "diff_ci_cluster_base": [
+         -80.6,
+         -52.9
+        ],
+        "diff_ci_cluster_donor": [
+         -82.9,
+         -50.0
+        ],
+        "only_same_transfers": 23,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 128,
+     "n_units_with_every_arm_generated": 128,
+     "n_paired_units": 34,
+     "n_paired_distinct_bases": 25,
+     "n_paired_distinct_donors": 23
+    },
+    "native_language": {
+     "arms": {
+      "native_language": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 61,
+        "k": 43,
+        "source_q1_pct": 70.5,
+        "n_rows_generated": 128,
+        "n_excluded": 36
+       },
+       "paired": {
+        "n": 27,
+        "k": 20,
+        "source_q1_pct": 74.1,
+        "base_q1_pct": 14.8,
+        "other_pct": 11.1,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         56.0,
+         89.3
+        ],
+        "ci_cluster_donor": [
+         54.2,
+         90.9
+        ]
+       }
+      },
+      "nationality": {
+       "kind": "another entity fact",
+       "unpaired": {
+        "n": 43,
+        "k": 33,
+        "source_q1_pct": 76.7,
+        "n_rows_generated": 128,
+        "n_excluded": 58
+       },
+       "paired": {
+        "n": 27,
+        "k": 22,
+        "source_q1_pct": 81.5,
+        "base_q1_pct": 11.1,
+        "other_pct": 7.4,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         65.5,
+         92.9
+        ],
+        "ci_cluster_donor": [
+         62.1,
+         96.3
+        ],
+        "diff_vs_same_pp": 7.4,
+        "diff_ci_cluster_base": [
+         0.0,
+         17.2
+        ],
+        "diff_ci_cluster_donor": [
+         0.0,
+         20.0
+        ],
+        "only_same_transfers": 0,
+        "only_this_transfers": 2
+       }
+      },
+      "birth_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 38,
+        "k": 20,
+        "source_q1_pct": 52.6,
+        "n_rows_generated": 128,
+        "n_excluded": 76
+       },
+       "paired": {
+        "n": 27,
+        "k": 15,
+        "source_q1_pct": 55.6,
+        "base_q1_pct": 40.7,
+        "other_pct": 3.7,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         34.6,
+         75.9
+        ],
+        "ci_cluster_donor": [
+         32.3,
+         78.3
+        ],
+        "diff_vs_same_pp": -18.5,
+        "diff_ci_cluster_base": [
+         -34.4,
+         -4.2
+        ],
+        "diff_ci_cluster_donor": [
+         -38.7,
+         0.0
+        ],
+        "only_same_transfers": 5,
+        "only_this_transfers": 0
+       }
+      },
+      "occupation": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 56,
+        "k": 12,
+        "source_q1_pct": 21.4,
+        "n_rows_generated": 128,
+        "n_excluded": 42
+       },
+       "paired": {
+        "n": 27,
+        "k": 6,
+        "source_q1_pct": 22.2,
+        "base_q1_pct": 70.4,
+        "other_pct": 7.4,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         6.2,
+         42.3
+        ],
+        "ci_cluster_donor": [
+         7.7,
+         37.5
+        ],
+        "diff_vs_same_pp": -51.9,
+        "diff_ci_cluster_base": [
+         -72.0,
+         -30.8
+        ],
+        "diff_ci_cluster_donor": [
+         -70.4,
+         -30.8
+        ],
+        "only_same_transfers": 14,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 128,
+     "n_units_with_every_arm_generated": 128,
+     "n_paired_units": 27,
+     "n_paired_distinct_bases": 20,
+     "n_paired_distinct_donors": 20
+    }
+   }
+  },
+  "celebrities/common10_n128_own_step0.jsonl": {
+   "path": "results/paper/x2r_cross_celebrities/common10_n128_own_step0.jsonl",
+   "n_rows": 2048,
+   "by_q1": {
+    "nationality": {
+     "arms": {
+      "nationality": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 79,
+        "k": 53,
+        "source_q1_pct": 67.1,
+        "n_rows_generated": 128,
+        "n_excluded": 42
+       },
+       "paired": {
+        "n": 34,
+        "k": 25,
+        "source_q1_pct": 73.5,
+        "base_q1_pct": 14.7,
+        "other_pct": 11.8,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         56.2,
+         88.2
+        ],
+        "ci_cluster_donor": [
+         54.3,
+         89.7
+        ]
+       }
+      },
+      "native_language": {
+       "kind": "another entity fact",
+       "unpaired": {
+        "n": 63,
+        "k": 38,
+        "source_q1_pct": 60.3,
+        "n_rows_generated": 128,
+        "n_excluded": 58
+       },
+       "paired": {
+        "n": 34,
+        "k": 24,
+        "source_q1_pct": 70.6,
+        "base_q1_pct": 20.6,
+        "other_pct": 8.8,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         51.5,
+         87.1
+        ],
+        "ci_cluster_donor": [
+         51.5,
+         86.7
+        ],
+        "diff_vs_same_pp": -2.9,
+        "diff_ci_cluster_base": [
+         -9.1,
+         0.0
+        ],
+        "diff_ci_cluster_donor": [
+         -9.4,
+         0.0
+        ],
+        "only_same_transfers": 1,
+        "only_this_transfers": 0
+       }
+      },
+      "birth_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 39,
+        "k": 15,
+        "source_q1_pct": 38.5,
+        "n_rows_generated": 128,
+        "n_excluded": 85
+       },
+       "paired": {
+        "n": 34,
+        "k": 14,
+        "source_q1_pct": 41.2,
+        "base_q1_pct": 52.9,
+        "other_pct": 5.9,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         24.2,
+         58.8
+        ],
+        "ci_cluster_donor": [
+         25.0,
+         58.8
+        ],
+        "diff_vs_same_pp": -32.4,
+        "diff_ci_cluster_base": [
+         -48.4,
+         -17.2
+        ],
+        "diff_ci_cluster_donor": [
+         -48.6,
+         -15.6
+        ],
+        "only_same_transfers": 11,
+        "only_this_transfers": 0
+       }
+      },
+      "occupation": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 73,
+        "k": 12,
+        "source_q1_pct": 16.4,
+        "n_rows_generated": 128,
+        "n_excluded": 48
+       },
+       "paired": {
+        "n": 34,
+        "k": 4,
+        "source_q1_pct": 11.8,
+        "base_q1_pct": 85.3,
+        "other_pct": 2.9,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         2.7,
+         23.5
+        ],
+        "ci_cluster_donor": [
+         2.8,
+         23.5
+        ],
+        "diff_vs_same_pp": -61.8,
+        "diff_ci_cluster_base": [
+         -77.1,
+         -43.8
+        ],
+        "diff_ci_cluster_donor": [
+         -78.9,
+         -42.4
+        ],
+        "only_same_transfers": 21,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 128,
+     "n_units_with_every_arm_generated": 128,
+     "n_paired_units": 34,
+     "n_paired_distinct_bases": 25,
+     "n_paired_distinct_donors": 23
+    },
+    "native_language": {
+     "arms": {
+      "native_language": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 61,
+        "k": 42,
+        "source_q1_pct": 68.9,
+        "n_rows_generated": 128,
+        "n_excluded": 36
+       },
+       "paired": {
+        "n": 27,
+        "k": 19,
+        "source_q1_pct": 70.4,
+        "base_q1_pct": 14.8,
+        "other_pct": 14.8,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         51.9,
+         87.0
+        ],
+        "ci_cluster_donor": [
+         48.1,
+         89.3
+        ]
+       }
+      },
+      "nationality": {
+       "kind": "another entity fact",
+       "unpaired": {
+        "n": 43,
+        "k": 33,
+        "source_q1_pct": 76.7,
+        "n_rows_generated": 128,
+        "n_excluded": 58
+       },
+       "paired": {
+        "n": 27,
+        "k": 22,
+        "source_q1_pct": 81.5,
+        "base_q1_pct": 11.1,
+        "other_pct": 7.4,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         65.5,
+         92.9
+        ],
+        "ci_cluster_donor": [
+         62.1,
+         96.3
+        ],
+        "diff_vs_same_pp": 11.1,
+        "diff_ci_cluster_base": [
+         0.0,
+         23.1
+        ],
+        "diff_ci_cluster_donor": [
+         0.0,
+         25.0
+        ],
+        "only_same_transfers": 0,
+        "only_this_transfers": 3
+       }
+      },
+      "birth_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 38,
+        "k": 20,
+        "source_q1_pct": 52.6,
+        "n_rows_generated": 128,
+        "n_excluded": 76
+       },
+       "paired": {
+        "n": 27,
+        "k": 15,
+        "source_q1_pct": 55.6,
+        "base_q1_pct": 40.7,
+        "other_pct": 3.7,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         34.6,
+         75.9
+        ],
+        "ci_cluster_donor": [
+         32.3,
+         78.3
+        ],
+        "diff_vs_same_pp": -14.8,
+        "diff_ci_cluster_base": [
+         -28.6,
+         -3.4
+        ],
+        "diff_ci_cluster_donor": [
+         -35.7,
+         0.0
+        ],
+        "only_same_transfers": 4,
+        "only_this_transfers": 0
+       }
+      },
+      "occupation": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 56,
+        "k": 12,
+        "source_q1_pct": 21.4,
+        "n_rows_generated": 128,
+        "n_excluded": 42
+       },
+       "paired": {
+        "n": 27,
+        "k": 6,
+        "source_q1_pct": 22.2,
+        "base_q1_pct": 70.4,
+        "other_pct": 7.4,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         6.2,
+         42.3
+        ],
+        "ci_cluster_donor": [
+         7.7,
+         37.5
+        ],
+        "diff_vs_same_pp": -48.1,
+        "diff_ci_cluster_base": [
+         -67.9,
+         -26.1
+        ],
+        "diff_ci_cluster_donor": [
+         -68.0,
+         -26.9
+        ],
+        "only_same_transfers": 13,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 128,
+     "n_units_with_every_arm_generated": 128,
+     "n_paired_units": 27,
+     "n_paired_distinct_bases": 20,
+     "n_paired_distinct_donors": 20
+    }
+   }
+  },
+  "celebrities/top8_n128_own_matched.jsonl": {
+   "path": "results/paper/x2r_cross_celebrities/top8_n128_own_matched.jsonl",
+   "n_rows": 2048,
+   "by_q1": {
+    "nationality": {
+     "arms": {
+      "nationality": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 79,
+        "k": 52,
+        "source_q1_pct": 65.8,
+        "n_rows_generated": 128,
+        "n_excluded": 42
+       },
+       "paired": {
+        "n": 34,
+        "k": 26,
+        "source_q1_pct": 76.5,
+        "base_q1_pct": 20.6,
+        "other_pct": 2.9,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         60.6,
+         90.3
+        ],
+        "ci_cluster_donor": [
+         59.4,
+         90.9
+        ]
+       }
+      },
+      "native_language": {
+       "kind": "another entity fact",
+       "unpaired": {
+        "n": 63,
+        "k": 32,
+        "source_q1_pct": 50.8,
+        "n_rows_generated": 128,
+        "n_excluded": 58
+       },
+       "paired": {
+        "n": 34,
+        "k": 18,
+        "source_q1_pct": 52.9,
+        "base_q1_pct": 44.1,
+        "other_pct": 2.9,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         35.1,
+         71.4
+        ],
+        "ci_cluster_donor": [
+         35.3,
+         69.7
+        ],
+        "diff_vs_same_pp": -23.5,
+        "diff_ci_cluster_base": [
+         -38.9,
+         -9.7
+        ],
+        "diff_ci_cluster_donor": [
+         -38.9,
+         -9.1
+        ],
+        "only_same_transfers": 8,
+        "only_this_transfers": 0
+       }
+      },
+      "birth_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 39,
+        "k": 6,
+        "source_q1_pct": 15.4,
+        "n_rows_generated": 128,
+        "n_excluded": 85
+       },
+       "paired": {
+        "n": 34,
+        "k": 5,
+        "source_q1_pct": 14.7,
+        "base_q1_pct": 82.4,
+        "other_pct": 2.9,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         5.1,
+         27.3
+        ],
+        "ci_cluster_donor": [
+         5.3,
+         26.5
+        ],
+        "diff_vs_same_pp": -61.8,
+        "diff_ci_cluster_base": [
+         -76.7,
+         -45.5
+        ],
+        "diff_ci_cluster_donor": [
+         -78.1,
+         -43.8
+        ],
+        "only_same_transfers": 21,
+        "only_this_transfers": 0
+       }
+      },
+      "occupation": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 73,
+        "k": 10,
+        "source_q1_pct": 13.7,
+        "n_rows_generated": 128,
+        "n_excluded": 48
+       },
+       "paired": {
+        "n": 34,
+        "k": 4,
+        "source_q1_pct": 11.8,
+        "base_q1_pct": 85.3,
+        "other_pct": 2.9,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         2.7,
+         23.5
+        ],
+        "ci_cluster_donor": [
+         2.8,
+         23.5
+        ],
+        "diff_vs_same_pp": -64.7,
+        "diff_ci_cluster_base": [
+         -79.5,
+         -48.3
+        ],
+        "diff_ci_cluster_donor": [
+         -81.8,
+         -45.2
+        ],
+        "only_same_transfers": 22,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 128,
+     "n_units_with_every_arm_generated": 128,
+     "n_paired_units": 34,
+     "n_paired_distinct_bases": 25,
+     "n_paired_distinct_donors": 23
+    },
+    "native_language": {
+     "arms": {
+      "native_language": {
+       "kind": "same question",
+       "unpaired": {
+        "n": 61,
+        "k": 37,
+        "source_q1_pct": 60.7,
+        "n_rows_generated": 128,
+        "n_excluded": 36
+       },
+       "paired": {
+        "n": 27,
+        "k": 17,
+        "source_q1_pct": 63.0,
+        "base_q1_pct": 33.3,
+        "other_pct": 3.7,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         40.9,
+         83.3
+        ],
+        "ci_cluster_donor": [
+         41.7,
+         82.8
+        ]
+       }
+      },
+      "nationality": {
+       "kind": "another entity fact",
+       "unpaired": {
+        "n": 43,
+        "k": 28,
+        "source_q1_pct": 65.1,
+        "n_rows_generated": 128,
+        "n_excluded": 58
+       },
+       "paired": {
+        "n": 27,
+        "k": 18,
+        "source_q1_pct": 66.7,
+        "base_q1_pct": 29.6,
+        "other_pct": 3.7,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         45.2,
+         85.2
+        ],
+        "ci_cluster_donor": [
+         45.8,
+         86.2
+        ],
+        "diff_vs_same_pp": 3.7,
+        "diff_ci_cluster_base": [
+         0.0,
+         12.5
+        ],
+        "diff_ci_cluster_donor": [
+         0.0,
+         12.5
+        ],
+        "only_same_transfers": 0,
+        "only_this_transfers": 1
+       }
+      },
+      "birth_year": {
+       "kind": "a year",
+       "unpaired": {
+        "n": 38,
+        "k": 6,
+        "source_q1_pct": 15.8,
+        "n_rows_generated": 128,
+        "n_excluded": 76
+       },
+       "paired": {
+        "n": 27,
+        "k": 4,
+        "source_q1_pct": 14.8,
+        "base_q1_pct": 81.5,
+        "other_pct": 3.7,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         0.0,
+         33.3
+        ],
+        "ci_cluster_donor": [
+         3.6,
+         26.9
+        ],
+        "diff_vs_same_pp": -48.1,
+        "diff_ci_cluster_base": [
+         -70.4,
+         -26.1
+        ],
+        "diff_ci_cluster_donor": [
+         -66.7,
+         -29.0
+        ],
+        "only_same_transfers": 13,
+        "only_this_transfers": 0
+       }
+      },
+      "occupation": {
+       "kind": "a category",
+       "unpaired": {
+        "n": 56,
+        "k": 5,
+        "source_q1_pct": 8.9,
+        "n_rows_generated": 128,
+        "n_excluded": 42
+       },
+       "paired": {
+        "n": 27,
+        "k": 3,
+        "source_q1_pct": 11.1,
+        "base_q1_pct": 85.2,
+        "other_pct": 3.7,
+        "source_q2_pct": 0.0,
+        "ci_cluster_base": [
+         0.0,
+         24.0
+        ],
+        "ci_cluster_donor": [
+         0.0,
+         24.0
+        ],
+        "diff_vs_same_pp": -51.9,
+        "diff_ci_cluster_base": [
+         -72.7,
+         -30.4
+        ],
+        "diff_ci_cluster_donor": [
+         -73.1,
+         -29.6
+        ],
+        "only_same_transfers": 14,
+        "only_this_transfers": 0
+       }
+      }
+     },
+     "n_units": 128,
+     "n_units_with_every_arm_generated": 128,
+     "n_paired_units": 27,
+     "n_paired_distinct_bases": 20,
+     "n_paired_distinct_donors": 20
+    }
+   }
+  }
+ }
+}

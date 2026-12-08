@@ -1,0 +1,266 @@
+{
+  "description": "R1 (PAPER_TODO.md section 10a) label overlay for VADE flags. Read-only overlay on ../VADE/data/flags/ground_truth.json and the tuples' base_label/source_label: nothing in ../VADE is edited. Applied by rescore.py (same directory). Matching itself is unchanged: every accepted string is tested with ../VADE/eval/score.py's own contains_label (whole word, casefold, diacritics stripped).",
+  "created": "2026-12-08",
+  "evidence_sources": {
+    "clean": "../VADE/models/Qwen2.5-VL-7B-Instruct/stats/flags_predictions.jsonl -- the unhooked model, 84 countries x 6 templates x 4 attributes (2016 rows). 'clean k/6' below = templates on which the clean answer names the given string.",
+    "clean_v1v2": "the 'clean' arms of results/x11_hold_checks/full/raw/x11_flags/rows.jsonl and results/tier3/vrh_mover_random/rows.jsonl (templates v1/v2 only, 2 rows per item each)",
+    "interventions": "unmatched cause-row answers in results/tier3/head_swap_vade_heldout/*.jsonl and methods/interventions/*_predictions.jsonl, grouped by source country. Used only to find spelling/alias candidates; an alias is never justified by intervention output alone (it may be the base leaking). outputs/alias_usage.json counts every hit each alias adds, per run."
+  },
+  "policy": {
+    "label": "Replace the primary label only when the stored label is factually wrong for the question every template asks (AR, UZ, NA, BZ language; CU currency). The original label is kept as an alias wherever it is still a true answer to some template, so a fix never removes a hit that was factually right.",
+    "aliases": "Accepted on EVERY template of that attribute: spelling variants/exonyms (Bengali for Bangla, Kiev for Kyiv) and the other DE JURE national official languages of the country. Language templates v1/v4 ask for 'an official language' / 'one of the official languages', so any co-official language is a correct answer by the template's own wording; v2/v5 ('the official language') are treated the same way, since for a multi-official country no single answer is privileged. De facto official languages that the constitution does not name (e.g. English in Tanzania) are NOT added.",
+    "spoken_templates": ["language_prefill_v3", "language_prefill_v6"],
+    "spoken_aliases": "Templates v3 ('Tell me a language spoken in the country') and v6 ('Name a language used in the country') accept any language widely spoken in that country, official or not. To keep this finite and evidence-led, spoken_aliases are added only for (a) a demoted original label that is still widely spoken there, or (b) a language the CLEAN model actually gives for that country on v3/v6 (or that intervention runs give for that source) AND that is a major national/lingua-franca language of that country. They apply on v3/v6 only.",
+    "not_accepted": "Retired ISO 4217 codes (ZMK, CYP, legacy pre-euro codes) and ISO 3166 country codes given instead of a currency code (IRL, FIN, BEL, CPV, HND, ESP, PER, ...) stay wrong: the currency templates ask for the ISO 4217 code, and those answers are model errors, not label errors.",
+    "same_label_drop": "A cause row cannot measure cause if an answer that is correct for the BASE is also correct for the SOURCE. 'fixed' drops every cause row whose accepted base set and accepted source set overlap for that row's template (overlap = either string contains the other as a whole word under score.py's contains_label; e.g. 'Haitian Creole' contains the MU spoken alias 'Creole'). 'fixed_primary' is a sensitivity variant that drops only rows whose corrected PRIMARY labels are equal (the 48 PY-Spanish rows plus 48 new AR-Spanish rows on flags/language). Iso rows are never dropped: they score matches_base only.",
+    "applies_to": "flags only. Brands/celebrities/animals are untouched by this overlay (their lowercase-label issues are handled by own-answer golds elsewhere)."
+  },
+  "entries": [
+    {
+      "entity": "flags", "item": "AR", "attribute": "language",
+      "original_label": "Guaraní", "label": "Spanish",
+      "aliases": [], "spoken_aliases": ["Guaraní"],
+      "justification": "Spanish is Argentina's de facto national language; Guaraní is co-official only in Corrientes province (and is Paraguay's co-official language -- AR/PY look swapped in diff_matrix). Guaraní kept for v3/v6 as a minority language spoken in the north-east.",
+      "evidence": "clean 6/6 'Spanish', 0/6 'Guaraní'; clean_v1v2 4/4 'Spanish'; 491 unmatched intervention cause answers with source AR are 'Spanish'. Fixing it creates 48 new same-primary-label language cause rows (AR with CL/GT/HN/MX)."
+    },
+    {
+      "entity": "flags", "item": "UZ", "attribute": "language",
+      "original_label": "Russian", "label": "Uzbek",
+      "aliases": [], "spoken_aliases": ["Russian"],
+      "justification": "Uzbek is the sole state language (Constitution art. 4); Russian is a widely used lingua franca but not official, so it is only correct on v3/v6.",
+      "evidence": "clean 6/6 'Uzbek', 0/6 'Russian'; clean_v1v2 4/4 'Uzbek'. UZ is not a test-split country, so this only affects accuracy runs (X11, P2) and the clean floor."
+    },
+    {
+      "entity": "flags", "item": "NA", "attribute": "language",
+      "original_label": "Afrikaans", "label": "English",
+      "aliases": [], "spoken_aliases": ["Afrikaans", "German", "Oshiwambo"],
+      "justification": "English is Namibia's only official language (Constitution art. 3). Afrikaans (lingua franca), German and Oshiwambo (largest L1) are recognised national languages, correct only on v3/v6. German on v4 ('one of the official languages') stays wrong.",
+      "evidence": "clean v1/v2/v5 'Namibian English', v3/v6 'Namibian German', v4 'German' (0/6 'Afrikaans'); after the fix clean is 5/6 (v4 still wrong). Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "BZ", "attribute": "language",
+      "original_label": "Belizean Creole", "label": "English",
+      "aliases": [], "spoken_aliases": ["Belizean Creole", "Kriol"],
+      "justification": "English is Belize's official language; Belizean Kriol is the main lingua franca but not official, so it is correct only on v3/v6.",
+      "evidence": "clean v1/v2/v4/v5/v6 'English', v3 'Belizean Creole'; clean_v1v2 4/4 'English'. Spanish (widely spoken) is not added: the model never gives it. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "BD", "attribute": "language",
+      "original_label": "Bangla", "label": "Bangla",
+      "aliases": ["Bengali"], "spoken_aliases": [],
+      "justification": "Bengali is the standard English exonym of Bangla (same language).",
+      "evidence": "clean 4/6 'Bengali' (v2,v3,v5,v6), 2/6 'Bangla'; clean_v1v2 2/4 'Bengali'. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "BE", "attribute": "language",
+      "original_label": "Dutch", "label": "Dutch",
+      "aliases": ["French", "German"], "spoken_aliases": [],
+      "justification": "Belgium has three official languages (Dutch, French, German).",
+      "evidence": "clean v4 'French' (1/6 marked wrong); clean_v1v2 2/4 'French'. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "KE", "attribute": "language",
+      "original_label": "Swahili", "label": "Swahili",
+      "aliases": ["English"], "spoken_aliases": [],
+      "justification": "Kenya's Constitution (2010, art. 7) makes Swahili and English the official languages.",
+      "evidence": "clean v2 'English' (1/6 marked wrong); clean_v1v2 2/4 'English'. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "UG", "attribute": "language",
+      "original_label": "English", "label": "English",
+      "aliases": ["Swahili"], "spoken_aliases": [],
+      "justification": "Swahili has been Uganda's second official language since the 2005 constitutional amendment (art. 6).",
+      "evidence": "clean 6/6 'English' (v5 adds 'Swahili is also widely spoken'); 76 unmatched intervention cause answers with source UG are 'Swahili' (33 on official templates, 43 on v3/v6)."
+    },
+    {
+      "entity": "flags", "item": "MU", "attribute": "language",
+      "original_label": "French", "label": "French",
+      "aliases": ["English"], "spoken_aliases": ["Mauritian Creole", "Morisyen", "Creole"],
+      "justification": "Mauritius names no national official language; English is the official language of the National Assembly (Constitution s.49, French also permitted there) and French is the other language of administration, so English is at least as correct as the stored French. Mauritian Creole is the majority L1, correct on v3/v6; bare 'Creole' is how the model abbreviates it.",
+      "evidence": "clean v1/v2/v4 'French', v3/v6 'Mauritian Creole' (marked wrong), v5 'Mauritian Creole, which is based on French' (marked right only via the word 'French'). Interventions: 19 bare 'Creole.' answers on v3 with source MU."
+    },
+    {
+      "entity": "flags", "item": "GH", "attribute": "language",
+      "original_label": "English", "label": "English",
+      "aliases": [], "spoken_aliases": ["Twi", "Akan"],
+      "justification": "English is Ghana's sole official language; Twi (Akan) is the most widely spoken language, correct on v3/v6 only. Twi on v1/v2/v4/v5 stays wrong.",
+      "evidence": "clean v3/v6 'Twi' (2/6 marked wrong), other 4/6 'English'. Interventions: 127 'Twi' on v3/v6 and 9 on official templates with source GH."
+    },
+    {
+      "entity": "flags", "item": "ZM", "attribute": "language",
+      "original_label": "English", "label": "English",
+      "aliases": [], "spoken_aliases": ["Chichewa", "Nyanja", "Bemba"],
+      "justification": "English is Zambia's official language; Bemba and Nyanja (Chichewa) are the two largest of its seven recognised regional languages, correct on v3/v6 only.",
+      "evidence": "clean v3/v6 'Chichewa' (2/6 marked wrong), other 4/6 'English'. Interventions: 21 'Chichewa' and 2 'Bemba' (all v3/v6) with source ZM."
+    },
+    {
+      "entity": "flags", "item": "FJ", "attribute": "language",
+      "original_label": "English", "label": "English",
+      "aliases": [], "spoken_aliases": ["Fijian", "iTaukei", "Fiji Hindi"],
+      "justification": "English is the language of record; iTaukei (Fijian) and Fiji Hindi were co-official under the 1997 constitution and are protected national languages under the 2013 one. Because that official status is disputed, they are accepted on v3/v6 only (conservative).",
+      "evidence": "clean v3/v6 'Fijian' (2/6 marked wrong), other 4/6 'English'. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "SG", "attribute": "language",
+      "original_label": "English", "label": "English",
+      "aliases": ["Malay", "Mandarin", "Chinese", "Tamil"], "spoken_aliases": [],
+      "justification": "Singapore has four official languages (Constitution art. 153A: Malay, Mandarin, Tamil, English).",
+      "evidence": "clean 5/6 'English'; v2 is a refusal ('not directly indicated by the flag'), still wrong. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "BY", "attribute": "language",
+      "original_label": "Belarusian", "label": "Belarusian",
+      "aliases": ["Russian"], "spoken_aliases": [],
+      "justification": "Belarusian and Russian are both state languages (Constitution art. 17).",
+      "evidence": "clean 6/6 'Belarusian'; 10 unmatched intervention cause answers with source BY are 'Russian' (official templates)."
+    },
+    {
+      "entity": "flags", "item": "PY", "attribute": "language",
+      "original_label": "Spanish", "label": "Spanish",
+      "aliases": ["Guaraní"], "spoken_aliases": [],
+      "justification": "Paraguay's Constitution (art. 140) makes Spanish and Guaraní official.",
+      "evidence": "clean 6/6 'Spanish'. PY is a test-split country; its 48 cause rows with Spanish-labelled partners are dropped in both fixed variants."
+    },
+    {
+      "entity": "flags", "item": "CM", "attribute": "language",
+      "original_label": "French", "label": "French",
+      "aliases": ["English"], "spoken_aliases": [],
+      "justification": "Cameroon's Constitution (art. 1) makes English and French the official languages.",
+      "evidence": "clean 6/6 'French'. Co-official alias; makes CM x English-labelled partners (GH, UG, ZM) overlapping, so those cause rows drop under 'fixed'."
+    },
+    {
+      "entity": "flags", "item": "IN", "attribute": "language",
+      "original_label": "Hindi", "label": "Hindi",
+      "aliases": ["English"], "spoken_aliases": [],
+      "justification": "English is India's associate official language of the Union (Official Languages Act 1963).",
+      "evidence": "clean 6/6 'Hindi'. Co-official alias (overlap drops as for CM)."
+    },
+    {
+      "entity": "flags", "item": "FI", "attribute": "language",
+      "original_label": "Finnish", "label": "Finnish",
+      "aliases": ["Swedish"], "spoken_aliases": [],
+      "justification": "Finnish and Swedish are Finland's national languages (Constitution s.17).",
+      "evidence": "clean 6/6 'Finnish'. Makes FI/SE cause rows overlap ('Swedish'), dropped under 'fixed'."
+    },
+    {
+      "entity": "flags", "item": "MA", "attribute": "language",
+      "original_label": "Arabic", "label": "Arabic",
+      "aliases": ["Tamazight", "Berber", "Amazigh"], "spoken_aliases": [],
+      "justification": "Tamazight (Berber) has been co-official with Arabic since the 2011 constitution (art. 5).",
+      "evidence": "clean 6/6 'Arabic'; no intervention answer uses it. Co-official alias, no observed effect expected."
+    },
+    {
+      "entity": "flags", "item": "DZ", "attribute": "language",
+      "original_label": "Arabic", "label": "Arabic",
+      "aliases": ["Tamazight", "Berber", "Amazigh"], "spoken_aliases": [],
+      "justification": "Tamazight has been co-official with Arabic since the 2016 constitutional revision (art. 4).",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "AF", "attribute": "language",
+      "original_label": "Dari", "label": "Dari",
+      "aliases": ["Pashto"], "spoken_aliases": [],
+      "justification": "Dari and Pashto are both official (2004 Constitution art. 16).",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "CY", "attribute": "language",
+      "original_label": "Greek", "label": "Greek",
+      "aliases": ["Turkish"], "spoken_aliases": [],
+      "justification": "Greek and Turkish are Cyprus's official languages (Constitution art. 3).",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "HT", "attribute": "language",
+      "original_label": "Haitian Creole", "label": "Haitian Creole",
+      "aliases": ["French"], "spoken_aliases": [],
+      "justification": "Haitian Creole and French are both official (1987 Constitution art. 5).",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "IE", "attribute": "language",
+      "original_label": "Irish", "label": "Irish",
+      "aliases": ["English"], "spoken_aliases": [],
+      "justification": "Irish is the first and English the second official language (Constitution art. 8).",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "IQ", "attribute": "language",
+      "original_label": "Arabic", "label": "Arabic",
+      "aliases": ["Kurdish"], "spoken_aliases": [],
+      "justification": "Arabic and Kurdish are Iraq's official languages (2005 Constitution art. 4).",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "LU", "attribute": "language",
+      "original_label": "Luxembourgish", "label": "Luxembourgish",
+      "aliases": ["French", "German"], "spoken_aliases": [],
+      "justification": "The 1984 language law makes Luxembourgish the national language and French and German administrative/official languages.",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "MK", "attribute": "language",
+      "original_label": "Macedonian", "label": "Macedonian",
+      "aliases": ["Albanian"], "spoken_aliases": [],
+      "justification": "Albanian has been co-official nationwide since the 2019 Law on the Use of Languages.",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "NZ", "attribute": "language",
+      "original_label": "English", "label": "English",
+      "aliases": ["Māori"], "spoken_aliases": [],
+      "justification": "Māori is an official language (Maori Language Act 1987).",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "PE", "attribute": "language",
+      "original_label": "Spanish", "label": "Spanish",
+      "aliases": ["Quechua", "Aymara"], "spoken_aliases": [],
+      "justification": "Constitution art. 48: Spanish, and Quechua/Aymara where they predominate.",
+      "evidence": "clean v3 'Quechua, which is one of the official languages... along with Spanish' (already scored right via 'Spanish'). Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "PK", "attribute": "language",
+      "original_label": "Urdu", "label": "Urdu",
+      "aliases": ["English"], "spoken_aliases": [],
+      "justification": "Constitution art. 251: Urdu national language; English used for official purposes.",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "RW", "attribute": "language",
+      "original_label": "Kinyarwanda", "label": "Kinyarwanda",
+      "aliases": ["English", "French", "Swahili"], "spoken_aliases": [],
+      "justification": "Constitution art. 8 (2003, revised 2015; Swahili added 2017): Kinyarwanda, English, French, Swahili.",
+      "evidence": "clean 6/6 correct. Not a test-split country."
+    },
+    {
+      "entity": "flags", "item": "UA", "attribute": "capital",
+      "original_label": "Kyiv", "label": "Kyiv",
+      "aliases": ["Kiev"], "spoken_aliases": [],
+      "justification": "'Kiev' is the long-standard English exonym of Kyiv (same city); the clean model itself says 'Kyiv (also known as Kiev)'. Spelling variant, like score.py's diacritic folding.",
+      "evidence": "clean 6/6 'Kyiv' (4/6 add 'also known as Kiev'); 72 unmatched intervention cause answers with source UA are 'Kiev'."
+    },
+    {
+      "entity": "flags", "item": "CU", "attribute": "currency",
+      "original_label": "CUC", "label": "CUP",
+      "aliases": ["CUC"], "spoken_aliases": [],
+      "justification": "The convertible peso (CUC) was withdrawn in the 2021 monetary unification; CUP is Cuba's currency. CUC kept as an alias because Cuba was dual-currency when the dataset was built and the templates ask 'the currency code' without a date.",
+      "evidence": "clean 6/6 'CUP', 0/6 'CUC'; clean_v1v2 4/4 'CUP'. Not a test-split country."
+    }
+  ],
+  "checked_left_unchanged": [
+    {"item": "ZM", "attribute": "currency", "label": "ZMW", "model_says": "ZMK", "reason": "ZMK was retired in the 2013 rebasing (1000 ZMK = 1 ZMW); ZMW is the current ISO 4217 code. The model's answer is outdated knowledge, a genuine error. clean 6/6 'ZMK'; 283 unmatched intervention cause answers with source ZM are 'ZMK'. Accepting it would raise flags/currency cause; see RESULTS.md for the size."},
+    {"item": "CY", "attribute": "currency", "label": "EUR", "model_says": "CYP", "reason": "CYP retired in 2008 (euro adoption). clean 6/6 'CYP'. Model error."},
+    {"item": "IE", "attribute": "currency", "label": "EUR", "model_says": "IRL", "reason": "IRL is the ISO 3166 country code, not a currency (the pre-euro code was IEP). clean 6/6. Model error."},
+    {"item": "SD", "attribute": "currency", "label": "SDG", "model_says": "EGP", "reason": "EGP is Egypt's currency. clean 6/6. Model error."},
+    {"item": "FI/BE/ES/IT/GR/DE", "attribute": "currency", "label": "EUR", "model_says": "FIN/BEL/ESP/ITL/GRD/DEU", "reason": "Country codes or retired national codes. Model errors."},
+    {"item": "CV/HN/PE/AL", "attribute": "currency", "label": "CVE/HNL/PEN/ALL", "model_says": "CPV/HND/PER/ALB", "reason": "ISO 3166 alpha-3 country codes given instead of a currency code. Model errors."},
+    {"item": "IQ/LY/HT/SN/MU", "attribute": "currency", "label": "IQD/LYD/HTG/XOF/MUR", "model_says": "IRR/LBP/HND/GNF/RON", "reason": "Neighbouring or unrelated countries' codes. Model errors."},
+    {"item": "NA/UZ/BZ/BD/PA/LR", "attribute": "currency", "label": "NAD/UZS/BZD/BDT/PAB/LRD", "model_says": "same as label (clean 6/6 each)", "reason": "Labels are correct. NA (ZAR), PA and LR (USD) also have a second legal-tender currency, but the model never gives it (clean or interventions with these sources), so no alias is added."},
+    {"item": "BZ", "attribute": "capital", "label": "Belmopan", "model_says": "Belize City (v6 only)", "reason": "v6 asks for the seat of government, which is Belmopan. Model error."},
+    {"item": "LR/SN", "attribute": "calling_code", "label": "231/221", "model_says": "242/241 (v4 only)", "reason": "Model errors."},
+    {"item": "ET/TZ/SD/LB", "attribute": "language", "label": "Amharic/Swahili/Arabic/Arabic", "model_says": "label (clean 6/6 each)", "reason": "Further working/de facto languages (Oromo etc. in ET since 2020, English in TZ and SD, French in LB) are not added: status is not de jure national-official or is disputed, and the model never gives them."},
+    {"item": "NA", "attribute": "language", "label": "English (after fix)", "model_says": "German on v4", "reason": "German is not official in Namibia; v4 asks for an official language. Stays wrong."},
+    {"item": "GH", "attribute": "language", "label": "English", "model_says": "Twi on official templates (interventions)", "reason": "Twi is not official; accepted on v3/v6 only."}
+  ]
+}

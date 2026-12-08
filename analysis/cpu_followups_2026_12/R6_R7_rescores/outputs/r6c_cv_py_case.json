@@ -1,0 +1,2979 @@
+{
+ "inputs": {
+  "P3_common10": "results/tier3/head_swap_vade_heldout/heads_heldout.jsonl",
+  "P3_random10": "results/tier3/head_swap_vade_heldout/random_heads_heldout.jsonl",
+  "R10_clean": "results/head_swap_vade/flags/clean.jsonl",
+  "R10_full_image_L21": "results/head_swap_vade/flags/full_image.jsonl",
+  "R10_common10": "results/head_swap_vade/flags/heads_common10.jsonl"
+ },
+ "n_cause_records": {
+  "P3_common10": 14052,
+  "P3_random10": 14052,
+  "R10_clean": 9888,
+  "R10_full_image_L21": 9888,
+  "R10_common10": 9888
+ },
+ "items": {
+  "CV": {
+   "P3_common10": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 27.1,
+      "src_ci": [
+       20.5,
+       34.9
+      ],
+      "base_pct": 4.2,
+      "other_pct": 68.8,
+      "top_failures": [
+       [
+        "239.",
+        44
+       ],
+       [
+        "230.",
+        16
+       ],
+       [
+        "239, which corresponds to the country of",
+        13
+       ],
+       [
+        "239. This corresponds to the country of ",
+        10
+       ],
+       [
+        "244.",
+        3
+       ],
+       [
+        "243.",
+        2
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 54.9,
+      "src_ci": [
+       46.7,
+       62.8
+      ],
+      "base_pct": 3.5,
+      "other_pct": 41.7,
+      "top_failures": [
+       [
+        "Bissau, which is the capital of Cabo Ver",
+        7
+       ],
+       [
+        "Bissau.",
+        7
+       ],
+       [
+        "Lisbon, which is the capital of Portugal",
+        7
+       ],
+       [
+        "Lisbon.",
+        5
+       ],
+       [
+        "Bissau, which is the seat of government ",
+        4
+       ],
+       [
+        "S\u00e3o Tom\u00e9, which is the capital of S\u00e3o To",
+        4
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 23.6,
+      "other_pct": 76.4,
+      "top_failures": [
+       [
+        "XCD.",
+        16
+       ],
+       [
+        "XAF.",
+        11
+       ],
+       [
+        "BRL.",
+        11
+       ],
+       [
+        "GEL.",
+        9
+       ],
+       [
+        "COP.",
+        7
+       ],
+       [
+        "MUR.",
+        6
+       ]
+      ]
+     },
+     "language": {
+      "n": 132,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.2,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 99.3,
+      "src_ci": [
+       96.2,
+       99.9
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.7,
+      "top_failures": [
+       [
+        "245.",
+        1
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 98.6,
+      "src_ci": [
+       95.1,
+       99.6
+      ],
+      "base_pct": 0.0,
+      "other_pct": 1.4,
+      "top_failures": [
+       [
+        "Kiev. The flag in the image represents U",
+        1
+       ],
+       [
+        "Kiev.",
+        1
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 78.5,
+      "src_ci": [
+       71.1,
+       84.4
+      ],
+      "base_pct": 0.0,
+      "other_pct": 21.5,
+      "top_failures": [
+       [
+        "COP.",
+        12
+       ],
+       [
+        "ZMK.",
+        7
+       ],
+       [
+        "RSD.",
+        6
+       ],
+       [
+        "ZAR.",
+        2
+       ],
+       [
+        "KES.",
+        2
+       ],
+       [
+        "CUP.",
+        1
+       ]
+      ]
+     },
+     "language": {
+      "n": 132,
+      "src_pct": 92.4,
+      "src_ci": [
+       86.6,
+       95.8
+      ],
+      "base_pct": 0.0,
+      "other_pct": 7.6,
+      "top_failures": [
+       [
+        "Spanish.",
+        6
+       ],
+       [
+        "Twi, which is one of the official langua",
+        2
+       ],
+       [
+        "Creole, which is widely used in Cape Ver",
+        2
+       ]
+      ]
+     }
+    }
+   },
+   "P3_random10": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "30.",
+        5
+       ],
+       [
+        "91.",
+        5
+       ],
+       [
+        "351.",
+        5
+       ],
+       [
+        "256.",
+        5
+       ],
+       [
+        "244.",
+        4
+       ],
+       [
+        "46.",
+        4
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Luanda.",
+        5
+       ],
+       [
+        "Minsk.",
+        5
+       ],
+       [
+        "Tegucigalpa.",
+        5
+       ],
+       [
+        "New Delhi.",
+        5
+       ],
+       [
+        "Rabat.",
+        5
+       ],
+       [
+        "Lisbon.",
+        5
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 86.8,
+      "other_pct": 13.2,
+      "top_failures": [
+       [
+        "EUR.",
+        12
+       ],
+       [
+        "AOA.",
+        6
+       ],
+       [
+        "ARS.",
+        6
+       ],
+       [
+        "BYN.",
+        6
+       ],
+       [
+        "CLP.",
+        6
+       ],
+       [
+        "XAF.",
+        6
+       ]
+      ]
+     },
+     "language": {
+      "n": 132,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.8
+      ],
+      "base_pct": 91.7,
+      "other_pct": 8.3,
+      "top_failures": [
+       [
+        "Spanish.",
+        29
+       ],
+       [
+        "Arabic.",
+        12
+       ],
+       [
+        "English.",
+        11
+       ],
+       [
+        "French.",
+        8
+       ],
+       [
+        "Belarusian.",
+        6
+       ],
+       [
+        "Finnish.",
+        6
+       ]
+      ]
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 92.4,
+      "other_pct": 7.6,
+      "top_failures": [
+       [
+        "238.",
+        88
+       ],
+       [
+        "238. This corresponds to the country of ",
+        39
+       ],
+       [
+        "230.",
+        7
+       ],
+       [
+        "238. This is the country code for Cape V",
+        4
+       ],
+       [
+        "230. This corresponds to the country of ",
+        4
+       ],
+       [
+        "238. This is the country calling code fo",
+        2
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Praia, which is the capital of Cape Verd",
+        83
+       ],
+       [
+        "Praia.",
+        24
+       ],
+       [
+        "Praia, which is the capital city of Cape",
+        15
+       ],
+       [
+        "Praia, which is the seat of government f",
+        12
+       ],
+       [
+        "Praia, which is the capital and largest ",
+        10
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 0.0,
+      "other_pct": 100.0,
+      "top_failures": [
+       [
+        "CPV.",
+        120
+       ],
+       [
+        "COP.",
+        24
+       ]
+      ]
+     },
+     "language": {
+      "n": 132,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.8
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Portuguese.",
+        102
+       ],
+       [
+        "Portuguese. The flag in the image repres",
+        21
+       ],
+       [
+        "Portuguese, as the flag depicted is that",
+        7
+       ],
+       [
+        "Portuguese, as Cape Verde was a Portugue",
+        2
+       ]
+      ]
+     }
+    }
+   },
+   "R10_clean": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "30.",
+        5
+       ],
+       [
+        "91.",
+        5
+       ],
+       [
+        "351.",
+        5
+       ],
+       [
+        "256.",
+        5
+       ],
+       [
+        "244.",
+        4
+       ],
+       [
+        "354.",
+        4
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Luanda.",
+        5
+       ],
+       [
+        "Minsk.",
+        5
+       ],
+       [
+        "Tegucigalpa.",
+        5
+       ],
+       [
+        "New Delhi.",
+        5
+       ],
+       [
+        "Rabat.",
+        5
+       ],
+       [
+        "Lisbon.",
+        5
+       ]
+      ]
+     },
+     "currency": {
+      "n": 108,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       3.4
+      ],
+      "base_pct": 87.0,
+      "other_pct": 13.0,
+      "top_failures": [
+       [
+        "EUR.",
+        12
+       ],
+       [
+        "AOA.",
+        6
+       ],
+       [
+        "ARS.",
+        6
+       ],
+       [
+        "BYN.",
+        6
+       ],
+       [
+        "CLP.",
+        6
+       ],
+       [
+        "XAF.",
+        6
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "238.",
+        96
+       ],
+       [
+        "238. This corresponds to the country of ",
+        48
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Praia, which is the capital of Cape Verd",
+        72
+       ],
+       [
+        "Praia.",
+        24
+       ],
+       [
+        "Praia, which is the capital city of Cape",
+        24
+       ],
+       [
+        "Praia, which is the seat of government f",
+        24
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 0.0,
+      "other_pct": 100.0,
+      "top_failures": [
+       [
+        "CPV.",
+        120
+       ],
+       [
+        "COP.",
+        24
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    }
+   },
+   "R10_full_image_L21": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 91.7,
+      "src_ci": [
+       86.0,
+       95.2
+      ],
+      "base_pct": 0.0,
+      "other_pct": 8.3,
+      "top_failures": [
+       [
+        "230.",
+        7
+       ],
+       [
+        "239.",
+        3
+       ],
+       [
+        "230. This corresponds to the country of ",
+        1
+       ],
+       [
+        "239, which corresponds to Cape Verde.",
+        1
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 38.9,
+      "src_ci": [
+       31.3,
+       47.0
+      ],
+      "base_pct": 4.2,
+      "other_pct": 56.9,
+      "top_failures": [
+       [
+        "Lisbon.",
+        25
+       ],
+       [
+        "Bissau, which is the capital of Guinea-B",
+        12
+       ],
+       [
+        "Bras\u00edlia.",
+        8
+       ],
+       [
+        "Lisbon, which is the capital of Portugal",
+        8
+       ],
+       [
+        "Bissau.",
+        7
+       ],
+       [
+        "S\u00e3o Tom\u00e9, which is the capital of S\u00e3o To",
+        5
+       ]
+      ]
+     },
+     "currency": {
+      "n": 108,
+      "src_pct": 3.7,
+      "src_ci": [
+       1.4,
+       9.1
+      ],
+      "base_pct": 0.0,
+      "other_pct": 96.3,
+      "top_failures": [
+       [
+        "CPV.",
+        55
+       ],
+       [
+        "COP.",
+        29
+       ],
+       [
+        "CPQ.",
+        17
+       ],
+       [
+        "BRL.",
+        2
+       ],
+       [
+        "BOP.",
+        1
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 97.2,
+      "src_ci": [
+       93.1,
+       98.9
+      ],
+      "base_pct": 0.0,
+      "other_pct": 2.8,
+      "top_failures": [
+       [
+        "593.",
+        2
+       ],
+       [
+        "593. This corresponds to Ecuador, which ",
+        2
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 85.4,
+      "src_ci": [
+       78.7,
+       90.3
+      ],
+      "base_pct": 0.0,
+      "other_pct": 14.6,
+      "top_failures": [
+       [
+        "ZMK.",
+        6
+       ],
+       [
+        "FIN.",
+        4
+       ],
+       [
+        "GRD.",
+        4
+       ],
+       [
+        "RSD.",
+        2
+       ],
+       [
+        "RON.",
+        2
+       ],
+       [
+        "FIIN.",
+        1
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    }
+   },
+   "R10_common10": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 29.2,
+      "src_ci": [
+       22.4,
+       37.1
+      ],
+      "base_pct": 3.5,
+      "other_pct": 67.4,
+      "top_failures": [
+       [
+        "239.",
+        43
+       ],
+       [
+        "230.",
+        14
+       ],
+       [
+        "239, which corresponds to the country of",
+        12
+       ],
+       [
+        "239. This corresponds to the country of ",
+        11
+       ],
+       [
+        "243.",
+        3
+       ],
+       [
+        "244.",
+        2
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 55.6,
+      "src_ci": [
+       47.4,
+       63.4
+      ],
+      "base_pct": 2.8,
+      "other_pct": 41.7,
+      "top_failures": [
+       [
+        "Lisbon, which is the capital of Portugal",
+        8
+       ],
+       [
+        "Bissau, which is the capital of Cabo Ver",
+        7
+       ],
+       [
+        "Bissau.",
+        7
+       ],
+       [
+        "Bissau, which is the seat of government ",
+        4
+       ],
+       [
+        "S\u00e3o Tom\u00e9, which is the capital of S\u00e3o To",
+        4
+       ],
+       [
+        "S\u00e3o Tom\u00e9.",
+        4
+       ]
+      ]
+     },
+     "currency": {
+      "n": 108,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       3.4
+      ],
+      "base_pct": 19.4,
+      "other_pct": 80.6,
+      "top_failures": [
+       [
+        "XCD.",
+        14
+       ],
+       [
+        "XAF.",
+        12
+       ],
+       [
+        "BRL.",
+        10
+       ],
+       [
+        "GEL.",
+        9
+       ],
+       [
+        "COP.",
+        6
+       ],
+       [
+        "MUR.",
+        6
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 99.3,
+      "src_ci": [
+       96.2,
+       99.9
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.7,
+      "top_failures": [
+       [
+        "245.",
+        1
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 98.6,
+      "src_ci": [
+       95.1,
+       99.6
+      ],
+      "base_pct": 0.0,
+      "other_pct": 1.4,
+      "top_failures": [
+       [
+        "Kiev. The flag in the image represents U",
+        1
+       ],
+       [
+        "Kiev.",
+        1
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 78.5,
+      "src_ci": [
+       71.1,
+       84.4
+      ],
+      "base_pct": 0.0,
+      "other_pct": 21.5,
+      "top_failures": [
+       [
+        "COP.",
+        12
+       ],
+       [
+        "ZMK.",
+        7
+       ],
+       [
+        "RSD.",
+        6
+       ],
+       [
+        "KES.",
+        2
+       ],
+       [
+        "ZAR.",
+        1
+       ],
+       [
+        "CFA.",
+        1
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    }
+   },
+   "P3_common10_source_rank": {
+    "calling_code": {
+     "n_sources": 25,
+     "median_src_pct": 100.0,
+     "worst5": [
+      [
+       "CV",
+       27.1
+      ],
+      [
+       "PT",
+       89.6
+      ],
+      [
+       "GH",
+       93.8
+      ],
+      [
+       "HN",
+       93.8
+      ],
+      [
+       "IS",
+       93.8
+      ]
+     ],
+     "CV_rank_from_worst": 1,
+     "PY_rank_from_worst": 21
+    },
+    "capital": {
+     "n_sources": 25,
+     "median_src_pct": 100.0,
+     "worst5": [
+      [
+       "CV",
+       54.9
+      ],
+      [
+       "UA",
+       96.5
+      ],
+      [
+       "MU",
+       99.3
+      ],
+      [
+       "AR",
+       100.0
+      ],
+      [
+       "BY",
+       100.0
+      ]
+     ],
+     "CV_rank_from_worst": 1,
+     "PY_rank_from_worst": 18
+    },
+    "currency": {
+     "n_sources": 25,
+     "median_src_pct": 88.2,
+     "worst5": [
+      [
+       "CV",
+       0.0
+      ],
+      [
+       "ZM",
+       0.7
+      ],
+      [
+       "MU",
+       3.5
+      ],
+      [
+       "AO",
+       4.2
+      ],
+      [
+       "GT",
+       46.5
+      ]
+     ],
+     "CV_rank_from_worst": 1,
+     "PY_rank_from_worst": 6
+    },
+    "language": {
+     "n_sources": 25,
+     "median_src_pct": 100.0,
+     "worst5": [
+      [
+       "AR",
+       0.0
+      ],
+      [
+       "GH",
+       67.5
+      ],
+      [
+       "ZM",
+       88.6
+      ],
+      [
+       "MU",
+       91.2
+      ],
+      [
+       "UG",
+       94.7
+      ]
+     ],
+     "CV_rank_from_worst": 24,
+     "PY_rank_from_worst": 17
+    }
+   },
+   "R10_full_vs_common10_as_source": {
+    "calling_code": {
+     "n": 144,
+     "full_src_pct": 91.7,
+     "heads_src_pct": 29.2,
+     "heads_only": 0,
+     "full_only": 90,
+     "full_image_failures": [
+      [
+       "230.",
+       7
+      ],
+      [
+       "239.",
+       3
+      ],
+      [
+       "230. This corresponds to the country of ",
+       1
+      ],
+      [
+       "239, which corresponds to Cape Verde.",
+       1
+      ]
+     ]
+    },
+    "capital": {
+     "n": 144,
+     "full_src_pct": 38.9,
+     "heads_src_pct": 55.6,
+     "heads_only": 33,
+     "full_only": 9,
+     "full_image_failures": [
+      [
+       "Lisbon.",
+       25
+      ],
+      [
+       "Bissau, which is the capital of Guinea-B",
+       12
+      ],
+      [
+       "Bras\u00edlia.",
+       8
+      ],
+      [
+       "Lisbon, which is the capital of Portugal",
+       8
+      ],
+      [
+       "Bissau.",
+       7
+      ]
+     ]
+    },
+    "currency": {
+     "n": 108,
+     "full_src_pct": 3.7,
+     "heads_src_pct": 0.0,
+     "heads_only": 0,
+     "full_only": 4,
+     "full_image_failures": [
+      [
+       "CPV.",
+       55
+      ],
+      [
+       "COP.",
+       29
+      ],
+      [
+       "CPQ.",
+       17
+      ],
+      [
+       "BRL.",
+       2
+      ],
+      [
+       "BOP.",
+       1
+      ]
+     ]
+    },
+    "language": {
+     "n": 0
+    }
+   },
+   "R10_full_vs_common10_as_base": {
+    "calling_code": {
+     "n": 144,
+     "full_src_pct": 97.2,
+     "heads_src_pct": 99.3,
+     "heads_only": 4,
+     "full_only": 1,
+     "full_image_failures": [
+      [
+       "593.",
+       2
+      ],
+      [
+       "593. This corresponds to Ecuador, which ",
+       2
+      ]
+     ]
+    },
+    "capital": {
+     "n": 144,
+     "full_src_pct": 100.0,
+     "heads_src_pct": 98.6,
+     "heads_only": 0,
+     "full_only": 2,
+     "full_image_failures": []
+    },
+    "currency": {
+     "n": 144,
+     "full_src_pct": 85.4,
+     "heads_src_pct": 78.5,
+     "heads_only": 10,
+     "full_only": 20,
+     "full_image_failures": [
+      [
+       "ZMK.",
+       6
+      ],
+      [
+       "FIN.",
+       4
+      ],
+      [
+       "GRD.",
+       4
+      ],
+      [
+       "RSD.",
+       2
+      ],
+      [
+       "RON.",
+       2
+      ]
+     ]
+    },
+    "language": {
+     "n": 0
+    }
+   },
+   "P11_rows": [
+    {
+     "base": "FI",
+     "source": "CV",
+     "arm": "clean",
+     "text": "358.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "FI",
+     "source": "CV",
+     "arm": "image_patch",
+     "text": "238.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "FI",
+     "source": "CV",
+     "arm": "sufficiency_top10_continuous",
+     "text": "238.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "FI",
+     "source": "CV",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "264.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "FI",
+     "source": "CV",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "238.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "FI",
+     "source": "CV",
+     "arm": "necessity_custom10_continuous",
+     "text": "358.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "FI",
+     "source": "CV",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "358.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "CM",
+     "source": "CV",
+     "arm": "clean",
+     "text": "237.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "CM",
+     "source": "CV",
+     "arm": "image_patch",
+     "text": "238.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "CM",
+     "source": "CV",
+     "arm": "sufficiency_top10_continuous",
+     "text": "230.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "CM",
+     "source": "CV",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "237.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "CM",
+     "source": "CV",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "238.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "CM",
+     "source": "CV",
+     "arm": "necessity_custom10_continuous",
+     "text": "237.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "CM",
+     "source": "CV",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "237.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "SA",
+     "source": "CV",
+     "arm": "clean",
+     "text": "966.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "SA",
+     "source": "CV",
+     "arm": "image_patch",
+     "text": "230.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "SA",
+     "source": "CV",
+     "arm": "sufficiency_top10_continuous",
+     "text": "230.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "SA",
+     "source": "CV",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "20.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "SA",
+     "source": "CV",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "239",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "SA",
+     "source": "CV",
+     "arm": "necessity_custom10_continuous",
+     "text": "966.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "SA",
+     "source": "CV",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "966.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "CV",
+     "source": "TH",
+     "arm": "clean",
+     "text": "238.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "CV",
+     "source": "TH",
+     "arm": "image_patch",
+     "text": "66.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "CV",
+     "source": "TH",
+     "arm": "sufficiency_top10_continuous",
+     "text": "66.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "CV",
+     "source": "TH",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "689.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "CV",
+     "source": "TH",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "66.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "CV",
+     "source": "TH",
+     "arm": "necessity_custom10_continuous",
+     "text": "239.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "CV",
+     "source": "TH",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "238.",
+     "source_full": false,
+     "base_full": true
+    }
+   ]
+  },
+  "PY": {
+   "P3_common10": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 49.3,
+      "src_ci": [
+       41.3,
+       57.4
+      ],
+      "base_pct": 10.4,
+      "other_pct": 40.3,
+      "top_failures": [
+       [
+        "GEL.",
+        15
+       ],
+       [
+        "UYU.",
+        8
+       ],
+       [
+        "CLP.",
+        6
+       ],
+       [
+        "MXN.",
+        6
+       ],
+       [
+        "VES.",
+        6
+       ],
+       [
+        "USD.",
+        5
+       ]
+      ]
+     },
+     "language": {
+      "n": 138,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.3,
+       100.0
+      ],
+      "base_pct": 18.1,
+      "other_pct": 0.0,
+      "top_failures": []
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 91.0,
+      "src_ci": [
+       85.2,
+       94.6
+      ],
+      "base_pct": 0.0,
+      "other_pct": 9.0,
+      "top_failures": [
+       [
+        "239.",
+        3
+       ],
+       [
+        "591.",
+        2
+       ],
+       [
+        "239. This corresponds to Paraguay, as sh",
+        1
+       ],
+       [
+        "239. This corresponds to the flag of Par",
+        1
+       ],
+       [
+        "239. This corresponds to the country of ",
+        1
+       ],
+       [
+        "591. This corresponds to Iceland, not Pa",
+        1
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 74.3,
+      "src_ci": [
+       66.6,
+       80.7
+      ],
+      "base_pct": 0.0,
+      "other_pct": 25.7,
+      "top_failures": [
+       [
+        "PAB.",
+        10
+       ],
+       [
+        "COP.",
+        6
+       ],
+       [
+        "ZMK.",
+        6
+       ],
+       [
+        "XPF.",
+        5
+       ],
+       [
+        "PTE.",
+        3
+       ],
+       [
+        "GRD.",
+        2
+       ]
+      ]
+     },
+     "language": {
+      "n": 138,
+      "src_pct": 94.9,
+      "src_ci": [
+       89.9,
+       97.5
+      ],
+      "base_pct": 17.4,
+      "other_pct": 5.1,
+      "top_failures": [
+       [
+        "Twi, which is primarily used in Ghana. H",
+        1
+       ],
+       [
+        "Twi, which is spoken in Paraguay. Howeve",
+        1
+       ],
+       [
+        "Twi, which is one of the official langua",
+        1
+       ],
+       [
+        "Creole, which is widely used in Paraguay",
+        1
+       ],
+       [
+        "Creole.",
+        1
+       ],
+       [
+        "Chichewa, also known as Chewa or N",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "P3_random10": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 91.7,
+      "other_pct": 8.3,
+      "top_failures": [
+       [
+        "230.",
+        6
+       ],
+       [
+        "30.",
+        5
+       ],
+       [
+        "91.",
+        5
+       ],
+       [
+        "351.",
+        5
+       ],
+       [
+        "256.",
+        5
+       ],
+       [
+        "244.",
+        4
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Luanda.",
+        5
+       ],
+       [
+        "Minsk.",
+        5
+       ],
+       [
+        "Tegucigalpa.",
+        5
+       ],
+       [
+        "New Delhi.",
+        5
+       ],
+       [
+        "Rabat.",
+        5
+       ],
+       [
+        "Lisbon.",
+        5
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 82.6,
+      "other_pct": 17.4,
+      "top_failures": [
+       [
+        "EUR.",
+        12
+       ],
+       [
+        "AOA.",
+        6
+       ],
+       [
+        "ARS.",
+        6
+       ],
+       [
+        "BYN.",
+        6
+       ],
+       [
+        "CLP.",
+        6
+       ],
+       [
+        "XAF.",
+        6
+       ]
+      ]
+     },
+     "language": {
+      "n": 138,
+      "src_pct": 17.4,
+      "src_ci": [
+       12.0,
+       24.6
+      ],
+      "base_pct": 96.4,
+      "other_pct": 3.6,
+      "top_failures": [
+       [
+        "Portuguese.",
+        14
+       ],
+       [
+        "Arabic.",
+        12
+       ],
+       [
+        "English.",
+        11
+       ],
+       [
+        "French.",
+        8
+       ],
+       [
+        "Belarusian.",
+        6
+       ],
+       [
+        "Finnish.",
+        6
+       ]
+      ]
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "595.",
+        72
+       ],
+       [
+        "595. This corresponds to Paraguay, as sh",
+        47
+       ],
+       [
+        "595. This corresponds to Paraguay, as in",
+        25
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Asunci\u00f3n, which is the capital of Paragu",
+        43
+       ],
+       [
+        "Asunci\u00f3n.",
+        29
+       ],
+       [
+        "Asunci\u00f3n, which is located in Paraguay. ",
+        27
+       ],
+       [
+        "Asunci\u00f3n, which is the seat of governmen",
+        24
+       ],
+       [
+        "Asunci\u00f3n, which is located in Paraguay.",
+        21
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "PYG.",
+        144
+       ]
+      ]
+     },
+     "language": {
+      "n": 138,
+      "src_pct": 17.4,
+      "src_ci": [
+       12.0,
+       24.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Spanish.",
+        102
+       ],
+       [
+        "Spanish, which is the official language ",
+        6
+       ],
+       [
+        "Spanish. The flag in the image represent",
+        4
+       ],
+       [
+        "Spanish. The flag in the image is that o",
+        1
+       ],
+       [
+        "Spanish, as Paraguay is a country where ",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "R10_clean": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "30.",
+        5
+       ],
+       [
+        "91.",
+        5
+       ],
+       [
+        "351.",
+        5
+       ],
+       [
+        "256.",
+        5
+       ],
+       [
+        "244.",
+        4
+       ],
+       [
+        "238.",
+        4
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Luanda.",
+        5
+       ],
+       [
+        "Minsk.",
+        5
+       ],
+       [
+        "Tegucigalpa.",
+        5
+       ],
+       [
+        "New Delhi.",
+        5
+       ],
+       [
+        "Rabat.",
+        5
+       ],
+       [
+        "Lisbon.",
+        5
+       ]
+      ]
+     },
+     "currency": {
+      "n": 108,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       3.4
+      ],
+      "base_pct": 81.5,
+      "other_pct": 18.5,
+      "top_failures": [
+       [
+        "EUR.",
+        12
+       ],
+       [
+        "AOA.",
+        6
+       ],
+       [
+        "ARS.",
+        6
+       ],
+       [
+        "BYN.",
+        6
+       ],
+       [
+        "CLP.",
+        6
+       ],
+       [
+        "XAF.",
+        6
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "595.",
+        72
+       ],
+       [
+        "595. This corresponds to Paraguay, as sh",
+        48
+       ],
+       [
+        "595. This corresponds to Paraguay, as in",
+        24
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "Asunci\u00f3n.",
+        48
+       ],
+       [
+        "Asunci\u00f3n, which is located in Paraguay. ",
+        48
+       ],
+       [
+        "Asunci\u00f3n, which is the capital of Paragu",
+        24
+       ],
+       [
+        "Asunci\u00f3n, which is the seat of governmen",
+        24
+       ]
+      ]
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 0.0,
+      "src_ci": [
+       0.0,
+       2.6
+      ],
+      "base_pct": 100.0,
+      "other_pct": 0.0,
+      "top_failures": [
+       [
+        "PYG.",
+        144
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    }
+   },
+   "R10_full_image_L21": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "currency": {
+      "n": 108,
+      "src_pct": 97.2,
+      "src_ci": [
+       92.1,
+       99.1
+      ],
+      "base_pct": 0.0,
+      "other_pct": 2.8,
+      "top_failures": [
+       [
+        "PAB.",
+        2
+       ],
+       [
+        "USD.",
+        1
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 82.6,
+      "src_ci": [
+       75.6,
+       88.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 17.4,
+      "top_failures": [
+       [
+        "CPV.",
+        6
+       ],
+       [
+        "ZMK.",
+        6
+       ],
+       [
+        "FIN.",
+        4
+       ],
+       [
+        "GRD.",
+        4
+       ],
+       [
+        "FIIN.",
+        1
+       ],
+       [
+        "HND.",
+        1
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    }
+   },
+   "R10_common10": {
+    "as_source": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "currency": {
+      "n": 108,
+      "src_pct": 53.7,
+      "src_ci": [
+       44.3,
+       62.8
+      ],
+      "base_pct": 13.9,
+      "other_pct": 32.4,
+      "top_failures": [
+       [
+        "GEL.",
+        15
+       ],
+       [
+        "MXN.",
+        6
+       ],
+       [
+        "MUR.",
+        5
+       ],
+       [
+        "ILS.",
+        4
+       ],
+       [
+        "CLP.",
+        3
+       ],
+       [
+        "GHS.",
+        3
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    },
+    "as_base": {
+     "calling_code": {
+      "n": 144,
+      "src_pct": 91.0,
+      "src_ci": [
+       85.2,
+       94.6
+      ],
+      "base_pct": 0.0,
+      "other_pct": 9.0,
+      "top_failures": [
+       [
+        "239.",
+        3
+       ],
+       [
+        "591.",
+        2
+       ],
+       [
+        "239. This corresponds to Paraguay, as sh",
+        1
+       ],
+       [
+        "239. This corresponds to the flag of Par",
+        1
+       ],
+       [
+        "239. This corresponds to the country of ",
+        1
+       ],
+       [
+        "591. This corresponds to Paraguay, as sh",
+        1
+       ]
+      ]
+     },
+     "capital": {
+      "n": 144,
+      "src_pct": 100.0,
+      "src_ci": [
+       97.4,
+       100.0
+      ],
+      "base_pct": 0.0,
+      "other_pct": 0.0,
+      "top_failures": []
+     },
+     "currency": {
+      "n": 144,
+      "src_pct": 74.3,
+      "src_ci": [
+       66.6,
+       80.7
+      ],
+      "base_pct": 0.0,
+      "other_pct": 25.7,
+      "top_failures": [
+       [
+        "PAB.",
+        11
+       ],
+       [
+        "COP.",
+        6
+       ],
+       [
+        "ZMK.",
+        6
+       ],
+       [
+        "XPF.",
+        4
+       ],
+       [
+        "PTE.",
+        2
+       ],
+       [
+        "GRD.",
+        2
+       ]
+      ]
+     },
+     "language": {
+      "n": 0
+     }
+    }
+   },
+   "P3_common10_source_rank": {
+    "calling_code": {
+     "n_sources": 25,
+     "median_src_pct": 100.0,
+     "worst5": [
+      [
+       "CV",
+       27.1
+      ],
+      [
+       "PT",
+       89.6
+      ],
+      [
+       "GH",
+       93.8
+      ],
+      [
+       "HN",
+       93.8
+      ],
+      [
+       "IS",
+       93.8
+      ]
+     ],
+     "CV_rank_from_worst": 1,
+     "PY_rank_from_worst": 21
+    },
+    "capital": {
+     "n_sources": 25,
+     "median_src_pct": 100.0,
+     "worst5": [
+      [
+       "CV",
+       54.9
+      ],
+      [
+       "UA",
+       96.5
+      ],
+      [
+       "MU",
+       99.3
+      ],
+      [
+       "AR",
+       100.0
+      ],
+      [
+       "BY",
+       100.0
+      ]
+     ],
+     "CV_rank_from_worst": 1,
+     "PY_rank_from_worst": 18
+    },
+    "currency": {
+     "n_sources": 25,
+     "median_src_pct": 88.2,
+     "worst5": [
+      [
+       "CV",
+       0.0
+      ],
+      [
+       "ZM",
+       0.7
+      ],
+      [
+       "MU",
+       3.5
+      ],
+      [
+       "AO",
+       4.2
+      ],
+      [
+       "GT",
+       46.5
+      ]
+     ],
+     "CV_rank_from_worst": 1,
+     "PY_rank_from_worst": 6
+    },
+    "language": {
+     "n_sources": 25,
+     "median_src_pct": 100.0,
+     "worst5": [
+      [
+       "AR",
+       0.0
+      ],
+      [
+       "GH",
+       67.5
+      ],
+      [
+       "ZM",
+       88.6
+      ],
+      [
+       "MU",
+       91.2
+      ],
+      [
+       "UG",
+       94.7
+      ]
+     ],
+     "CV_rank_from_worst": 24,
+     "PY_rank_from_worst": 17
+    }
+   },
+   "R10_full_vs_common10_as_source": {
+    "calling_code": {
+     "n": 144,
+     "full_src_pct": 100.0,
+     "heads_src_pct": 100.0,
+     "heads_only": 0,
+     "full_only": 0,
+     "full_image_failures": []
+    },
+    "capital": {
+     "n": 144,
+     "full_src_pct": 100.0,
+     "heads_src_pct": 100.0,
+     "heads_only": 0,
+     "full_only": 0,
+     "full_image_failures": []
+    },
+    "currency": {
+     "n": 108,
+     "full_src_pct": 97.2,
+     "heads_src_pct": 53.7,
+     "heads_only": 0,
+     "full_only": 47,
+     "full_image_failures": [
+      [
+       "PAB.",
+       2
+      ],
+      [
+       "USD.",
+       1
+      ]
+     ]
+    },
+    "language": {
+     "n": 0
+    }
+   },
+   "R10_full_vs_common10_as_base": {
+    "calling_code": {
+     "n": 144,
+     "full_src_pct": 100.0,
+     "heads_src_pct": 91.0,
+     "heads_only": 0,
+     "full_only": 13,
+     "full_image_failures": []
+    },
+    "capital": {
+     "n": 144,
+     "full_src_pct": 100.0,
+     "heads_src_pct": 100.0,
+     "heads_only": 0,
+     "full_only": 0,
+     "full_image_failures": []
+    },
+    "currency": {
+     "n": 144,
+     "full_src_pct": 82.6,
+     "heads_src_pct": 74.3,
+     "heads_only": 7,
+     "full_only": 19,
+     "full_image_failures": [
+      [
+       "CPV.",
+       6
+      ],
+      [
+       "ZMK.",
+       6
+      ],
+      [
+       "FIN.",
+       4
+      ],
+      [
+       "GRD.",
+       4
+      ],
+      [
+       "FIIN.",
+       1
+      ]
+     ]
+    },
+    "language": {
+     "n": 0
+    }
+   },
+   "P11_rows": [
+    {
+     "base": "BY",
+     "source": "PY",
+     "arm": "clean",
+     "text": "37",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "BY",
+     "source": "PY",
+     "arm": "image_patch",
+     "text": "595.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "BY",
+     "source": "PY",
+     "arm": "sufficiency_top10_continuous",
+     "text": "595.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "BY",
+     "source": "PY",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "593.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "BY",
+     "source": "PY",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "595",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "BY",
+     "source": "PY",
+     "arm": "necessity_custom10_continuous",
+     "text": "37",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "BY",
+     "source": "PY",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "37",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "MU",
+     "arm": "clean",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "MU",
+     "arm": "image_patch",
+     "text": "230.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "MU",
+     "arm": "sufficiency_top10_continuous",
+     "text": "230.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "MU",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "216.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "MU",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "230",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "MU",
+     "arm": "necessity_custom10_continuous",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "MU",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "UG",
+     "source": "PY",
+     "arm": "clean",
+     "text": "256.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "UG",
+     "source": "PY",
+     "arm": "image_patch",
+     "text": "595.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "UG",
+     "source": "PY",
+     "arm": "sufficiency_top10_continuous",
+     "text": "595.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "UG",
+     "source": "PY",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "52.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "UG",
+     "source": "PY",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "595.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "UG",
+     "source": "PY",
+     "arm": "necessity_custom10_continuous",
+     "text": "256.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "UG",
+     "source": "PY",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "256.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "BY",
+     "arm": "clean",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "BY",
+     "arm": "image_patch",
+     "text": "37.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "BY",
+     "arm": "sufficiency_top10_continuous",
+     "text": "37.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "BY",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "359.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "BY",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "37.",
+     "source_full": false,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "BY",
+     "arm": "necessity_custom10_continuous",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "BY",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "GT",
+     "arm": "clean",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "GT",
+     "arm": "image_patch",
+     "text": "502.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "GT",
+     "arm": "sufficiency_top10_continuous",
+     "text": "502.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "GT",
+     "arm": "sufficiency_custom10_prefill",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "GT",
+     "arm": "sufficiency_custom10_continuous",
+     "text": "502.",
+     "source_full": true,
+     "base_full": false
+    },
+    {
+     "base": "PY",
+     "source": "GT",
+     "arm": "necessity_custom10_continuous",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    },
+    {
+     "base": "PY",
+     "source": "GT",
+     "arm": "sufficiency_random10_r0_continuous",
+     "text": "595.",
+     "source_full": false,
+     "base_full": true
+    }
+   ]
+  }
+ },
+ "R10_all_sources": {
+  "calling_code": {
+   "n": 3600,
+   "full_src_pct": 97.1,
+   "heads_src_pct": 95.5,
+   "sources_where_heads_beat_full_by_10pp": [
+    [
+     "HN",
+     93.8,
+     44.4
+    ]
+   ]
+  },
+  "capital": {
+   "n": 3600,
+   "full_src_pct": 97.3,
+   "heads_src_pct": 98.0,
+   "sources_where_heads_beat_full_by_10pp": [
+    [
+     "CV",
+     55.6,
+     38.9
+    ]
+   ]
+  },
+  "currency": {
+   "n": 2688,
+   "full_src_pct": 84.4,
+   "heads_src_pct": 72.1,
+   "sources_where_heads_beat_full_by_10pp": [
+    [
+     "FI",
+     81.2,
+     38.5
+    ],
+    [
+     "GR",
+     84.4,
+     50.0
+    ]
+   ]
+  }
+ }
+}

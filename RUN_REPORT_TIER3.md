@@ -167,7 +167,8 @@ The answer-format failure shrinks only slightly.
 | entity MLPs 4-9 @ mean | 84.3% | 80.1% |
 | readout 23-26 @ base | 1.7% | 1.7% |
 
-Text depends on the early entity-position MLPs much more than images do.
+Text depends on the early entity-position MLPs much more than images do. **[Corrected 2026-12-08, review C1:
+only @base; @mean shows no asymmetry, and the image site was all 144 image tokens.]**
 
 **P23 (flags/capital ceilings):**
 - `ring:0` reads 40.6 / 40.6 / 31.2 / 28.1 / 21.9 / 9.4% at L2-L22.
@@ -201,6 +202,7 @@ Block 19 is no keystone. `field` / `tok:-2` / `last_token` curves are in `result
 - `img_patch` 99.6%.
 - Knockout of object keys: 99.1%. Background keys: 97.4%.
 - With the question route cut as well: object 94.4%, background 90.6%, all mover keys **45.1%**.
+  **[Corrected 2026-12-08, review C4: "mover keys" = keys of every head in blocks 21-23.]**
 
 ## 4. Unexpected, verbatim
 

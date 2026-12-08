@@ -245,7 +245,10 @@ sequence = causal order), `tok:-K[:N]` (text window K back from the prompt end;
 specs in one model load, sharing the row sample.
 
 **`seq:before` is the only guaranteed NULL in the whole design, and is worth
-running before trusting any other zero.** Every image in an entity is one fixed
+running before trusting any other zero.** (Caveat, review 2026-12-02 C8: measured, it is NOT
+null -- exactly 5/32 = 15.6% at L0 and L1 on flags, brands and celebrities, while rings 3-4 read 0;
+P8 attributes this to the vision encoder mixing the object into earlier tokens. Rerun per-token at
+n=128, PAPER_TODO R18, before using it as a null.) Every image in an entity is one fixed
 canvas render with only the object's pixels varying, so background tokens that
 precede the object in raster order have bit-identical activations in base and
 source under causal attention -- patching them is provably a no-op and MUST

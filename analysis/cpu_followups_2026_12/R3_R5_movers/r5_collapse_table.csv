@@ -1,0 +1,17 @@
+entity,attribute,scoring,plateau_pct,collapse_half,collapse_maxdrop,maxdrop_ties,collapse_30,collapse_70,common10_cause,n_cause_rows,full_image_arm_cause,clean_cause,common10_over_full_image
+flags,capital,token,100.0,22,21,21 22,22,21,98.0,3600,,,
+flags,currency,token,100.0,22,22,22,23,22,72.2,3564,,,
+flags,language,token,100.0,22,22,22,22,22,93.8,3288,,,
+flags,calling_code,token,100.0,22,21,21,22,21,95.4,3600,,,
+brands,hq_country,text,100.0,21,22,22,22,21,96.0,322,99.4,0.0,0.966
+brands,industry,text,84.4,15,14,14 15 21,16,14,13.6,265,38.9,5.7,0.35
+brands,founded_year,text,93.8,14,14,14,19,13,11.7,171,43.9,0.0,0.267
+celebrities,nationality,text,100.0,22,22,22,22,21,89.1,494,96.4,1.8,0.924
+celebrities,native_language,text,100.0,22,22,22,22,21,91.3,459,99.8,0.0,0.915
+celebrities,occupation,text,100.0,14,13,13,14,13,0.4,455,5.5,0.0,0.073
+celebrities,birth_year,text,84.4,13,13,13,14,13,8.3,531,31.8,0.0,0.261
+animals,native_continent,text,100.0,19,21,21,21,15,49.6,1734,90.9,2.4,0.546
+animals,primary_habitat,text,100.0,14,15,15,15,13,6.1,1714,90.2,2.0,0.068
+animals,body_covering,text,100.0,12,9,9,14,9,4.3,1554,61.7,0.3,0.07
+animals,taxonomic_class,text,100.0,14,14,14,15,13,1.4,1776,96.0,0.0,0.015
+animals,reproduction,text,96.9,9,9,9,12,9,6.9,1152,27.4,0.7,0.252

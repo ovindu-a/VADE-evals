@@ -32,7 +32,9 @@ answer position, not enriched at the subject.
     without the 8B weights.
   - [x] ~~**X3** on Idefics3 (2026-10-19, RUN_REPORT_PAPER_BATCH2.md §4)~~:
     - **Movers:** a six-head consensus (16.9, 16.11, 16.18, 22.20, 24.1, 24.3) is shared across
-      the five top-8s (p = 0.0005). The read is DISTRIBUTED over blocks 16-24: no window of ≤3
+      the five top-8s (p = 0.0005; **circular, review C6**: four flags traces share one patch; brands vs
+      flags is 2/8, p ≈ 0.01). The read is DISTRIBUTED over blocks 16-24 (**review C5: it is two-wave,
+      16-19 then 24; the 4.7% holds for capital only; see R20**): no window of ≤3
       blocks exceeds 4.7%, against Qwen's 21-23.
     - **Routers** exist and are redundant (all 192 heads needed for the shuffled-donor
       confirmation). They sit at blocks 12-17, depth 0.38-0.50, BEFORE the movers; on Qwen the
@@ -261,6 +263,25 @@ answer position, not enriched at the subject.
   - [ ] **[P0]** Rerun X2b's compose and crossmodal with `--movers common10` (and router top-16).
     The two negative / weak X2b results used the weak entity top-8 movers, while common10
     installs at 89-96% on these entities.
+- [ ] **[P0] X15: same role, model-specific sparsity** (PAPER_RUNBOOK.md §3 X15; molab notebook
+  `notebooks/x15_cross_model_heads.py`). Reviewers will not accept "same heads" across models, so the
+  cross-model claim is that the DISCOVERY PROCEDURE generalizes: run the rule-based pipeline unchanged
+  on Gemma-3-12B (Gemma LM), Pixtral-12B (Mistral-Nemo LM) and Idefics3-8B (rerun BY RULE at n=64,
+  replacing X3's hand-picked 16-24), and report per model the handoff window, k90 (smallest top-k
+  install reaching 90% of the image swap) with a block-matched random null, and the top-k heads.
+  Gemma-3 and Pixtral are Nikankin et al. (NeurIPS'25)'s non-Qwen models.
+  - [x] ~~Adapters + offline tests~~ (2026-10-29) `methods/adapters/{gemma3,pixtral}.py`,
+    `tests/test_{gemma3,pixtral}_adapter.py` (21 + 16 pass on CPU with the real processors, no
+    weights). New generic pieces, defaults unchanged for every earlier model: `ModelAdapter.head_dim`
+    (both have heads × head_dim ≠ hidden), `get_{attn,mlp}_output_module` (Gemma's post-sublayer
+    norms), `head_residual_writes`, computed `entity_ring1` boxes, Pixtral's row-broken image block
+    in `object_token_positions`; `head_trace --null_ks/--null_draws`; `methods/own_accuracy_prune.py`
+    (recognition + VADE's pruning rule through the adapter); `methods/x15_summary.py`.
+  - [ ] Run on molab: Gemma-3-4B smoke, then full (64 rows) on Gemma-3-12B, Pixtral-12B, Idefics3;
+    save the zip to `results/x15_cross_model_heads/`.
+  - [ ] Role checks on each model's own top-k (later step; `summary.json` has `role_checks` slots):
+    name-writing rank (`head_vocab_projection`), cross-modal swap (X1-style), mean-ablation
+    necessity (X11-style, block-matched random draws).
 - [ ] **[P1]** Relative-depth (~0.8) claim: Qwen2.5-VL-32B stage 1 (P34, F1). Otherwise weaken the
   claim to "late, block window per model".
 - [ ] **[P1]** 3B two-step handoff: separate windows plus a continuous install for calling_code
@@ -283,14 +304,21 @@ answer position, not enriched at the subject.
   multi-token artefact, not a second route. `results/tier3/decode_calling_code_k10/`
 - [x] ~~Object vs background key knockout (P27, A9)~~ Object keys 94.4%, background 90.6%, all
   mover keys 45.1% (question route cut). `results/tier3/route_ko_groups/`
+  **[Corrected 2026-12-08, review C4]** the `*_movers` arm cut keys for EVERY head of blocks
+  21-23 (`route_knockout.py` EdgeKnockout is all-heads), not the 10 movers. See R13 (§10b).
 - [ ] **[P1]** Regional entity code: dose (α) install and continent probe (P28, A8).
-- [ ] **[P1]** Settle the P5 caveat: under `--align matched`, the −16pp "donor asked a different
-  question" shift is not yet attributable to content.
+- [x] ~~**[P1]** Settle the P5 caveat: under `--align matched`, the −16pp "donor asked a different
+  question" shift is not yet attributable to content.~~ Settled (review C17): the shift is entirely
+  calling_code (25-42% vs 94-95%); step0-hold gives −1.1 pp, step0-only +0.4 pp. Multi-token replay,
+  not content (already in ATTRIBUTE_HEAD_EXPERIMENTS.md).
 
 ## 2. Image and text share the circuit
 
 - [x] ~~Early entity-position freeze for text vs image (P22)~~ Text depends on early entity MLPs
   (0.9%), images much less (32.3%). `results/tier3/text_Le4_freeze/`
+  **[Corrected 2026-12-08, review C1]** @base only. @mean: text 80.1% vs image 84.3%, so no
+  asymmetry under a neutral freeze. The image site was all 144 image tokens, not the object. Do not
+  claim an upstream difference until R9 (§10b).
 - [x] ~~**[P0]** Image-vs-text convergence (X1, `text_entity_contrast.py --phases crossmodal`)~~
   (RUN_REPORT_PAPER.md §3, 2026-10-19):
   - **Causal:** the movers' payload is modality-invariant. Text-run mover values installed into
@@ -373,3 +401,154 @@ answer position, not enriched at the subject.
 - [ ] **[P1]** Fix stale numbers in docs before quoting them: Z2, Z3 (name-rank null 52.4), Z5, Z7,
   Z8, Z9 (CLAIM_CANDIDATES.md §Z).
 - [ ] **[P1]** Report confidence intervals clustered by country throughout.
+
+## 9. Hold checks X11-X14 (molab, 2026-10-29; `results/x11_hold_checks/SUMMARY.md`)
+
+- [x] ~~**X11** Mover necessity under mean ablation, 10 block-matched random draws~~ Holds and gets
+  stronger: mean-ablation 89.0 → 26.8% (zero 38.2%), randoms ≤0.9 pp; language 48.8% (was 77.4% zeroed).
+- [x] ~~**X12** Attention cut-off (X10) at full scale~~ Flags (84) L24: self-only 79.4 / zero-attn 66.9 /
+  zero-MLP 2.3%; celebrities (84) 72.3 / 59.5 / 24.5%. Birth year: self-only 11% vs zero-attn 88%.
+  - [x] ~~Brands rerun~~ (7d8504d) L24 self-only 79.0 / zero-attn 37.0 / zero-MLP 31.1% (clean 79.6%).
+- [x] ~~**X13a** Crossmodal with common10 on brands/celebrities~~ cross ≈ same on both (52.3 vs 52.8,
+  52.2 vs 51.1; 52.5 vs 50.0, 52.5 vs 52.9), self/random ~0. Per attribute, entity facts transfer at
+  flags level: hq_country 100/100, nationality 95.7/91.4, native_language 93.6/89.4 (cross/same, image
+  recipient). Years ~20% and occupation/industry ~0% in BOTH modalities, which is why the pool is ~52%.
+- [x] ~~**X13b** Composition with common10 on brands/celebrities~~ Still fails: 0.0% / 12.3% (ceiling
+  83 / 82%). Routers alone move the question only 12.5 / 21.1%: the router top-8 is the bottleneck.
+  Report composition as flags-only.
+- [x] ~~**X14** Head vs MLP selective edit on celebrities~~ Does NOT replicate: MLP 23-26 readout
+  cause 4.7 / 5.0 / 11.4% (full swap 59 / 24 / 78%).
+  - [ ] ~~**[P0 for Flow B]** MLP block/rank sweep on celebrities (e.g. 24-27, rank 256) before the
+    selective-edit contrast is a cross-entity claim.~~ Superseded by **R11** (§10): the raw review
+    shows the edit was fit to colliding first tokens (" united"), so a higher rank cannot help.
+- [x] ~~Download the X11-X14 full zip~~ `results/x11_hold_checks/full/raw/`. X11 country-clustered: mean
+  ablation −62.2 pp [57.7, 67.0], 11.5 pp [7.7, 15.3] worse than zero ablation.
+
+## 10. Follow-ups from the raw-data review (2026-12-02)
+
+Source: `analysis/paper_review_2026_12_02/REPORT.md` (C = a correction, N = a new finding; the
+detail reports in `detail/` give file and row references). The working story is now **"seen and
+named entities meet at the same heads"**. Every item below says which claim it decides.
+Readiness:
+- **ready**: the current scripts can run it;
+- **code**: it needs a small change first.
+
+### 10a. CPU only (no GPU; do these first, because they change numbers everywhere)
+
+All done 2026-12-08: outputs and a summary in `analysis/cpu_followups_2026_12/README.md`
+(folder names below are relative to it).
+
+- [x] ~~**[P0] R1. Fix the benchmark labels and re-score**~~ (C12, C14).
+  - Argentina language "Guaraní" → Spanish. Also check NA, UZ, BZ, BD and ZM currency (ZMK/ZMW).
+  - Accept "a language spoken" answers on templates v3/v6, or score against own-answer golds.
+  - Drop cause rows where base and source share a label (48 on flags/language).
+  - Re-score P3, X11, X13, `flags_crossmodal` and Phase C with the CURRENT score.py.
+  - Add a no-intervention row (the floor is 2.37% on flags/language) to every method table.
+  → Done 2026-12-08 (`R1_labels/`): AR/UZ/NA/BZ language and CU currency fixed, 108 same-answer rows dropped. P3 language 93.8 → 99.9, random/floor 2.2 → 0.0, SAE → floor (0 / 19.6), PCA ring1 63.4 (entity swap), X11 mean −62.7 pp, language-under-zeroing 77.4 → 88.1. Crossmodal/X13 not re-scored (no text / no overlay).
+
+- [x] ~~**[P0] R2. Equivalence tests for the interchange**~~ (C2, N3).
+  - Row-level paired TOST (±5 pp, entity-clustered) on every crossmodal run (flags, x2b, x13).
+  - Paired test of the ld asymmetry: text-run values push harder in all 5 runs.
+  → Done (`R2_R4_crossmodal/`): pooled common10 equivalent at ±5 pp both directions (−0.8 [−2.7,1.0] / +0.6 [−1.8,3.2]); x2b celebrities (own top-8) NOT equivalent (text +14.5 pp). ld asymmetry significant in all 10 tests, pooled +0.38 [0.22,0.58]. Off-flags row identities reconstructed (1092/1093 unique).
+
+- [x] ~~**[P0] R3. Write up P9 as a main-text panel**~~ (N1). Superadditive 3.3× (image) / 3.9× (text);
+  same head ordering in both modalities; 22.13 and 23.17 inert in both, matching their weak name
+  projection. Closes §1's open P9 item.
+  → Done (`R3_R5_movers/`, panel PNG): 3.32× [2.84,3.98] / 3.94× [3.35,4.70]; best single 0.79%; 45/45 pairs ≥ 0; Spearman image vs text 0.98; 22.13/23.17 inert and weakest-named. LOO sums 0.90/0.80 of joint, not ≈1.
+
+- [x] ~~**[P0] R4. Same items fail in both modalities**~~ (N2). P(text fails | image fails) vs
+  P(text fails | image ok), for every crossmodal run, with CIs.
+  → Done: entity facts, P(text fails | image fails) 66.7% (same donor) / 92.0% (cross) vs 2.0-2.5% when image succeeds.
+
+- [x] ~~**[P1] R5. The collapse-depth predictor**~~ (N7). Plot the block where the full-image swap
+  collapses against common10 transfer for every attribute and entity. Replaces the post-hoc
+  "three groups" taxonomy (§3).
+  → Done: ρ = 0.82 over 16 attributes (within-entity permutation p ≈ 0.02), threshold rule 15-16/16; two clusters that coincide with entity-fact vs category, so a correlate, not a validated predictor.
+
+- [x] ~~**[P1] R6. Re-score existing logs**~~ (N8, F4):
+  - swap_trace at L22-23 by region / language family (coarse-to-fine arrival);
+  - the X2r gating split, re-scored on rows valid for every donor question (paired);
+  - the Cape Verde / Paraguay case study.
+  → Done (`R6_R7_rescores/`): language L23 wrong answers stay in the source's branch (82% on the clean 11-row residue, p = .001; thin); calling code has no region info beyond digit 1; X2r gating survives pairing (category −52 to −68 pp); CV worst source on 3 attributes.
+
+- [x] ~~**[P1] R7. Pre-check for R11:**~~ count first-token collisions among the celebrity labels and
+  own answers (" united" = US / UK).
+  → Done: 0% of celebrity/brand stored-label candidates match the emitted first token; ' united' covers 34 nationality items; own-answer divergence candidates collide 0 by construction (feeds R11).
+
+- [x] ~~**[P1] R8. Fix the doc errors the review found:**~~
+  - C2: 87.1 / 88.3 are head-SET installs;
+  - C4: P27's "movers" arm cut all 84 heads of 21-23;
+  - C5 / C6: Idefics3 is two-wave, and the independent overlap p is ≈ 0.01;
+  - C17: the head_cross shift is settled; R10 was killed, not "3 attributes by design";
+  - C8: CLAUDE.md's "seq:before is a guaranteed null";
+  - C11: DBM masks select 0 neurons;
+  - RUN_REPORT_PAPER.md:132 says "object tokens", but the site was all 144 image tokens.
+  → Done: dated 'review C#' notes in PAPER_TODO, PAPER_FLOWS, PAPER_CLAIM_AUDIT, RUN_REPORT_PAPER, RUN_REPORT_TIER3, RUN_REPORT_PAPER_BATCH2, CLAUDE.md.
+
+### 10b. Small GPU runs (one session; each decides one claim)
+
+- [ ] **[P0] R9. Rerun the upstream image-vs-text freeze properly** (C1).
+  - Decides: whether the modalities differ upstream at all. The 0.9 vs 32.3 is @base-only; @mean
+    is 80.1 vs 84.3.
+  - Run: `text_entity_contrast --phases freeze` with an OBJECT-ONLY image entity site (8 tokens,
+    not all 144). Arms: @base, @mean and a third-entity @other. Entities: flags, brands,
+    celebrities.
+  - **code:** an object-only image site, and an `other` freeze value.
+- [ ] **[P0] R10. Composition off flags with other router-k** (§4, X13b).
+  - Decides: does composition go back in the main text?
+  - The router sufficiency curve dips at k = 8 (brands 39.1 / 15.8 / 32.0 at k = 4 / 8 / 16;
+    celebrities 49.4 / 23.5 / 68.2).
+  - Run: `circuit_compose.py --entity brands|celebrities --movers common10 --router_k 4` and `16`.
+    Also try a router list ranked by phase-3 sufficiency (`--routers`).
+  - **ready.**
+- [ ] **[P0] R11. X14 refit with own-answer candidates** (C9 / X14).
+  - Decides: does site-dependent selectivity generalize past flags?
+  - Run: `readout_jacobian.py --entity celebrities --site mlp_hidden --blocks 23-26`, with candidate
+    tokens = the model's own unhooked answers at the base / source divergence point (as
+    `head_severed --gold own` does).
+  - **code:** a `--gold own` candidate mode in `readout_jacobian.candidates()`.
+- [ ] **[P1] R12. Necessity as a function of where the entity enters** (C3).
+  - Image patch at L14 / 16 / 18 / 20 / 21 / 22, then restore common10 at the last token, vs
+    10 block-matched random sets.
+  - Expected to turn "necessary only at L21" into a finding about the backup route.
+  - **ready** (head_trace / head_swap_vade `--patch_layer`).
+- [ ] **[P1] R13. Same-pairs 2×2 route knockout restricted to the 10 movers** (C4).
+  - Readout→image cut × question→image cut, mover heads only, plus single cuts, on the SAME pairs.
+  - **code:** a head-restricted `EdgeKnockout` (it currently cuts every head in the block).
+- [ ] **[P1] R14. Prompt-order control for the text condition** (C report §6).
+  - A text arm with the country name placed where the image sits (before the instruction), so the
+    instruction can attend to the entity in both conditions.
+  - Rerun the handoff curves and the crossmodal install.
+  - **code:** a prompt variant in `circuit_common.text_prompt`.
+- [ ] **[P1] R15. Cross-modal interchange at MLPs 23-26 and at the routers.** Extends "same lookup"
+  from freezes to interchange: install text-run MLP 23-26 outputs into image runs, and vice versa.
+  **code:** a crossmodal arm for the mlp_output site in text_entity_contrast.
+- [ ] **[P1] R16. Block-23 sublayer superadditivity figure** (N6).
+  - attn-only / mlp-only / both at the last token, L21-24, all four flags attributes, at n = 128.
+  - Existing numbers are n = 32.
+  - **ready** (`ceiling_sweep --sites attn_output mlp_output attn_output+mlp_output`).
+- [ ] **[P1] R17. One full-coverage head_trace** (`--patch_layer 21 --blocks 21 22 23 24 25 26 27`).
+  The phase-1c closed-identity check has never run with full coverage. **ready.**
+- [ ] **[P1] R18. Rerun the layer-28 cells on post-fix code** (C7), and per-token `seq:before` at
+  L0 at n = 128 (C8). **ready.**
+- [ ] **[P2] R19. Clean-arm hygiene:**
+  - vrh_ablation clean arm at batch size 1 or length-sorted (C16);
+  - DBM at L16 with ≥ 2 seeds and a higher `mask_lr` (C11);
+  - year DAS retrained with ≥ 5 target tokens (C13; a VADE-side change, not made from this repo).
+
+### 10c. Generality (the top reviewer risk; still open from §0)
+
+- [ ] **[P0] R20. Idefics3 two-wave windows** (C5).
+  - Run: `head_window_sweep --extra_windows 16-19 24 16.17.18.19.24 16.24` on the four flags
+    attributes + brands, plus phase 3 at k = 10 / 12 / 14 for k90. Add a late-attention-@mean
+    install arm (N9: freezing attention 25-31 raises transfer 41 → 78).
+  - Adopt the "layer before the largest single drop" patch rule. On every existing pipeline it
+    gives Idefics3 16, Qwen-3B 27 / 31 and InternVL 22.
+  - **ready.**
+- [ ] **[P0] R21. The shared-circuit chain on one non-Qwen language model:** handoff curves in both
+  modalities, head-set install, image↔text activation interchange, late-MLP freeze.
+  - Cheapest: Idefics3 (adapter + windows exist).
+  - Best answer to Venhoff and Nikankin: Gemma-3-12B (X15 adapter built).
+  - Alternative: LLaVA X4 (queued).
+- [ ] **[P1] R22. Nested discovery:** choose the window on training countries too, then rank heads;
+  100+ block-matched random sets (Kadir & Sonntag used 250).

@@ -1,0 +1,204 @@
+{
+ "no_intervention": {
+  "fixed": {
+   "AR/language/Spanish/iso": 414,
+   "GH/language/Twi/iso": 114,
+   "MU/language/English/iso": 114,
+   "ZM/language/Chichewa/iso": 114
+  },
+  "fixed_primary": {
+   "AR/language/Spanish/iso": 414,
+   "GH/language/Twi/iso": 114,
+   "MU/language/English/iso": 114,
+   "ZM/language/Chichewa/iso": 114,
+   "FI/language/Swedish/cause": 6
+  }
+ },
+ "P3/heads_heldout": {
+  "fixed": {
+   "AR/language/Spanish/cause": 114,
+   "AR/language/Spanish/iso": 72,
+   "GH/language/Twi/cause": 34,
+   "FI/language/Swedish/iso": 18,
+   "ZM/language/Chichewa/cause": 11,
+   "MU/language/Creole/cause": 10,
+   "UG/language/Swahili/cause": 6,
+   "UA/capital/Kiev/cause": 5,
+   "ZM/language/Bemba/cause": 1
+  },
+  "fixed_primary": {
+   "AR/language/Spanish/cause": 114,
+   "AR/language/Spanish/iso": 72,
+   "GH/language/Twi/cause": 34,
+   "FI/language/Swedish/iso": 18,
+   "ZM/language/Chichewa/cause": 11,
+   "MU/language/Creole/cause": 10,
+   "UG/language/Swahili/cause": 6,
+   "UA/capital/Kiev/cause": 5,
+   "ZM/language/Bemba/cause": 1
+  }
+ },
+ "P3/random_heads_heldout": {
+  "fixed": {
+   "AR/language/Spanish/iso": 414,
+   "GH/language/Twi/iso": 114,
+   "MU/language/Mauritian Creole/iso": 114,
+   "ZM/language/Chichewa/iso": 57
+  },
+  "fixed_primary": {
+   "AR/language/Spanish/iso": 414,
+   "GH/language/Twi/iso": 114,
+   "MU/language/Mauritian Creole/iso": 114,
+   "ZM/language/Chichewa/iso": 57,
+   "FI/language/Swedish/cause": 6
+  }
+ },
+ "P3/heads_heldout_per_attr": {
+  "fixed": {
+   "AR/language/Spanish/cause": 114,
+   "AR/language/Spanish/iso": 72,
+   "GH/language/Twi/cause": 33,
+   "FI/language/Swedish/iso": 18,
+   "ZM/language/Chichewa/cause": 10,
+   "UA/capital/Kiev/cause": 8,
+   "MU/language/Creole/cause": 8,
+   "UG/language/Swahili/cause": 6,
+   "ZM/language/Bemba/cause": 1
+  },
+  "fixed_primary": {
+   "AR/language/Spanish/cause": 114,
+   "AR/language/Spanish/iso": 72,
+   "GH/language/Twi/cause": 33,
+   "FI/language/Swedish/iso": 18,
+   "ZM/language/Chichewa/cause": 10,
+   "UA/capital/Kiev/cause": 8,
+   "MU/language/Creole/cause": 8,
+   "UG/language/Swahili/cause": 6,
+   "ZM/language/Bemba/cause": 1
+  }
+ },
+ "P3/random_heads_heldout_per_attr": {
+  "fixed": {
+   "AR/language/Spanish/iso": 414,
+   "GH/language/Twi/iso": 114,
+   "MU/language/Mauritian Creole/iso": 114,
+   "ZM/language/Chichewa/iso": 57
+  },
+  "fixed_primary": {
+   "AR/language/Spanish/iso": 414,
+   "GH/language/Twi/iso": 114,
+   "MU/language/Mauritian Creole/iso": 114,
+   "ZM/language/Chichewa/iso": 57,
+   "FI/language/Swedish/cause": 6
+  }
+ },
+ "PhaseC/flags_flag_only_pca": {
+  "fixed": {
+   "AR/language/Spanish/cause": 104,
+   "GH/language/Twi/cause": 18,
+   "UG/language/Swahili/cause": 15,
+   "UA/capital/Kiev/iso": 8,
+   "MU/language/Creole/cause": 4,
+   "BY/language/Russian/cause": 4
+  },
+  "fixed_primary": {
+   "AR/language/Spanish/cause": 104,
+   "GH/language/Twi/cause": 18,
+   "UG/language/Swahili/cause": 15,
+   "UA/capital/Kiev/iso": 8,
+   "FI/language/Swedish/cause": 6,
+   "MU/language/Creole/cause": 4,
+   "BY/language/Russian/cause": 4
+  }
+ },
+ "PhaseC/flags_flag_ring1_pca": {
+  "fixed": {
+   "AR/language/Spanish/cause": 114,
+   "UG/language/Swahili/cause": 46,
+   "GH/language/Twi/cause": 32,
+   "BY/language/Russian/cause": 3,
+   "MU/language/Creole/cause": 1,
+   "UA/capital/Kiev/iso": 1
+  },
+  "fixed_primary": {
+   "AR/language/Spanish/cause": 114,
+   "UG/language/Swahili/cause": 46,
+   "GH/language/Twi/cause": 32,
+   "FI/language/Swedish/cause": 5,
+   "BY/language/Russian/cause": 3,
+   "MU/language/Creole/cause": 1,
+   "UA/capital/Kiev/iso": 1
+  }
+ },
+ "PhaseC/flags_flag_only_sae": {
+  "fixed": {},
+  "fixed_primary": {
+   "FI/language/Swedish/cause": 6
+  }
+ },
+ "PhaseC/flags_flag_ring1_sae": {
+  "fixed": {},
+  "fixed_primary": {
+   "FI/language/Swedish/cause": 6
+  }
+ },
+ "PhaseC/flags_flag_only_sae_kagglepool": {
+  "fixed": {},
+  "fixed_primary": {
+   "FI/language/Swedish/cause": 6
+  }
+ },
+ "PhaseC/flags_flag_ring1_sae_kagglepool": {
+  "fixed": {
+   "AR/language/Spanish/cause": 47,
+   "UA/capital/Kiev/iso": 12,
+   "GH/language/Twi/cause": 10,
+   "BY/language/Russian/cause": 3,
+   "UG/language/Swahili/cause": 3
+  },
+  "fixed_primary": {
+   "AR/language/Spanish/cause": 47,
+   "UA/capital/Kiev/iso": 12,
+   "GH/language/Twi/cause": 10,
+   "FI/language/Swedish/cause": 6,
+   "BY/language/Russian/cause": 3,
+   "UG/language/Swahili/cause": 3
+  }
+ },
+ "X11": {
+  "AR/language/Spanish": 48,
+  "BZ/language/English": 48,
+  "UZ/language/Uzbek": 48,
+  "CU/currency/CUP": 45,
+  "NA/language/English": 45,
+  "BD/language/Bengali": 26,
+  "KE/language/English": 20,
+  "BE/language/French": 17,
+  "BE/language/German": 2,
+  "IE/language/English": 2,
+  "AF/language/Pashto": 1,
+  "SG/language/Malay": 1,
+  "CY/language/Turkish": 1,
+  "LU/language/French": 1,
+  "LU/language/German": 1,
+  "PK/language/English": 1,
+  "RW/language/English": 1
+ },
+ "P2": {
+  "AR/language/Spanish": 16,
+  "BZ/language/English": 16,
+  "UZ/language/Uzbek": 16,
+  "CU/currency/CUP": 14,
+  "BD/language/Bengali": 8,
+  "KE/language/English": 7,
+  "BE/language/French": 5,
+  "BE/language/German": 2,
+  "NA/language/English": 2,
+  "AF/language/Pashto": 1,
+  "CY/language/Turkish": 1,
+  "LU/language/French": 1,
+  "LU/language/German": 1,
+  "PK/language/English": 1,
+  "RW/language/English": 1
+ }
+}

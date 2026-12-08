@@ -1,0 +1,6692 @@
+{
+ "tokenizer": "~/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-7B-Instruct/snapshots/cc594898137f460bfe9f0759e9844b3ce807cfb5/tokenizer.json",
+ "entities": {
+  "celebrities": {
+   "clean_file": "results/x11_hold_checks/full/raw/x14_celebrities_mlp/clean.jsonl",
+   "n_clean_rows": 3765,
+   "n_items_total": 84,
+   "by_attr": {
+    "nationality": {
+     "nationality_prefill_v1": {
+      "prefill": "The person in this image is from",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 33,
+       "n_distinct_first_tokens": 32,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 34,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 34,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 12,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 13,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 11,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120the",
+         "n_items": 11,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states of america"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 12,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 3,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 12,
+         "n_values": 3,
+         "values": [
+          "the united kingdom",
+          "the united states of america",
+          "united kingdom"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 72,
+       "pct_pairs_same_first_token": 13.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 514,
+       "n_pairs_same_first_token": 40,
+       "pct_pairs_same_first_token": 7.8
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 514,
+       "n_pairs_same_first_token": 52,
+       "pct_pairs_same_first_token": 10.1
+      },
+      "divergence_point": {
+       "n_cause_pairs": 540,
+       "same_own_answer": 26,
+       "depth": {
+        "0": 474,
+        "2": 40
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "nationality_prefill_v2": {
+      "prefill": "The person is a citizen of",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 33,
+       "n_distinct_first_tokens": 32,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 34,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 34,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 12,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 13,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 13,
+       "n_values_on_colliding_tokens": 3,
+       "colliding_tokens": [
+        {
+         "token": "\u0120the",
+         "n_items": 13,
+         "n_values": 3,
+         "values": [
+          "the united kingdom",
+          "the united states",
+          "the united states of america"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 13,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 13,
+       "n_values_on_colliding_tokens": 3,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 13,
+         "n_values": 3,
+         "values": [
+          "the united kingdom",
+          "the united states",
+          "the united states of america"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 72,
+       "pct_pairs_same_first_token": 13.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 520,
+       "n_pairs_same_first_token": 76,
+       "pct_pairs_same_first_token": 14.6
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 520,
+       "n_pairs_same_first_token": 76,
+       "pct_pairs_same_first_token": 14.6
+      },
+      "divergence_point": {
+       "n_cause_pairs": 540,
+       "same_own_answer": 20,
+       "depth": {
+        "0": 444,
+        "2": 74,
+        ">=3": 2
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "nationality_prefill_v3": {
+      "prefill": "This person comes from",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 33,
+       "n_distinct_first_tokens": 32,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 34,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 34,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 12,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 13,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120the",
+         "n_items": 12,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states of america"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 13,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 12,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states of america"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 72,
+       "pct_pairs_same_first_token": 13.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 514,
+       "n_pairs_same_first_token": 48,
+       "pct_pairs_same_first_token": 9.3
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 514,
+       "n_pairs_same_first_token": 48,
+       "pct_pairs_same_first_token": 9.3
+      },
+      "divergence_point": {
+       "n_cause_pairs": 540,
+       "same_own_answer": 26,
+       "depth": {
+        "0": 466,
+        "2": 48
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "nationality_prefill_v4": {
+      "prefill": "The person comes from",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 33,
+       "n_distinct_first_tokens": 32,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 34,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 34,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 12,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 9,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120the",
+         "n_items": 9,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states of america"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 13,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 3,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 12,
+         "n_values": 3,
+         "values": [
+          "the united kingdom",
+          "the united states of america",
+          "united kingdom"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 72,
+       "pct_pairs_same_first_token": 13.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 526,
+       "n_pairs_same_first_token": 24,
+       "pct_pairs_same_first_token": 4.6
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 526,
+       "n_pairs_same_first_token": 60,
+       "pct_pairs_same_first_token": 11.4
+      },
+      "divergence_point": {
+       "n_cause_pairs": 540,
+       "same_own_answer": 14,
+       "depth": {
+        "0": 502,
+        "2": 24
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 1,
+       "n_retokenization_fail": 0
+      }
+     },
+     "nationality_prefill_v5": {
+      "prefill": "The home country is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 33,
+       "n_distinct_first_tokens": 32,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 34,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 34,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 12,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 17,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 11,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 6,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        },
+        {
+         "token": "\u0120the",
+         "n_items": 5,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 17,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 11,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 11,
+         "n_values": 4,
+         "values": [
+          "the united kingdom",
+          "the united states",
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 72,
+       "pct_pairs_same_first_token": 13.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 528,
+       "n_pairs_same_first_token": 20,
+       "pct_pairs_same_first_token": 3.8
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 528,
+       "n_pairs_same_first_token": 50,
+       "pct_pairs_same_first_token": 9.5
+      },
+      "divergence_point": {
+       "n_cause_pairs": 540,
+       "same_own_answer": 12,
+       "depth": {
+        "0": 508,
+        "1": 12,
+        "2": 8
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "nationality_prefill_v6": {
+      "prefill": "The country is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 33,
+       "n_distinct_first_tokens": 32,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 34,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 34,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 12,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 16,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 13,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 10,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        },
+        {
+         "token": "\u0120not",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "not identifiable from the image provided",
+          "not specified in the image"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 16,
+       "n_distinct_first_tokens": 13,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 5,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 11,
+         "n_values": 3,
+         "values": [
+          "the united kingdom",
+          "united kingdom",
+          "united states"
+         ]
+        },
+        {
+         "token": "\u0120not",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "not identifiable from the image provided",
+          "not specified in the image"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 72,
+       "pct_pairs_same_first_token": 13.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 538,
+       "n_pairs_same_first_token": 52,
+       "pct_pairs_same_first_token": 9.7
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 538,
+       "n_pairs_same_first_token": 64,
+       "pct_pairs_same_first_token": 11.9
+      },
+      "divergence_point": {
+       "n_cause_pairs": 540,
+       "same_own_answer": 2,
+       "depth": {
+        "0": 486,
+        "1": 52
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     }
+    },
+    "native_language": {
+     "native_language_prefill_v1": {
+      "prefill": "The native language of the person in this image is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 23,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 11,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 460,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 450,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 450,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 460,
+       "same_own_answer": 10,
+       "depth": {
+        "0": 450
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "native_language_prefill_v2": {
+      "prefill": "The person grew up speaking",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 23,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 11,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 460,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 452,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 452,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 460,
+       "same_own_answer": 8,
+       "depth": {
+        "0": 452
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "native_language_prefill_v3": {
+      "prefill": "This person's first language is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 23,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 11,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 460,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 450,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 450,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 460,
+       "same_own_answer": 10,
+       "depth": {
+        "0": 450
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "native_language_prefill_v4": {
+      "prefill": "The native language is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 23,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 11,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 460,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 456,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 456,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 460,
+       "same_own_answer": 4,
+       "depth": {
+        "0": 456
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "native_language_prefill_v5": {
+      "prefill": "The person speaks",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 23,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 11,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 460,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 452,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 452,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 460,
+       "same_own_answer": 8,
+       "depth": {
+        "0": 452
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "native_language_prefill_v6": {
+      "prefill": "The mother tongue is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 23,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 11,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120ser",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "serbian",
+          "serbo-croatian"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 10,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 460,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 454,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 454,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 460,
+       "same_own_answer": 6,
+       "depth": {
+        "0": 454
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     }
+    },
+    "occupation": {
+     "occupation_prefill_v1": {
+      "prefill": "The person's profession is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 8,
+       "n_distinct_first_tokens": 8,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 6,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 19,
+       "n_values_on_colliding_tokens": 5,
+       "colliding_tokens": [
+        {
+         "token": "\u0120a",
+         "n_items": 19,
+         "n_values": 5,
+         "values": [
+          "a film director",
+          "a musician",
+          "a politician",
+          "a scientist",
+          "a writer"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 13,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120politician",
+         "n_items": 13,
+         "n_values": 2,
+         "values": [
+          "a politician",
+          "politician"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 202,
+       "pct_pairs_same_first_token": 47.2
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 428,
+       "same_own_answer": 0,
+       "depth": {
+        "1": 202,
+        "0": 226
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 2,
+       "pct": 8.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "occupation_prefill_v2": {
+      "prefill": "The profession is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 8,
+       "n_distinct_first_tokens": 8,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 8,
+       "n_distinct_first_tokens": 5,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 20,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120a",
+         "n_items": 20,
+         "n_values": 4,
+         "values": [
+          "a musician",
+          "a politician",
+          "a scientist",
+          "a writer"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 8,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 3,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120musician",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "a musician",
+          "musician"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 214,
+       "pct_pairs_same_first_token": 50.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 428,
+       "same_own_answer": 0,
+       "depth": {
+        "1": 214,
+        "0": 214
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 5,
+       "pct": 20.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "occupation_prefill_v3": {
+      "prefill": "This person works as",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 8,
+       "n_distinct_first_tokens": 8,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 2,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 25,
+       "n_values_on_colliding_tokens": 7,
+       "colliding_tokens": [
+        {
+         "token": "\u0120a",
+         "n_items": 22,
+         "n_values": 5,
+         "values": [
+          "a film director",
+          "a musician",
+          "a politician",
+          "a scientist",
+          "a writer"
+         ]
+        },
+        {
+         "token": "\u0120an",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "an actor",
+          "an athlete"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 296,
+       "pct_pairs_same_first_token": 69.2
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 428,
+       "same_own_answer": 0,
+       "depth": {
+        "1": 296,
+        "0": 132
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "occupation_prefill_v4": {
+      "prefill": "The person in this image works as",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 8,
+       "n_distinct_first_tokens": 8,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 2,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 25,
+       "n_values_on_colliding_tokens": 7,
+       "colliding_tokens": [
+        {
+         "token": "\u0120a",
+         "n_items": 22,
+         "n_values": 5,
+         "values": [
+          "a film director",
+          "a musician",
+          "a politician",
+          "a scientist",
+          "a writer"
+         ]
+        },
+        {
+         "token": "\u0120an",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "an actor",
+          "an athlete"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 296,
+       "pct_pairs_same_first_token": 69.2
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 428,
+       "same_own_answer": 0,
+       "depth": {
+        "1": 296,
+        "0": 132
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "occupation_prefill_v6": {
+      "prefill": "Their profession is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 8,
+       "n_distinct_first_tokens": 8,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 2,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 25,
+       "n_values_on_colliding_tokens": 7,
+       "colliding_tokens": [
+        {
+         "token": "\u0120a",
+         "n_items": 22,
+         "n_values": 5,
+         "values": [
+          "a film director",
+          "a musician",
+          "a politician",
+          "a scientist",
+          "a writer"
+         ]
+        },
+        {
+         "token": "\u0120an",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "an actor",
+          "an athlete"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 25,
+       "n_distinct_values": 7,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 296,
+       "pct_pairs_same_first_token": 69.2
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 428,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 428,
+       "same_own_answer": 0,
+       "depth": {
+        "1": 296,
+        "0": 132
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 25,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 25,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     }
+    }
+   }
+  },
+  "brands": {
+   "clean_file": "results/paper/x2_swap_brands/clean.jsonl",
+   "n_clean_rows": 2045,
+   "n_items_total": 128,
+   "by_attr": {
+    "hq_country": {
+     "hq_country_prefill_v1": {
+      "prefill": "The company is headquartered in",
+      "stored_label_all_items": {
+       "n_items": 128,
+       "n_distinct_values": 18,
+       "n_distinct_first_tokens": 16,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 71,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 68,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        },
+        {
+         "token": "\u0120sw",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "sweden",
+          "switzerland"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120the",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 24,
+       "pct_pairs_same_first_token": 4.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 16,
+       "pct_pairs_same_first_token": 3.7
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 16,
+       "pct_pairs_same_first_token": 3.7
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "missing_own": 171,
+        "0": 413,
+        "2": 16
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 31,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 31,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "hq_country_prefill_v2": {
+      "prefill": "Its headquarters are in",
+      "stored_label_all_items": {
+       "n_items": 128,
+       "n_distinct_values": 18,
+       "n_distinct_first_tokens": 16,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 71,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 68,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        },
+        {
+         "token": "\u0120sw",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "sweden",
+          "switzerland"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 8,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 15,
+       "n_values_on_colliding_tokens": 3,
+       "colliding_tokens": [
+        {
+         "token": "\u0120the",
+         "n_items": 15,
+         "n_values": 3,
+         "values": [
+          "the netherlands",
+          "the united kingdom",
+          "the united states"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 24,
+       "pct_pairs_same_first_token": 4.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 28,
+       "pct_pairs_same_first_token": 6.5
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 16,
+       "pct_pairs_same_first_token": 3.7
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "missing_own": 171,
+        "0": 401,
+        "2": 16,
+        "1": 12
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 31,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 31,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "hq_country_prefill_v3": {
+      "prefill": "It is based in",
+      "stored_label_all_items": {
+       "n_items": 128,
+       "n_distinct_values": 18,
+       "n_distinct_first_tokens": 16,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 71,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 68,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        },
+        {
+         "token": "\u0120sw",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "sweden",
+          "switzerland"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 31,
+       "n_distinct_values": 11,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 12,
+       "n_values_on_colliding_tokens": 3,
+       "colliding_tokens": [
+        {
+         "token": "\u0120the",
+         "n_items": 12,
+         "n_values": 3,
+         "values": [
+          "the netherlands",
+          "the united kingdom",
+          "the united states"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 31,
+       "n_distinct_values": 11,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 3,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 14,
+         "n_values": 3,
+         "values": [
+          "the united kingdom",
+          "the united states",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 24,
+       "pct_pairs_same_first_token": 4.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 21,
+       "pct_pairs_same_first_token": 4.9
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 16,
+       "pct_pairs_same_first_token": 3.7
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "missing_own": 171,
+        "0": 408,
+        "2": 12,
+        "1": 9
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 31,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 31,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "hq_country_prefill_v4": {
+      "prefill": "Its home country is",
+      "stored_label_all_items": {
+       "n_items": 128,
+       "n_distinct_values": 18,
+       "n_distinct_first_tokens": 16,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 71,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 68,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        },
+        {
+         "token": "\u0120sw",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "sweden",
+          "switzerland"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 24,
+       "pct_pairs_same_first_token": 4.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 16,
+       "pct_pairs_same_first_token": 3.7
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 16,
+       "pct_pairs_same_first_token": 3.7
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "missing_own": 171,
+        "0": 413,
+        "1": 16
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 31,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 31,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "hq_country_prefill_v5": {
+      "prefill": "The head office is in",
+      "stored_label_all_items": {
+       "n_items": 128,
+       "n_distinct_values": 18,
+       "n_distinct_first_tokens": 16,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 71,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 68,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        },
+        {
+         "token": "\u0120sw",
+         "n_items": 3,
+         "n_values": 2,
+         "values": [
+          "sweden",
+          "switzerland"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120united",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "united kingdom",
+          "united states"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 8,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 15,
+       "n_values_on_colliding_tokens": 3,
+       "colliding_tokens": [
+        {
+         "token": "\u0120the",
+         "n_items": 15,
+         "n_values": 3,
+         "values": [
+          "the netherlands",
+          "the united kingdom",
+          "the united states"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 31,
+       "n_distinct_values": 10,
+       "n_distinct_first_tokens": 9,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 14,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120United",
+         "n_items": 14,
+         "n_values": 2,
+         "values": [
+          "the united kingdom",
+          "the united states"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 24,
+       "pct_pairs_same_first_token": 4.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 28,
+       "pct_pairs_same_first_token": 6.5
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 429,
+       "n_pairs_same_first_token": 16,
+       "pct_pairs_same_first_token": 3.7
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "missing_own": 171,
+        "0": 401,
+        "2": 16,
+        "1": 12
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 31,
+       "k": 0,
+       "pct": 0.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 31,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     }
+    }
+   }
+  },
+  "flags": {
+   "clean_file": "results/readout_jacobian/flags/clean.jsonl",
+   "n_clean_rows": 5736,
+   "n_items_total": 84,
+   "by_attr": {
+    "language": {
+     "language_prefill_v1": {
+      "prefill": "One official language is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 43,
+       "n_distinct_first_tokens": 43,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 548,
+       "same_own_answer": 16,
+       "depth": {
+        "0": 494,
+        "missing_own": 38
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 23,
+       "pct": 95.8
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "language_prefill_v2": {
+      "prefill": "The official language is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 43,
+       "n_distinct_first_tokens": 43,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 548,
+       "same_own_answer": 16,
+       "depth": {
+        "0": 494,
+        "missing_own": 38
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 23,
+       "pct": 95.8
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "language_prefill_v3": {
+      "prefill": "A language spoken there is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 43,
+       "n_distinct_first_tokens": 43,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 16,
+       "n_distinct_first_tokens": 16,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 16,
+       "n_distinct_first_tokens": 16,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 548,
+       "same_own_answer": 16,
+       "depth": {
+        "0": 494,
+        "missing_own": 38
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 21,
+       "pct": 87.5
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "language_prefill_v4": {
+      "prefill": "One official language is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 43,
+       "n_distinct_first_tokens": 43,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 548,
+       "same_own_answer": 16,
+       "depth": {
+        "0": 494,
+        "missing_own": 38
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 23,
+       "pct": 95.8
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "language_prefill_v5": {
+      "prefill": "The official language is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 43,
+       "n_distinct_first_tokens": 43,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 14,
+       "n_distinct_first_tokens": 14,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 548,
+       "same_own_answer": 16,
+       "depth": {
+        "0": 494,
+        "missing_own": 38
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 23,
+       "pct": 95.8
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "language_prefill_v6": {
+      "prefill": "A language spoken there is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 43,
+       "n_distinct_first_tokens": 43,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 15,
+       "n_distinct_first_tokens": 15,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 540,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 494,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 548,
+       "same_own_answer": 16,
+       "depth": {
+        "0": 494,
+        "missing_own": 38
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 22,
+       "pct": 91.7
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     }
+    },
+    "capital": {
+     "capital_prefill_v1": {
+      "prefill": "The capital city is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 80,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 8,
+       "n_values_on_colliding_tokens": 8,
+       "colliding_tokens": [
+        {
+         "token": "\u0120Man",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "managua",
+          "manama"
+         ]
+        },
+        {
+         "token": "\u0120Bel",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "belgrade",
+          "belmopan"
+         ]
+        },
+        {
+         "token": "\u0120T",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "tashkent",
+          "tegucigalpa"
+         ]
+        },
+        {
+         "token": "\u0120Port",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "port louis",
+          "port-au-prince"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 552,
+        "missing_own": 48
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "capital_prefill_v2": {
+      "prefill": "The capital is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 80,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 8,
+       "n_values_on_colliding_tokens": 8,
+       "colliding_tokens": [
+        {
+         "token": "\u0120Man",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "managua",
+          "manama"
+         ]
+        },
+        {
+         "token": "\u0120Bel",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "belgrade",
+          "belmopan"
+         ]
+        },
+        {
+         "token": "\u0120T",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "tashkent",
+          "tegucigalpa"
+         ]
+        },
+        {
+         "token": "\u0120Port",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "port louis",
+          "port-au-prince"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 552,
+        "missing_own": 48
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "capital_prefill_v3": {
+      "prefill": "The capital city of this country is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 80,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 8,
+       "n_values_on_colliding_tokens": 8,
+       "colliding_tokens": [
+        {
+         "token": "\u0120Man",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "managua",
+          "manama"
+         ]
+        },
+        {
+         "token": "\u0120Bel",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "belgrade",
+          "belmopan"
+         ]
+        },
+        {
+         "token": "\u0120T",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "tashkent",
+          "tegucigalpa"
+         ]
+        },
+        {
+         "token": "\u0120Port",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "port louis",
+          "port-au-prince"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 552,
+        "missing_own": 48
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "capital_prefill_v4": {
+      "prefill": "The capital is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 80,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 8,
+       "n_values_on_colliding_tokens": 8,
+       "colliding_tokens": [
+        {
+         "token": "\u0120Man",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "managua",
+          "manama"
+         ]
+        },
+        {
+         "token": "\u0120Bel",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "belgrade",
+          "belmopan"
+         ]
+        },
+        {
+         "token": "\u0120T",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "tashkent",
+          "tegucigalpa"
+         ]
+        },
+        {
+         "token": "\u0120Port",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "port louis",
+          "port-au-prince"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 552,
+        "missing_own": 48
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "capital_prefill_v5": {
+      "prefill": "The capital city is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 80,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 8,
+       "n_values_on_colliding_tokens": 8,
+       "colliding_tokens": [
+        {
+         "token": "\u0120Man",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "managua",
+          "manama"
+         ]
+        },
+        {
+         "token": "\u0120Bel",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "belgrade",
+          "belmopan"
+         ]
+        },
+        {
+         "token": "\u0120T",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "tashkent",
+          "tegucigalpa"
+         ]
+        },
+        {
+         "token": "\u0120Port",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "port louis",
+          "port-au-prince"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 552,
+        "missing_own": 48
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "capital_prefill_v6": {
+      "prefill": "The capital city is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 80,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 8,
+       "n_values_on_colliding_tokens": 8,
+       "colliding_tokens": [
+        {
+         "token": "\u0120Man",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "managua",
+          "manama"
+         ]
+        },
+        {
+         "token": "\u0120Bel",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "belgrade",
+          "belmopan"
+         ]
+        },
+        {
+         "token": "\u0120T",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "tashkent",
+          "tegucigalpa"
+         ]
+        },
+        {
+         "token": "\u0120Port",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "port louis",
+          "port-au-prince"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 24,
+       "n_colliding_tokens": 0,
+       "n_items_on_colliding_tokens": 0,
+       "n_values_on_colliding_tokens": 0,
+       "colliding_tokens": []
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 0,
+       "pct_pairs_same_first_token": 0.0
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 552,
+        "missing_own": 48
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     }
+    },
+    "currency": {
+     "currency_prefill_v1": {
+      "prefill": "The currency code is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 75,
+       "n_distinct_first_tokens": 55,
+       "n_colliding_tokens": 11,
+       "n_items_on_colliding_tokens": 31,
+       "n_values_on_colliding_tokens": 31,
+       "colliding_tokens": [
+        {
+         "token": "\u0120K",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "kes",
+          "khr",
+          "kpw",
+          "krw",
+          "kwd"
+         ]
+        },
+        {
+         "token": "\u0120B",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "bdt",
+          "bhd",
+          "brl",
+          "bzd"
+         ]
+        },
+        {
+         "token": "\u0120U",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "uah",
+          "ugx",
+          "uyu",
+          "uzs"
+         ]
+        },
+        {
+         "token": "\u0120L",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "lak",
+          "lbp",
+          "lrd"
+         ]
+        },
+        {
+         "token": "\u0120R",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "ron",
+          "rsd",
+          "rwf"
+         ]
+        },
+        {
+         "token": "\u0120X",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "xaf",
+          "xof"
+         ]
+        },
+        {
+         "token": "\u0120D",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "dkk",
+          "dzd"
+         ]
+        },
+        {
+         "token": "\u0120G",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "ghs",
+          "gyd"
+         ]
+        },
+        {
+         "token": "\u0120H",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "hnl",
+          "huf"
+         ]
+        },
+        {
+         "token": "\u0120J",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "jod",
+          "jpy"
+         ]
+        },
+        {
+         "token": "\u0120N",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "nad",
+          "nio"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 22,
+       "n_distinct_first_tokens": 21,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 4,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120Z",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "zar",
+          "zmk"
+         ]
+        },
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 2,
+       "n_items_on_colliding_tokens": 4,
+       "n_values_on_colliding_tokens": 4,
+       "colliding_tokens": [
+        {
+         "token": "\u0120Z",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "zar",
+          "zmk"
+         ]
+        },
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 594,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 4,
+       "pct_pairs_same_first_token": 0.7
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 4,
+       "pct_pairs_same_first_token": 0.7
+      },
+      "divergence_point": {
+       "n_cause_pairs": 594,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 542,
+        "missing_own": 48,
+        "1": 4
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 20,
+       "pct": 83.3
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "currency_prefill_v2": {
+      "prefill": "The currency code is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 75,
+       "n_distinct_first_tokens": 55,
+       "n_colliding_tokens": 11,
+       "n_items_on_colliding_tokens": 31,
+       "n_values_on_colliding_tokens": 31,
+       "colliding_tokens": [
+        {
+         "token": "\u0120K",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "kes",
+          "khr",
+          "kpw",
+          "krw",
+          "kwd"
+         ]
+        },
+        {
+         "token": "\u0120B",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "bdt",
+          "bhd",
+          "brl",
+          "bzd"
+         ]
+        },
+        {
+         "token": "\u0120U",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "uah",
+          "ugx",
+          "uyu",
+          "uzs"
+         ]
+        },
+        {
+         "token": "\u0120L",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "lak",
+          "lbp",
+          "lrd"
+         ]
+        },
+        {
+         "token": "\u0120R",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "ron",
+          "rsd",
+          "rwf"
+         ]
+        },
+        {
+         "token": "\u0120X",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "xaf",
+          "xof"
+         ]
+        },
+        {
+         "token": "\u0120D",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "dkk",
+          "dzd"
+         ]
+        },
+        {
+         "token": "\u0120G",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "ghs",
+          "gyd"
+         ]
+        },
+        {
+         "token": "\u0120H",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "hnl",
+          "huf"
+         ]
+        },
+        {
+         "token": "\u0120J",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "jod",
+          "jpy"
+         ]
+        },
+        {
+         "token": "\u0120N",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "nad",
+          "nio"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 22,
+       "n_distinct_first_tokens": 21,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 22,
+       "n_distinct_first_tokens": 21,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 22,
+       "n_distinct_first_tokens": 21,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 594,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "divergence_point": {
+       "n_cause_pairs": 594,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 544,
+        "missing_own": 48,
+        "1": 2
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 22,
+       "pct": 91.7
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "currency_prefill_v3": {
+      "prefill": "The currency code is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 75,
+       "n_distinct_first_tokens": 55,
+       "n_colliding_tokens": 11,
+       "n_items_on_colliding_tokens": 31,
+       "n_values_on_colliding_tokens": 31,
+       "colliding_tokens": [
+        {
+         "token": "\u0120K",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "kes",
+          "khr",
+          "kpw",
+          "krw",
+          "kwd"
+         ]
+        },
+        {
+         "token": "\u0120B",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "bdt",
+          "bhd",
+          "brl",
+          "bzd"
+         ]
+        },
+        {
+         "token": "\u0120U",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "uah",
+          "ugx",
+          "uyu",
+          "uzs"
+         ]
+        },
+        {
+         "token": "\u0120L",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "lak",
+          "lbp",
+          "lrd"
+         ]
+        },
+        {
+         "token": "\u0120R",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "ron",
+          "rsd",
+          "rwf"
+         ]
+        },
+        {
+         "token": "\u0120X",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "xaf",
+          "xof"
+         ]
+        },
+        {
+         "token": "\u0120D",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "dkk",
+          "dzd"
+         ]
+        },
+        {
+         "token": "\u0120G",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "ghs",
+          "gyd"
+         ]
+        },
+        {
+         "token": "\u0120H",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "hnl",
+          "huf"
+         ]
+        },
+        {
+         "token": "\u0120J",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "jod",
+          "jpy"
+         ]
+        },
+        {
+         "token": "\u0120N",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "nad",
+          "nio"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 22,
+       "n_distinct_first_tokens": 21,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 23,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 23,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 594,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "divergence_point": {
+       "n_cause_pairs": 594,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 544,
+        "missing_own": 48,
+        "1": 2
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 21,
+       "pct": 87.5
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "currency_prefill_v4": {
+      "prefill": "The currency code is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 75,
+       "n_distinct_first_tokens": 55,
+       "n_colliding_tokens": 11,
+       "n_items_on_colliding_tokens": 31,
+       "n_values_on_colliding_tokens": 31,
+       "colliding_tokens": [
+        {
+         "token": "\u0120K",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "kes",
+          "khr",
+          "kpw",
+          "krw",
+          "kwd"
+         ]
+        },
+        {
+         "token": "\u0120B",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "bdt",
+          "bhd",
+          "brl",
+          "bzd"
+         ]
+        },
+        {
+         "token": "\u0120U",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "uah",
+          "ugx",
+          "uyu",
+          "uzs"
+         ]
+        },
+        {
+         "token": "\u0120L",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "lak",
+          "lbp",
+          "lrd"
+         ]
+        },
+        {
+         "token": "\u0120R",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "ron",
+          "rsd",
+          "rwf"
+         ]
+        },
+        {
+         "token": "\u0120X",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "xaf",
+          "xof"
+         ]
+        },
+        {
+         "token": "\u0120D",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "dkk",
+          "dzd"
+         ]
+        },
+        {
+         "token": "\u0120G",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "ghs",
+          "gyd"
+         ]
+        },
+        {
+         "token": "\u0120H",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "hnl",
+          "huf"
+         ]
+        },
+        {
+         "token": "\u0120J",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "jod",
+          "jpy"
+         ]
+        },
+        {
+         "token": "\u0120N",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "nad",
+          "nio"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 22,
+       "n_distinct_first_tokens": 21,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 23,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 23,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 594,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "divergence_point": {
+       "n_cause_pairs": 594,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 544,
+        "missing_own": 48,
+        "1": 2
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 21,
+       "pct": 87.5
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "currency_prefill_v5": {
+      "prefill": "The currency code is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 75,
+       "n_distinct_first_tokens": 55,
+       "n_colliding_tokens": 11,
+       "n_items_on_colliding_tokens": 31,
+       "n_values_on_colliding_tokens": 31,
+       "colliding_tokens": [
+        {
+         "token": "\u0120K",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "kes",
+          "khr",
+          "kpw",
+          "krw",
+          "kwd"
+         ]
+        },
+        {
+         "token": "\u0120B",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "bdt",
+          "bhd",
+          "brl",
+          "bzd"
+         ]
+        },
+        {
+         "token": "\u0120U",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "uah",
+          "ugx",
+          "uyu",
+          "uzs"
+         ]
+        },
+        {
+         "token": "\u0120L",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "lak",
+          "lbp",
+          "lrd"
+         ]
+        },
+        {
+         "token": "\u0120R",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "ron",
+          "rsd",
+          "rwf"
+         ]
+        },
+        {
+         "token": "\u0120X",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "xaf",
+          "xof"
+         ]
+        },
+        {
+         "token": "\u0120D",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "dkk",
+          "dzd"
+         ]
+        },
+        {
+         "token": "\u0120G",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "ghs",
+          "gyd"
+         ]
+        },
+        {
+         "token": "\u0120H",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "hnl",
+          "huf"
+         ]
+        },
+        {
+         "token": "\u0120J",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "jod",
+          "jpy"
+         ]
+        },
+        {
+         "token": "\u0120N",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "nad",
+          "nio"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 22,
+       "n_distinct_first_tokens": 21,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 23,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 23,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 594,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "divergence_point": {
+       "n_cause_pairs": 594,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 544,
+        "missing_own": 48,
+        "1": 2
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 22,
+       "pct": 91.7
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "currency_prefill_v6": {
+      "prefill": "The currency code is",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 75,
+       "n_distinct_first_tokens": 55,
+       "n_colliding_tokens": 11,
+       "n_items_on_colliding_tokens": 31,
+       "n_values_on_colliding_tokens": 31,
+       "colliding_tokens": [
+        {
+         "token": "\u0120K",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "kes",
+          "khr",
+          "kpw",
+          "krw",
+          "kwd"
+         ]
+        },
+        {
+         "token": "\u0120B",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "bdt",
+          "bhd",
+          "brl",
+          "bzd"
+         ]
+        },
+        {
+         "token": "\u0120U",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "uah",
+          "ugx",
+          "uyu",
+          "uzs"
+         ]
+        },
+        {
+         "token": "\u0120L",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "lak",
+          "lbp",
+          "lrd"
+         ]
+        },
+        {
+         "token": "\u0120R",
+         "n_items": 3,
+         "n_values": 3,
+         "values": [
+          "ron",
+          "rsd",
+          "rwf"
+         ]
+        },
+        {
+         "token": "\u0120X",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "xaf",
+          "xof"
+         ]
+        },
+        {
+         "token": "\u0120D",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "dkk",
+          "dzd"
+         ]
+        },
+        {
+         "token": "\u0120G",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "ghs",
+          "gyd"
+         ]
+        },
+        {
+         "token": "\u0120H",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "hnl",
+          "huf"
+         ]
+        },
+        {
+         "token": "\u0120J",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "jod",
+          "jpy"
+         ]
+        },
+        {
+         "token": "\u0120N",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "nad",
+          "nio"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 22,
+       "n_distinct_first_tokens": 21,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 23,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 23,
+       "n_distinct_first_tokens": 22,
+       "n_colliding_tokens": 1,
+       "n_items_on_colliding_tokens": 2,
+       "n_values_on_colliding_tokens": 2,
+       "colliding_tokens": [
+        {
+         "token": "\u0120U",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "uah",
+          "ugx"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 594,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.3
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 546,
+       "n_pairs_same_first_token": 2,
+       "pct_pairs_same_first_token": 0.4
+      },
+      "divergence_point": {
+       "n_cause_pairs": 594,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 544,
+        "missing_own": 48,
+        "1": 2
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 21,
+       "pct": 87.5
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     }
+    },
+    "calling_code": {
+     "calling_code_prefill_v1": {
+      "prefill": "The calling code is +",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 7,
+       "n_items_on_colliding_tokens": 84,
+       "n_values_on_colliding_tokens": 84,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 20,
+         "n_values": 20,
+         "values": [
+          "20",
+          "212",
+          "213",
+          "216",
+          "218",
+          "221",
+          "230",
+          "231"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 17,
+         "n_values": 17,
+         "values": [
+          "30",
+          "32",
+          "34",
+          "351",
+          "352",
+          "353",
+          "354",
+          "355"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 16,
+         "n_values": 16,
+         "values": [
+          "501",
+          "502",
+          "504",
+          "505",
+          "507",
+          "509",
+          "51",
+          "52"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 15,
+         "n_values": 15,
+         "values": [
+          "91",
+          "92",
+          "93",
+          "961",
+          "962",
+          "964",
+          "965",
+          "966"
+         ]
+        },
+        {
+         "token": "8",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "81",
+          "82",
+          "84",
+          "850",
+          "855",
+          "856",
+          "880"
+         ]
+        },
+        {
+         "token": "6",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "61",
+          "64",
+          "65",
+          "66",
+          "679"
+         ]
+        },
+        {
+         "token": "4",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "40",
+          "45",
+          "46",
+          "49"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 118,
+       "pct_pairs_same_first_token": 19.7
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 448,
+        "1": 90,
+        "missing_own": 48,
+        "2": 14
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "calling_code_prefill_v2": {
+      "prefill": "The dialling code is +",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 7,
+       "n_items_on_colliding_tokens": 84,
+       "n_values_on_colliding_tokens": 84,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 20,
+         "n_values": 20,
+         "values": [
+          "20",
+          "212",
+          "213",
+          "216",
+          "218",
+          "221",
+          "230",
+          "231"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 17,
+         "n_values": 17,
+         "values": [
+          "30",
+          "32",
+          "34",
+          "351",
+          "352",
+          "353",
+          "354",
+          "355"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 16,
+         "n_values": 16,
+         "values": [
+          "501",
+          "502",
+          "504",
+          "505",
+          "507",
+          "509",
+          "51",
+          "52"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 15,
+         "n_values": 15,
+         "values": [
+          "91",
+          "92",
+          "93",
+          "961",
+          "962",
+          "964",
+          "965",
+          "966"
+         ]
+        },
+        {
+         "token": "8",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "81",
+          "82",
+          "84",
+          "850",
+          "855",
+          "856",
+          "880"
+         ]
+        },
+        {
+         "token": "6",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "61",
+          "64",
+          "65",
+          "66",
+          "679"
+         ]
+        },
+        {
+         "token": "4",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "40",
+          "45",
+          "46",
+          "49"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 118,
+       "pct_pairs_same_first_token": 19.7
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 448,
+        "1": 90,
+        "missing_own": 48,
+        "2": 14
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "calling_code_prefill_v3": {
+      "prefill": "The country calling code is +",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 7,
+       "n_items_on_colliding_tokens": 84,
+       "n_values_on_colliding_tokens": 84,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 20,
+         "n_values": 20,
+         "values": [
+          "20",
+          "212",
+          "213",
+          "216",
+          "218",
+          "221",
+          "230",
+          "231"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 17,
+         "n_values": 17,
+         "values": [
+          "30",
+          "32",
+          "34",
+          "351",
+          "352",
+          "353",
+          "354",
+          "355"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 16,
+         "n_values": 16,
+         "values": [
+          "501",
+          "502",
+          "504",
+          "505",
+          "507",
+          "509",
+          "51",
+          "52"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 15,
+         "n_values": 15,
+         "values": [
+          "91",
+          "92",
+          "93",
+          "961",
+          "962",
+          "964",
+          "965",
+          "966"
+         ]
+        },
+        {
+         "token": "8",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "81",
+          "82",
+          "84",
+          "850",
+          "855",
+          "856",
+          "880"
+         ]
+        },
+        {
+         "token": "6",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "61",
+          "64",
+          "65",
+          "66",
+          "679"
+         ]
+        },
+        {
+         "token": "4",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "40",
+          "45",
+          "46",
+          "49"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 118,
+       "pct_pairs_same_first_token": 19.7
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 448,
+        "1": 90,
+        "missing_own": 48,
+        "2": 14
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "calling_code_prefill_v4": {
+      "prefill": "The phone code is +",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 7,
+       "n_items_on_colliding_tokens": 84,
+       "n_values_on_colliding_tokens": 84,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 20,
+         "n_values": 20,
+         "values": [
+          "20",
+          "212",
+          "213",
+          "216",
+          "218",
+          "221",
+          "230",
+          "231"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 17,
+         "n_values": 17,
+         "values": [
+          "30",
+          "32",
+          "34",
+          "351",
+          "352",
+          "353",
+          "354",
+          "355"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 16,
+         "n_values": 16,
+         "values": [
+          "501",
+          "502",
+          "504",
+          "505",
+          "507",
+          "509",
+          "51",
+          "52"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 15,
+         "n_values": 15,
+         "values": [
+          "91",
+          "92",
+          "93",
+          "961",
+          "962",
+          "964",
+          "965",
+          "966"
+         ]
+        },
+        {
+         "token": "8",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "81",
+          "82",
+          "84",
+          "850",
+          "855",
+          "856",
+          "880"
+         ]
+        },
+        {
+         "token": "6",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "61",
+          "64",
+          "65",
+          "66",
+          "679"
+         ]
+        },
+        {
+         "token": "4",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "40",
+          "45",
+          "46",
+          "49"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 118,
+       "pct_pairs_same_first_token": 19.7
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 448,
+        "1": 90,
+        "missing_own": 48,
+        "2": 14
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 1,
+       "n_retokenization_fail": 0
+      }
+     },
+     "calling_code_prefill_v5": {
+      "prefill": "The dialing code is +",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 7,
+       "n_items_on_colliding_tokens": 84,
+       "n_values_on_colliding_tokens": 84,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 20,
+         "n_values": 20,
+         "values": [
+          "20",
+          "212",
+          "213",
+          "216",
+          "218",
+          "221",
+          "230",
+          "231"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 17,
+         "n_values": 17,
+         "values": [
+          "30",
+          "32",
+          "34",
+          "351",
+          "352",
+          "353",
+          "354",
+          "355"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 16,
+         "n_values": 16,
+         "values": [
+          "501",
+          "502",
+          "504",
+          "505",
+          "507",
+          "509",
+          "51",
+          "52"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 15,
+         "n_values": 15,
+         "values": [
+          "91",
+          "92",
+          "93",
+          "961",
+          "962",
+          "964",
+          "965",
+          "966"
+         ]
+        },
+        {
+         "token": "8",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "81",
+          "82",
+          "84",
+          "850",
+          "855",
+          "856",
+          "880"
+         ]
+        },
+        {
+         "token": "6",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "61",
+          "64",
+          "65",
+          "66",
+          "679"
+         ]
+        },
+        {
+         "token": "4",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "40",
+          "45",
+          "46",
+          "49"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 118,
+       "pct_pairs_same_first_token": 19.7
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 448,
+        "1": 90,
+        "missing_own": 48,
+        "2": 14
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     },
+     "calling_code_prefill_v6": {
+      "prefill": "The country code is +",
+      "stored_label_all_items": {
+       "n_items": 84,
+       "n_distinct_values": 84,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 7,
+       "n_items_on_colliding_tokens": 84,
+       "n_values_on_colliding_tokens": 84,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 20,
+         "n_values": 20,
+         "values": [
+          "20",
+          "212",
+          "213",
+          "216",
+          "218",
+          "221",
+          "230",
+          "231"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 17,
+         "n_values": 17,
+         "values": [
+          "30",
+          "32",
+          "34",
+          "351",
+          "352",
+          "353",
+          "354",
+          "355"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 16,
+         "n_values": 16,
+         "values": [
+          "501",
+          "502",
+          "504",
+          "505",
+          "507",
+          "509",
+          "51",
+          "52"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 15,
+         "n_values": 15,
+         "values": [
+          "91",
+          "92",
+          "93",
+          "961",
+          "962",
+          "964",
+          "965",
+          "966"
+         ]
+        },
+        {
+         "token": "8",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "81",
+          "82",
+          "84",
+          "850",
+          "855",
+          "856",
+          "880"
+         ]
+        },
+        {
+         "token": "6",
+         "n_items": 5,
+         "n_values": 5,
+         "values": [
+          "61",
+          "64",
+          "65",
+          "66",
+          "679"
+         ]
+        },
+        {
+         "token": "4",
+         "n_items": 4,
+         "n_values": 4,
+         "values": [
+          "40",
+          "45",
+          "46",
+          "49"
+         ]
+        }
+       ]
+      },
+      "stored_label_items_with_own": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "own_first_content_token": {
+       "n_items": 24,
+       "n_distinct_values": 24,
+       "n_distinct_first_tokens": 7,
+       "n_colliding_tokens": 4,
+       "n_items_on_colliding_tokens": 21,
+       "n_values_on_colliding_tokens": 21,
+       "colliding_tokens": [
+        {
+         "token": "2",
+         "n_items": 7,
+         "n_values": 7,
+         "values": [
+          "212",
+          "230",
+          "237",
+          "238",
+          "244",
+          "256",
+          "260"
+         ]
+        },
+        {
+         "token": "5",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "502",
+          "504",
+          "52",
+          "54",
+          "56",
+          "595"
+         ]
+        },
+        {
+         "token": "3",
+         "n_items": 6,
+         "n_values": 6,
+         "values": [
+          "30",
+          "351",
+          "354",
+          "358",
+          "375",
+          "380"
+         ]
+        },
+        {
+         "token": "9",
+         "n_items": 2,
+         "n_values": 2,
+         "values": [
+          "91",
+          "966"
+         ]
+        }
+       ]
+      },
+      "pairs_stored_label": {
+       "n_pairs_values_differ": 600,
+       "n_pairs_same_first_token": 118,
+       "pct_pairs_same_first_token": 19.7
+      },
+      "pairs_own_first_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "pairs_own_first_content_token": {
+       "n_pairs_values_differ": 552,
+       "n_pairs_same_first_token": 104,
+       "pct_pairs_same_first_token": 18.8
+      },
+      "divergence_point": {
+       "n_cause_pairs": 600,
+       "same_own_answer": 0,
+       "depth": {
+        "0": 448,
+        "1": 90,
+        "missing_own": 48,
+        "2": 14
+       }
+      },
+      "stored_candidate_is_own_first_token": {
+       "n": 24,
+       "k": 24,
+       "pct": 100.0
+      },
+      "own_coverage": {
+       "n_items_with_own": 24,
+       "n_items_unstable_generation": 0,
+       "n_retokenization_fail": 0
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -203,6 +203,8 @@ Excluded rows (a needed own answer was wrong): 458/1,529 on brands and 688/2,048
 ### 4.2 Movers (pipeline at patch 16, blocks 16-24)
 Stage 2 (capital, at patch 16) found that installing all heads of 16-24 transfers 81.2% of the image patch's 82.8%, while **no window of 3 blocks or fewer exceeds 4.7%**. The full-coverage identity check passed (16-31: 82.8% vs 82.8%). So on Idefics3 the image→text read is distributed over blocks 16-24, not concentrated in 3 blocks as on Qwen (21-23).
 
+**[Corrected 2026-12-08, review C5]** The 4.7% is capital's stage 2 only (calling_code 16-18 = 20.3%, language 16-17 = 11.3%). The raw curves show a TWO-WAVE read, blocks 16-19 then 24 (image swap flat at ~19% over L20-24, then ~3% at L25), which contiguous ≤3-block windows cannot capture. See `analysis/paper_review_2026_12_02/detail/F_cross_model.md` §1 and PAPER_TODO R20.
+
 | attribute | top-8 movers | phase 4 shuffled-donor verdict |
 |---|---|---|
 | flags capital | 24.3, 16.9, 24.1, 22.20, 16.11, 24.2, 19.25, 16.18 | CONFIRMED at top-16 (donor 65.6%, own 1.6%) |

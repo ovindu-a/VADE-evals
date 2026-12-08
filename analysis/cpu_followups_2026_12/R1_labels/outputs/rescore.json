@@ -1,0 +1,6582 @@
+{
+ "vade_root": "/Users/ovindu/Desktop/Repos/fyp/VADE",
+ "tuples": "data/flags/tuples (unpruned test split, as the committed scores)",
+ "same_label_counts": {
+  "capital": {
+   "n_cause": 3600,
+   "original_labels_equal": 0,
+   "primary_labels_equal": 0,
+   "accepted_sets_overlap": 0,
+   "overlap_pairs": {},
+   "iso_rows_queried_here": 10800,
+   "iso_original_labels_equal": 0,
+   "iso_accepted_sets_overlap": 0
+  },
+  "currency": {
+   "n_cause": 3564,
+   "original_labels_equal": 0,
+   "primary_labels_equal": 0,
+   "accepted_sets_overlap": 0,
+   "overlap_pairs": {},
+   "iso_rows_queried_here": 10692,
+   "iso_original_labels_equal": 0,
+   "iso_accepted_sets_overlap": 0
+  },
+  "language": {
+   "n_cause": 3288,
+   "original_labels_equal": 48,
+   "primary_labels_equal": 96,
+   "accepted_sets_overlap": 108,
+   "overlap_pairs": {
+    "AR-CL": 6,
+    "AR-GT": 6,
+    "AR-HN": 6,
+    "AR-MX": 6,
+    "CL-AR": 6,
+    "CL-PY": 6,
+    "FI-SE": 6,
+    "GT-AR": 6,
+    "GT-PY": 6,
+    "HN-AR": 6,
+    "HN-PY": 6,
+    "MX-AR": 6,
+    "MX-PY": 6,
+    "PY-CL": 6,
+    "PY-GT": 6,
+    "PY-HN": 6,
+    "PY-MX": 6,
+    "SE-FI": 6
+   },
+   "iso_rows_queried_here": 9864,
+   "iso_original_labels_equal": 144,
+   "iso_accepted_sets_overlap": 324
+  },
+  "calling_code": {
+   "n_cause": 3600,
+   "original_labels_equal": 0,
+   "primary_labels_equal": 0,
+   "accepted_sets_overlap": 0,
+   "overlap_pairs": {},
+   "iso_rows_queried_here": 10800,
+   "iso_original_labels_equal": 0,
+   "iso_accepted_sets_overlap": 0
+  }
+ },
+ "runs": {
+  "no_intervention": {
+   "n_rows": 56208,
+   "n_missing": 0,
+   "current": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 69.3,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 93.1,
+      "final_score": 46.5
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.3,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.3
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 72.8,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 97.4,
+      "final_score": 48.7
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.3,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.3
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 3096
+    },
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 73.8,
+      "cause_accuracy": 2.2,
+      "iso_mean_accuracy": 95.6,
+      "final_score": 48.9
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 2.2,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.3
+      }
+     ],
+     "cause_hits": 72,
+     "n_cause": 3288,
+     "cause_base_match": 3036
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 69.3,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 93.1,
+      "final_score": 46.5
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.3,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.3
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600
+    }
+   },
+   "fixed": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 71.1,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 95.6,
+      "final_score": 47.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 74.6,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 100.0,
+      "final_score": 50.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 3096,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 73.8,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 95.6,
+      "final_score": 47.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3180,
+     "cause_base_match": 3180,
+     "n_dropped_cause": 108
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 71.1,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 95.6,
+      "final_score": 47.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    }
+   },
+   "fixed_primary": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 71.1,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 95.6,
+      "final_score": 47.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 74.6,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 100.0,
+      "final_score": 50.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 3096,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 73.8,
+      "cause_accuracy": 0.2,
+      "iso_mean_accuracy": 95.6,
+      "final_score": 47.9
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 6,
+     "n_cause": 3192,
+     "cause_base_match": 3192,
+     "n_dropped_cause": 96
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 71.1,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 95.6,
+      "final_score": 47.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 86.9,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 86.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    }
+   },
+   "source": "clean stats (no-op floor)"
+  },
+  "P3/heads_heldout": {
+   "n_rows": 56208,
+   "n_missing": 0,
+   "current": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 26.9,
+      "cause_accuracy": 98.0,
+      "iso_mean_accuracy": 2.5,
+      "final_score": 50.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 98.0,
+       "pct_matches_source": 98.0,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 2.4,
+       "pct_matches_source": 93.8,
+       "pct_matches_base": 2.4
+      }
+     ],
+     "cause_hits": 3529,
+     "n_cause": 3600,
+     "cause_base_match": 6
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 19.0,
+      "cause_accuracy": 72.2,
+      "iso_mean_accuracy": 0.9,
+      "final_score": 36.6
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.0,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 72.2,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 2.4,
+       "pct_matches_source": 93.8,
+       "pct_matches_base": 2.4
+      }
+     ],
+     "cause_hits": 2573,
+     "n_cause": 3564,
+     "cause_base_match": 171
+    },
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 23.3,
+      "cause_accuracy": 93.8,
+      "iso_mean_accuracy": 1.7,
+      "final_score": 47.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.0,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 93.8,
+       "pct_matches_source": 93.8,
+       "pct_matches_base": 2.4
+      }
+     ],
+     "cause_hits": 3084,
+     "n_cause": 3288,
+     "cause_base_match": 78
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 26.2,
+      "cause_accuracy": 95.4,
+      "iso_mean_accuracy": 2.5,
+      "final_score": 48.9
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 95.4,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.0,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 2.4,
+       "pct_matches_source": 93.8,
+       "pct_matches_base": 2.4
+      }
+     ],
+     "cause_hits": 3433,
+     "n_cause": 3600,
+     "cause_base_match": 9
+    }
+   },
+   "fixed": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 27.2,
+      "cause_accuracy": 98.2,
+      "iso_mean_accuracy": 2.8,
+      "final_score": 50.5
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 98.2,
+       "pct_matches_source": 98.2,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.3,
+       "pct_matches_source": 99.9,
+       "pct_matches_base": 3.3
+      }
+     ],
+     "cause_hits": 3534,
+     "n_cause": 3600,
+     "cause_base_match": 6,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 19.2,
+      "cause_accuracy": 72.2,
+      "iso_mean_accuracy": 1.2,
+      "final_score": 36.7
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.2,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 72.2,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.3,
+       "pct_matches_source": 99.9,
+       "pct_matches_base": 3.3
+      }
+     ],
+     "cause_hits": 2573,
+     "n_cause": 3564,
+     "cause_base_match": 171,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 24.1,
+      "cause_accuracy": 99.9,
+      "iso_mean_accuracy": 1.7,
+      "final_score": 50.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.2,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 99.9,
+       "pct_matches_source": 99.9,
+       "pct_matches_base": 0.2
+      }
+     ],
+     "cause_hits": 3176,
+     "n_cause": 3180,
+     "cause_base_match": 6,
+     "n_dropped_cause": 108
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 26.5,
+      "cause_accuracy": 95.4,
+      "iso_mean_accuracy": 2.8,
+      "final_score": 49.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 95.4,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.2,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.3,
+       "pct_matches_source": 99.9,
+       "pct_matches_base": 3.3
+      }
+     ],
+     "cause_hits": 3433,
+     "n_cause": 3600,
+     "cause_base_match": 9,
+     "n_dropped_cause": 0
+    }
+   },
+   "fixed_primary": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 27.2,
+      "cause_accuracy": 98.2,
+      "iso_mean_accuracy": 2.8,
+      "final_score": 50.5
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 98.2,
+       "pct_matches_source": 98.2,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.3,
+       "pct_matches_source": 99.9,
+       "pct_matches_base": 3.3
+      }
+     ],
+     "cause_hits": 3534,
+     "n_cause": 3600,
+     "cause_base_match": 6,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 19.2,
+      "cause_accuracy": 72.2,
+      "iso_mean_accuracy": 1.2,
+      "final_score": 36.7
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.2,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 72.2,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.3,
+       "pct_matches_source": 99.9,
+       "pct_matches_base": 3.3
+      }
+     ],
+     "cause_hits": 2573,
+     "n_cause": 3564,
+     "cause_base_match": 171,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 24.2,
+      "cause_accuracy": 99.9,
+      "iso_mean_accuracy": 1.7,
+      "final_score": 50.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.2,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 99.9,
+       "pct_matches_source": 99.9,
+       "pct_matches_base": 0.4
+      }
+     ],
+     "cause_hits": 3188,
+     "n_cause": 3192,
+     "cause_base_match": 12,
+     "n_dropped_cause": 96
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 26.5,
+      "cause_accuracy": 95.4,
+      "iso_mean_accuracy": 2.8,
+      "final_score": 49.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 95.4,
+       "pct_matches_source": 95.4,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.2,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.8,
+       "pct_matches_source": 72.2,
+       "pct_matches_base": 4.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.3,
+       "pct_matches_source": 99.9,
+       "pct_matches_base": 3.3
+      }
+     ],
+     "cause_hits": 3433,
+     "n_cause": 3600,
+     "cause_base_match": 9,
+     "n_dropped_cause": 0
+    }
+   },
+   "source": "results/tier3/head_swap_vade_heldout/heads_heldout.jsonl",
+   "old": {
+    "capital": {
+     "n": 14052,
+     "pct_accuracy": 26.9,
+     "cause_accuracy": 98.0,
+     "iso_mean_accuracy": 2.5,
+     "final_score": 50.2
+    },
+    "currency": {
+     "n": 14052,
+     "pct_accuracy": 19.0,
+     "cause_accuracy": 72.2,
+     "iso_mean_accuracy": 0.9,
+     "final_score": 36.6
+    },
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 23.3,
+     "cause_accuracy": 93.8,
+     "iso_mean_accuracy": 1.7,
+     "final_score": 47.8
+    },
+    "calling_code": {
+     "n": 14052,
+     "pct_accuracy": 26.2,
+     "cause_accuracy": 95.4,
+     "iso_mean_accuracy": 2.5,
+     "final_score": 48.9
+    }
+   }
+  },
+  "P3/random_heads_heldout": {
+   "n_rows": 56208,
+   "n_missing": 0,
+   "current": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 68.2,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 91.7,
+      "final_score": 45.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.9,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.9
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 72.7,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 97.3,
+      "final_score": 48.7
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.9,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.9
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 2959
+    },
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 72.6,
+      "cause_accuracy": 2.2,
+      "iso_mean_accuracy": 94.0,
+      "final_score": 48.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 2.2,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.9
+      }
+     ],
+     "cause_hits": 72,
+     "n_cause": 3288,
+     "cause_base_match": 3055
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 68.4,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 92.0,
+      "final_score": 46.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.9,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.9
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3566
+    }
+   },
+   "fixed": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 69.8,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.0,
+      "final_score": 47.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 74.4,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 99.7,
+      "final_score": 49.9
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 2959,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 72.6,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.0,
+      "final_score": 47.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3180,
+     "cause_base_match": 3180,
+     "n_dropped_cause": 108
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 70.1,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.3,
+      "final_score": 47.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3566,
+     "n_dropped_cause": 0
+    }
+   },
+   "fixed_primary": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 69.8,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.0,
+      "final_score": 47.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 74.4,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 99.7,
+      "final_score": 49.9
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 2959,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 72.6,
+      "cause_accuracy": 0.2,
+      "iso_mean_accuracy": 94.0,
+      "final_score": 47.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.1,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 6,
+     "n_cause": 3192,
+     "cause_base_match": 3192,
+     "n_dropped_cause": 96
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 70.1,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.3,
+      "final_score": 47.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3566,
+     "n_dropped_cause": 0
+    }
+   },
+   "source": "results/tier3/head_swap_vade_heldout/random_heads_heldout.jsonl",
+   "old": {
+    "capital": {
+     "n": 14052,
+     "pct_accuracy": 68.2,
+     "cause_accuracy": 0.0,
+     "iso_mean_accuracy": 91.7,
+     "final_score": 45.8
+    },
+    "currency": {
+     "n": 14052,
+     "pct_accuracy": 72.7,
+     "cause_accuracy": 0.0,
+     "iso_mean_accuracy": 97.3,
+     "final_score": 48.7
+    },
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 72.6,
+     "cause_accuracy": 2.2,
+     "iso_mean_accuracy": 94.0,
+     "final_score": 48.1
+    },
+    "calling_code": {
+     "n": 14052,
+     "pct_accuracy": 68.4,
+     "cause_accuracy": 0.0,
+     "iso_mean_accuracy": 92.0,
+     "final_score": 46.0
+    }
+   }
+  },
+  "P3/heads_heldout_per_attr": {
+   "n_rows": 56208,
+   "n_missing": 0,
+   "current": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 26.8,
+      "cause_accuracy": 97.8,
+      "iso_mean_accuracy": 2.3,
+      "final_score": 50.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 97.8,
+       "pct_matches_source": 97.8,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 2.3,
+       "pct_matches_source": 93.9,
+       "pct_matches_base": 2.3
+      }
+     ],
+     "cause_hits": 3522,
+     "n_cause": 3600,
+     "cause_base_match": 7
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 19.5,
+      "cause_accuracy": 74.4,
+      "iso_mean_accuracy": 0.9,
+      "final_score": 37.6
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 97.8,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 74.4,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 2.3,
+       "pct_matches_source": 93.9,
+       "pct_matches_base": 2.3
+      }
+     ],
+     "cause_hits": 2651,
+     "n_cause": 3564,
+     "cause_base_match": 162
+    },
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 23.2,
+      "cause_accuracy": 93.9,
+      "iso_mean_accuracy": 1.6,
+      "final_score": 47.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 97.8,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 93.9,
+       "pct_matches_source": 93.9,
+       "pct_matches_base": 2.3
+      }
+     ],
+     "cause_hits": 3087,
+     "n_cause": 3288,
+     "cause_base_match": 75
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 26.2,
+      "cause_accuracy": 95.6,
+      "iso_mean_accuracy": 2.3,
+      "final_score": 49.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 95.6,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 97.8,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 2.3,
+       "pct_matches_source": 93.9,
+       "pct_matches_base": 2.3
+      }
+     ],
+     "cause_hits": 3440,
+     "n_cause": 3600,
+     "cause_base_match": 5
+    }
+   },
+   "fixed": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 27.1,
+      "cause_accuracy": 98.1,
+      "iso_mean_accuracy": 2.6,
+      "final_score": 50.3
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 98.1,
+       "pct_matches_source": 98.1,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.2,
+       "pct_matches_source": 99.8,
+       "pct_matches_base": 3.2
+      }
+     ],
+     "cause_hits": 3530,
+     "n_cause": 3600,
+     "cause_base_match": 7,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 19.7,
+      "cause_accuracy": 74.4,
+      "iso_mean_accuracy": 1.2,
+      "final_score": 37.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.1,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 74.4,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.2,
+       "pct_matches_source": 99.8,
+       "pct_matches_base": 3.2
+      }
+     ],
+     "cause_hits": 2651,
+     "n_cause": 3564,
+     "cause_base_match": 162,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 24.0,
+      "cause_accuracy": 99.8,
+      "iso_mean_accuracy": 1.6,
+      "final_score": 50.7
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.1,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 99.8,
+       "pct_matches_source": 99.8,
+       "pct_matches_base": 0.1
+      }
+     ],
+     "cause_hits": 3175,
+     "n_cause": 3180,
+     "cause_base_match": 3,
+     "n_dropped_cause": 108
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 26.4,
+      "cause_accuracy": 95.6,
+      "iso_mean_accuracy": 2.6,
+      "final_score": 49.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 95.6,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.1,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.2,
+       "pct_matches_source": 99.8,
+       "pct_matches_base": 3.2
+      }
+     ],
+     "cause_hits": 3440,
+     "n_cause": 3600,
+     "cause_base_match": 5,
+     "n_dropped_cause": 0
+    }
+   },
+   "fixed_primary": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 27.1,
+      "cause_accuracy": 98.1,
+      "iso_mean_accuracy": 2.6,
+      "final_score": 50.3
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 98.1,
+       "pct_matches_source": 98.1,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.2,
+       "pct_matches_source": 99.8,
+       "pct_matches_base": 3.2
+      }
+     ],
+     "cause_hits": 3530,
+     "n_cause": 3600,
+     "cause_base_match": 7,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 19.7,
+      "cause_accuracy": 74.4,
+      "iso_mean_accuracy": 1.2,
+      "final_score": 37.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.1,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 74.4,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.2,
+       "pct_matches_source": 99.8,
+       "pct_matches_base": 3.2
+      }
+     ],
+     "cause_hits": 2651,
+     "n_cause": 3564,
+     "cause_base_match": 162,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 24.1,
+      "cause_accuracy": 99.8,
+      "iso_mean_accuracy": 1.6,
+      "final_score": 50.7
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.1,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.1,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 99.8,
+       "pct_matches_source": 99.8,
+       "pct_matches_base": 0.3
+      }
+     ],
+     "cause_hits": 3187,
+     "n_cause": 3192,
+     "cause_base_match": 9,
+     "n_dropped_cause": 96
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 26.4,
+      "cause_accuracy": 95.6,
+      "iso_mean_accuracy": 2.6,
+      "final_score": 49.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 95.6,
+       "pct_matches_source": 95.6,
+       "pct_matches_base": 0.1
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 98.1,
+       "pct_matches_base": 0.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 4.5,
+       "pct_matches_source": 74.4,
+       "pct_matches_base": 4.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 3.2,
+       "pct_matches_source": 99.8,
+       "pct_matches_base": 3.2
+      }
+     ],
+     "cause_hits": 3440,
+     "n_cause": 3600,
+     "cause_base_match": 5,
+     "n_dropped_cause": 0
+    }
+   },
+   "source": "results/tier3/head_swap_vade_heldout/heads_heldout_per_attr.jsonl",
+   "old": {
+    "capital": {
+     "n": 14052,
+     "pct_accuracy": 26.8,
+     "cause_accuracy": 97.8,
+     "iso_mean_accuracy": 2.3,
+     "final_score": 50.0
+    },
+    "currency": {
+     "n": 14052,
+     "pct_accuracy": 19.5,
+     "cause_accuracy": 74.4,
+     "iso_mean_accuracy": 0.9,
+     "final_score": 37.6
+    },
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 23.2,
+     "cause_accuracy": 93.9,
+     "iso_mean_accuracy": 1.6,
+     "final_score": 47.8
+    },
+    "calling_code": {
+     "n": 14052,
+     "pct_accuracy": 26.2,
+     "cause_accuracy": 95.6,
+     "iso_mean_accuracy": 2.3,
+     "final_score": 49.0
+    }
+   }
+  },
+  "P3/random_heads_heldout_per_attr": {
+   "n_rows": 56208,
+   "n_missing": 0,
+   "current": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 68.6,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 92.2,
+      "final_score": 46.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.9,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.9
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 73.0,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 97.6,
+      "final_score": 48.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.9,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.9
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 2985
+    },
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 73.0,
+      "cause_accuracy": 2.2,
+      "iso_mean_accuracy": 94.6,
+      "final_score": 48.4
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 2.2,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.9
+      }
+     ],
+     "cause_hits": 72,
+     "n_cause": 3288,
+     "cause_base_match": 3055
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 68.6,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 92.2,
+      "final_score": 46.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 92.9,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.9
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600
+    }
+   },
+   "fixed": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 70.3,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.6,
+      "final_score": 47.3
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 74.6,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 100.0,
+      "final_score": 50.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 2985,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 73.0,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.6,
+      "final_score": 47.3
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3180,
+     "cause_base_match": 3180,
+     "n_dropped_cause": 108
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 70.3,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.6,
+      "final_score": 47.3
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    }
+   },
+   "fixed_primary": {
+    "capital": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 70.3,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.6,
+      "final_score": 47.3
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    },
+    "currency": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 74.6,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 100.0,
+      "final_score": 50.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3564,
+     "cause_base_match": 2985,
+     "n_dropped_cause": 0
+    },
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 73.0,
+      "cause_accuracy": 0.2,
+      "iso_mean_accuracy": 94.6,
+      "final_score": 47.4
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 6,
+     "n_cause": 3192,
+     "cause_base_match": 3192,
+     "n_dropped_cause": 96
+    },
+    "calling_code": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 70.3,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.6,
+      "final_score": 47.3
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 83.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 83.8
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 3.1,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3600,
+     "cause_base_match": 3600,
+     "n_dropped_cause": 0
+    }
+   },
+   "source": "results/tier3/head_swap_vade_heldout/random_heads_heldout_per_attr.jsonl",
+   "old": {
+    "capital": {
+     "n": 14052,
+     "pct_accuracy": 68.6,
+     "cause_accuracy": 0.0,
+     "iso_mean_accuracy": 92.2,
+     "final_score": 46.1
+    },
+    "currency": {
+     "n": 14052,
+     "pct_accuracy": 73.0,
+     "cause_accuracy": 0.0,
+     "iso_mean_accuracy": 97.6,
+     "final_score": 48.8
+    },
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 73.0,
+     "cause_accuracy": 2.2,
+     "iso_mean_accuracy": 94.6,
+     "final_score": 48.4
+    },
+    "calling_code": {
+     "n": 14052,
+     "pct_accuracy": 68.6,
+     "cause_accuracy": 0.0,
+     "iso_mean_accuracy": 92.2,
+     "final_score": 46.1
+    }
+   }
+  },
+  "PhaseC/flags_flag_only_pca": {
+   "n_rows": 14052,
+   "n_missing": 0,
+   "current": {
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 44.2,
+      "cause_accuracy": 35.0,
+      "iso_mean_accuracy": 47.0,
+      "final_score": 41.0
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 45.9,
+       "pct_matches_source": 43.7,
+       "pct_matches_base": 45.9
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 55.5,
+       "pct_matches_source": 39.8,
+       "pct_matches_base": 55.5
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 39.5,
+       "pct_matches_source": 37.4,
+       "pct_matches_base": 39.5
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 35.0,
+       "pct_matches_source": 35.0,
+       "pct_matches_base": 56.2
+      }
+     ],
+     "cause_hits": 1151,
+     "n_cause": 3288,
+     "cause_base_match": 1847
+    }
+   },
+   "fixed": {
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 45.1,
+      "cause_accuracy": 38.5,
+      "iso_mean_accuracy": 47.0,
+      "final_score": 42.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 45.9,
+       "pct_matches_source": 43.7,
+       "pct_matches_base": 45.9
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 55.7,
+       "pct_matches_source": 39.9,
+       "pct_matches_base": 55.7
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 39.5,
+       "pct_matches_source": 37.4,
+       "pct_matches_base": 39.5
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 38.5,
+       "pct_matches_source": 38.5,
+       "pct_matches_base": 61.1
+      }
+     ],
+     "cause_hits": 1224,
+     "n_cause": 3180,
+     "cause_base_match": 1942,
+     "n_dropped_cause": 108
+    }
+   },
+   "fixed_primary": {
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 45.1,
+      "cause_accuracy": 38.5,
+      "iso_mean_accuracy": 47.0,
+      "final_score": 42.8
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 45.9,
+       "pct_matches_source": 43.7,
+       "pct_matches_base": 45.9
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 55.7,
+       "pct_matches_source": 39.9,
+       "pct_matches_base": 55.7
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 39.5,
+       "pct_matches_source": 37.4,
+       "pct_matches_base": 39.5
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 38.5,
+       "pct_matches_source": 38.5,
+       "pct_matches_base": 61.2
+      }
+     ],
+     "cause_hits": 1230,
+     "n_cause": 3192,
+     "cause_base_match": 1954,
+     "n_dropped_cause": 96
+    }
+   },
+   "source": "methods/interventions/flags_flag_only_pca_predictions.jsonl",
+   "old": {
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 43.0,
+     "cause_accuracy": 29.8,
+     "iso_mean_accuracy": 47.0,
+     "final_score": 38.4
+    }
+   }
+  },
+  "PhaseC/flags_flag_ring1_pca": {
+   "n_rows": 14052,
+   "n_missing": 0,
+   "current": {
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 32.5,
+      "cause_accuracy": 57.6,
+      "iso_mean_accuracy": 24.8,
+      "final_score": 41.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 26.4,
+       "pct_matches_source": 61.0,
+       "pct_matches_base": 26.4
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 29.1,
+       "pct_matches_source": 67.0,
+       "pct_matches_base": 29.1
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 19.0,
+       "pct_matches_source": 62.3,
+       "pct_matches_base": 19.0
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 57.6,
+       "pct_matches_source": 57.6,
+       "pct_matches_base": 33.2
+      }
+     ],
+     "cause_hits": 1894,
+     "n_cause": 3288,
+     "cause_base_match": 1093
+    }
+   },
+   "fixed": {
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 33.6,
+      "cause_accuracy": 63.4,
+      "iso_mean_accuracy": 24.8,
+      "final_score": 44.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 26.4,
+       "pct_matches_source": 61.0,
+       "pct_matches_base": 26.4
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 29.1,
+       "pct_matches_source": 67.2,
+       "pct_matches_base": 29.1
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 19.0,
+       "pct_matches_source": 62.3,
+       "pct_matches_base": 19.0
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 63.4,
+       "pct_matches_source": 63.4,
+       "pct_matches_base": 35.8
+      }
+     ],
+     "cause_hits": 2017,
+     "n_cause": 3180,
+     "cause_base_match": 1140,
+     "n_dropped_cause": 108
+    }
+   },
+   "fixed_primary": {
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 33.6,
+      "cause_accuracy": 63.4,
+      "iso_mean_accuracy": 24.8,
+      "final_score": 44.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 26.4,
+       "pct_matches_source": 61.0,
+       "pct_matches_base": 26.4
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 29.1,
+       "pct_matches_source": 67.2,
+       "pct_matches_base": 29.1
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 19.0,
+       "pct_matches_source": 62.3,
+       "pct_matches_base": 19.0
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 63.4,
+       "pct_matches_source": 63.4,
+       "pct_matches_base": 36.1
+      }
+     ],
+     "cause_hits": 2023,
+     "n_cause": 3192,
+     "cause_base_match": 1151,
+     "n_dropped_cause": 96
+    }
+   },
+   "source": "methods/interventions/flags_flag_ring1_pca_predictions.jsonl",
+   "old": {
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 31.0,
+     "cause_accuracy": 51.1,
+     "iso_mean_accuracy": 24.8,
+     "final_score": 38.0
+    }
+   }
+  },
+  "PhaseC/flags_flag_only_sae": {
+   "n_rows": 14052,
+   "n_missing": 0,
+   "current": {
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 72.7,
+      "cause_accuracy": 2.2,
+      "iso_mean_accuracy": 94.2,
+      "final_score": 48.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 82.7,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 82.7
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 2.2,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 93.1
+      }
+     ],
+     "cause_hits": 72,
+     "n_cause": 3288,
+     "cause_base_match": 3061
+    }
+   },
+   "fixed": {
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 72.8,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.2,
+      "final_score": 47.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 82.7,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 82.7
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3180,
+     "cause_base_match": 3180,
+     "n_dropped_cause": 108
+    }
+   },
+   "fixed_primary": {
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 72.8,
+      "cause_accuracy": 0.2,
+      "iso_mean_accuracy": 94.2,
+      "final_score": 47.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 82.7,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 82.7
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 6,
+     "n_cause": 3192,
+     "cause_base_match": 3192,
+     "n_dropped_cause": 96
+    }
+   },
+   "source": "methods/interventions/flags_flag_only_sae_predictions.jsonl",
+   "old": {
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 72.6,
+     "cause_accuracy": 1.5,
+     "iso_mean_accuracy": 94.2,
+     "final_score": 47.9
+    }
+   }
+  },
+  "PhaseC/flags_flag_ring1_sae": {
+   "n_rows": 14052,
+   "n_missing": 0,
+   "current": {
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 72.7,
+      "cause_accuracy": 2.2,
+      "iso_mean_accuracy": 94.2,
+      "final_score": 48.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.8
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 82.9,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 82.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 2.2,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 93.2
+      }
+     ],
+     "cause_hits": 72,
+     "n_cause": 3288,
+     "cause_base_match": 3065
+    }
+   },
+   "fixed": {
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 72.8,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.2,
+      "final_score": 47.1
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.8
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 82.9,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 82.9
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3180,
+     "cause_base_match": 3180,
+     "n_dropped_cause": 108
+    }
+   },
+   "fixed_primary": {
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 72.8,
+      "cause_accuracy": 0.2,
+      "iso_mean_accuracy": 94.2,
+      "final_score": 47.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.8,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.8
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 82.9,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 82.9
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 100.0
+      }
+     ],
+     "cause_hits": 6,
+     "n_cause": 3192,
+     "cause_base_match": 3192,
+     "n_dropped_cause": 96
+    }
+   },
+   "source": "methods/interventions/flags_flag_ring1_sae_predictions.jsonl",
+   "old": {
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 72.6,
+     "cause_accuracy": 1.5,
+     "iso_mean_accuracy": 94.2,
+     "final_score": 47.9
+    }
+   }
+  },
+  "PhaseC/flags_flag_only_sae_kagglepool": {
+   "n_rows": 14052,
+   "n_missing": 0,
+   "current": {
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 73.1,
+      "cause_accuracy": 2.2,
+      "iso_mean_accuracy": 94.7,
+      "final_score": 48.5
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.5,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.5
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 84.6,
+       "pct_matches_source": 0.1,
+       "pct_matches_base": 84.6
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 2.2,
+       "pct_matches_source": 2.2,
+       "pct_matches_base": 92.3
+      }
+     ],
+     "cause_hits": 72,
+     "n_cause": 3288,
+     "cause_base_match": 3035
+    }
+   },
+   "fixed": {
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 73.1,
+      "cause_accuracy": 0.0,
+      "iso_mean_accuracy": 94.7,
+      "final_score": 47.4
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.5,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.5
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 84.6,
+       "pct_matches_source": 0.1,
+       "pct_matches_base": 84.6
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 0.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.9
+      }
+     ],
+     "cause_hits": 0,
+     "n_cause": 3180,
+     "cause_base_match": 3178,
+     "n_dropped_cause": 108
+    }
+   },
+   "fixed_primary": {
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 73.1,
+      "cause_accuracy": 0.2,
+      "iso_mean_accuracy": 94.7,
+      "final_score": 47.5
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 99.5,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 99.5
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 100.0,
+       "pct_matches_source": 0.0,
+       "pct_matches_base": 100.0
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 84.6,
+       "pct_matches_source": 0.1,
+       "pct_matches_base": 84.6
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 0.2,
+       "pct_matches_source": 0.2,
+       "pct_matches_base": 99.9
+      }
+     ],
+     "cause_hits": 6,
+     "n_cause": 3192,
+     "cause_base_match": 3190,
+     "n_dropped_cause": 96
+    }
+   },
+   "source": "methods/interventions/flags_flag_only_sae_kagglepool_predictions.jsonl",
+   "old": {
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 73.1,
+     "cause_accuracy": 2.2,
+     "iso_mean_accuracy": 94.7,
+     "final_score": 48.5
+    }
+   }
+  },
+  "PhaseC/flags_flag_ring1_sae_kagglepool": {
+   "n_rows": 14052,
+   "n_missing": 0,
+   "current": {
+    "language": {
+     "overall": {
+      "n": 14052,
+      "pct_accuracy": 54.0,
+      "cause_accuracy": 19.2,
+      "iso_mean_accuracy": 64.6,
+      "final_score": 41.9
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 64.8,
+       "pct_matches_source": 19.9,
+       "pct_matches_base": 64.8
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 72.2,
+       "pct_matches_source": 20.4,
+       "pct_matches_base": 72.2
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 56.9,
+       "pct_matches_source": 21.6,
+       "pct_matches_base": 56.9
+      },
+      {
+       "queried": "language",
+       "n": 3288,
+       "is_cause": true,
+       "pct_accuracy": 19.2,
+       "pct_matches_source": 19.2,
+       "pct_matches_base": 72.8
+      }
+     ],
+     "cause_hits": 631,
+     "n_cause": 3288,
+     "cause_base_match": 2394
+    }
+   },
+   "fixed": {
+    "language": {
+     "overall": {
+      "n": 13944,
+      "pct_accuracy": 54.5,
+      "cause_accuracy": 19.6,
+      "iso_mean_accuracy": 64.7,
+      "final_score": 42.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 64.8,
+       "pct_matches_source": 19.9,
+       "pct_matches_base": 64.8
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 72.5,
+       "pct_matches_source": 20.6,
+       "pct_matches_base": 72.5
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 56.9,
+       "pct_matches_source": 21.6,
+       "pct_matches_base": 56.9
+      },
+      {
+       "queried": "language",
+       "n": 3180,
+       "is_cause": true,
+       "pct_accuracy": 19.6,
+       "pct_matches_source": 19.6,
+       "pct_matches_base": 78.9
+      }
+     ],
+     "cause_hits": 622,
+     "n_cause": 3180,
+     "cause_base_match": 2509,
+     "n_dropped_cause": 108
+    }
+   },
+   "fixed_primary": {
+    "language": {
+     "overall": {
+      "n": 13956,
+      "pct_accuracy": 54.4,
+      "cause_accuracy": 19.7,
+      "iso_mean_accuracy": 64.7,
+      "final_score": 42.2
+     },
+     "by_queried": [
+      {
+       "queried": "calling_code",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 64.8,
+       "pct_matches_source": 19.9,
+       "pct_matches_base": 64.8
+      },
+      {
+       "queried": "capital",
+       "n": 3600,
+       "is_cause": false,
+       "pct_accuracy": 72.5,
+       "pct_matches_source": 20.6,
+       "pct_matches_base": 72.5
+      },
+      {
+       "queried": "currency",
+       "n": 3564,
+       "is_cause": false,
+       "pct_accuracy": 56.9,
+       "pct_matches_source": 21.6,
+       "pct_matches_base": 56.9
+      },
+      {
+       "queried": "language",
+       "n": 3192,
+       "is_cause": true,
+       "pct_accuracy": 19.7,
+       "pct_matches_source": 19.7,
+       "pct_matches_base": 79.0
+      }
+     ],
+     "cause_hits": 628,
+     "n_cause": 3192,
+     "cause_base_match": 2521,
+     "n_dropped_cause": 96
+    }
+   },
+   "source": "methods/interventions/flags_flag_ring1_sae_kagglepool_predictions.jsonl",
+   "old": {
+    "language": {
+     "n": 14052,
+     "pct_accuracy": 54.0,
+     "cause_accuracy": 19.2,
+     "iso_mean_accuracy": 64.6,
+     "final_score": 41.9
+    }
+   }
+  }
+ },
+ "accuracy_runs": {
+  "X11": {
+   "arms": [
+    "clean",
+    "zero:park_vrh",
+    "zero:common10",
+    "zero:common10:random0",
+    "zero:common10:random1",
+    "zero:common10:random2",
+    "zero:common10:random3",
+    "zero:common10:random4",
+    "zero:common10:random5",
+    "zero:common10:random6",
+    "zero:common10:random7",
+    "zero:common10:random8",
+    "zero:common10:random9",
+    "mean:common10",
+    "mean:common10:random0",
+    "mean:common10:random1",
+    "mean:common10:random2",
+    "mean:common10:random3",
+    "mean:common10:random4",
+    "mean:common10:random5",
+    "mean:common10:random6",
+    "mean:common10:random7",
+    "mean:common10:random8",
+    "mean:common10:random9"
+   ],
+   "n_rows": 16128,
+   "stored_vs_current_mismatches": 0,
+   "mismatch_examples": [],
+   "acc": {
+    "clean": {
+     "all": {
+      "n": 672,
+      "stored": 88.99,
+      "current": 88.99,
+      "fixed": 90.92
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 77.38,
+      "current": 77.38,
+      "fixed": 78.57
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "zero:park_vrh": {
+     "all": {
+      "n": 672,
+      "stored": 81.25,
+      "current": 81.25,
+      "fixed": 82.89
+     },
+     "capital": {
+      "n": 168,
+      "stored": 83.93,
+      "current": 83.93,
+      "fixed": 83.93
+     },
+     "currency": {
+      "n": 168,
+      "stored": 56.55,
+      "current": 56.55,
+      "fixed": 57.14
+     },
+     "language": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 97.02
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 93.45
+     }
+    },
+    "zero:common10": {
+     "all": {
+      "n": 672,
+      "stored": 38.24,
+      "current": 38.24,
+      "fixed": 40.92
+     },
+     "capital": {
+      "n": 168,
+      "stored": 39.88,
+      "current": 39.88,
+      "fixed": 39.88
+     },
+     "currency": {
+      "n": 168,
+      "stored": 23.21,
+      "current": 23.21,
+      "fixed": 23.21
+     },
+     "language": {
+      "n": 168,
+      "stored": 77.38,
+      "current": 77.38,
+      "fixed": 88.1
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 12.5,
+      "current": 12.5,
+      "fixed": 12.5
+     }
+    },
+    "zero:common10:random0": {
+     "all": {
+      "n": 672,
+      "stored": 89.43,
+      "current": 89.43,
+      "fixed": 91.22
+     },
+     "capital": {
+      "n": 168,
+      "stored": 90.48,
+      "current": 90.48,
+      "fixed": 90.48
+     },
+     "currency": {
+      "n": 168,
+      "stored": 79.17,
+      "current": 79.17,
+      "fixed": 80.36
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 99.4
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.64,
+      "current": 94.64,
+      "fixed": 94.64
+     }
+    },
+    "zero:common10:random1": {
+     "all": {
+      "n": 672,
+      "stored": 89.73,
+      "current": 89.73,
+      "fixed": 91.67
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 80.36,
+      "current": 80.36,
+      "fixed": 81.55
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "zero:common10:random2": {
+     "all": {
+      "n": 672,
+      "stored": 90.18,
+      "current": 90.18,
+      "fixed": 91.82
+     },
+     "capital": {
+      "n": 168,
+      "stored": 90.48,
+      "current": 90.48,
+      "fixed": 90.48
+     },
+     "currency": {
+      "n": 168,
+      "stored": 81.55,
+      "current": 81.55,
+      "fixed": 82.74
+     },
+     "language": {
+      "n": 168,
+      "stored": 94.64,
+      "current": 94.64,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "zero:common10:random3": {
+     "all": {
+      "n": 672,
+      "stored": 88.1,
+      "current": 88.1,
+      "fixed": 90.03
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 75.0,
+      "current": 75.0,
+      "fixed": 76.19
+     },
+     "language": {
+      "n": 168,
+      "stored": 92.26,
+      "current": 92.26,
+      "fixed": 98.81
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "zero:common10:random4": {
+     "all": {
+      "n": 672,
+      "stored": 89.29,
+      "current": 89.29,
+      "fixed": 91.22
+     },
+     "capital": {
+      "n": 168,
+      "stored": 90.48,
+      "current": 90.48,
+      "fixed": 90.48
+     },
+     "currency": {
+      "n": 168,
+      "stored": 79.76,
+      "current": 79.76,
+      "fixed": 80.95
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 93.45
+     }
+    },
+    "zero:common10:random5": {
+     "all": {
+      "n": 672,
+      "stored": 88.84,
+      "current": 88.84,
+      "fixed": 90.77
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 76.79,
+      "current": 76.79,
+      "fixed": 77.98
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "zero:common10:random6": {
+     "all": {
+      "n": 672,
+      "stored": 90.18,
+      "current": 90.18,
+      "fixed": 92.11
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 82.14,
+      "current": 82.14,
+      "fixed": 83.33
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "zero:common10:random7": {
+     "all": {
+      "n": 672,
+      "stored": 88.69,
+      "current": 88.69,
+      "fixed": 90.62
+     },
+     "capital": {
+      "n": 168,
+      "stored": 90.48,
+      "current": 90.48,
+      "fixed": 90.48
+     },
+     "currency": {
+      "n": 168,
+      "stored": 77.38,
+      "current": 77.38,
+      "fixed": 78.57
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 93.45
+     }
+    },
+    "zero:common10:random8": {
+     "all": {
+      "n": 672,
+      "stored": 89.58,
+      "current": 89.58,
+      "fixed": 91.67
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 80.95,
+      "current": 80.95,
+      "fixed": 82.14
+     },
+     "language": {
+      "n": 168,
+      "stored": 92.86,
+      "current": 92.86,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 93.45
+     }
+    },
+    "zero:common10:random9": {
+     "all": {
+      "n": 672,
+      "stored": 88.39,
+      "current": 88.39,
+      "fixed": 90.03
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 73.81,
+      "current": 73.81,
+      "fixed": 75.0
+     },
+     "language": {
+      "n": 168,
+      "stored": 94.64,
+      "current": 94.64,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "mean:common10": {
+     "all": {
+      "n": 672,
+      "stored": 26.79,
+      "current": 26.79,
+      "fixed": 28.27
+     },
+     "capital": {
+      "n": 168,
+      "stored": 23.21,
+      "current": 23.21,
+      "fixed": 23.21
+     },
+     "currency": {
+      "n": 168,
+      "stored": 31.55,
+      "current": 31.55,
+      "fixed": 32.74
+     },
+     "language": {
+      "n": 168,
+      "stored": 48.81,
+      "current": 48.81,
+      "fixed": 53.57
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 3.57,
+      "current": 3.57,
+      "fixed": 3.57
+     }
+    },
+    "mean:common10:random0": {
+     "all": {
+      "n": 672,
+      "stored": 89.88,
+      "current": 89.88,
+      "fixed": 91.67
+     },
+     "capital": {
+      "n": 168,
+      "stored": 90.48,
+      "current": 90.48,
+      "fixed": 90.48
+     },
+     "currency": {
+      "n": 168,
+      "stored": 80.36,
+      "current": 80.36,
+      "fixed": 81.55
+     },
+     "language": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.64,
+      "current": 94.64,
+      "fixed": 94.64
+     }
+    },
+    "mean:common10:random1": {
+     "all": {
+      "n": 672,
+      "stored": 89.43,
+      "current": 89.43,
+      "fixed": 91.22
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 78.57,
+      "current": 78.57,
+      "fixed": 79.76
+     },
+     "language": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "mean:common10:random2": {
+     "all": {
+      "n": 672,
+      "stored": 89.29,
+      "current": 89.29,
+      "fixed": 91.22
+     },
+     "capital": {
+      "n": 168,
+      "stored": 90.48,
+      "current": 90.48,
+      "fixed": 90.48
+     },
+     "currency": {
+      "n": 168,
+      "stored": 79.17,
+      "current": 79.17,
+      "fixed": 80.36
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "mean:common10:random3": {
+     "all": {
+      "n": 672,
+      "stored": 88.84,
+      "current": 88.84,
+      "fixed": 90.77
+     },
+     "capital": {
+      "n": 168,
+      "stored": 89.88,
+      "current": 89.88,
+      "fixed": 89.88
+     },
+     "currency": {
+      "n": 168,
+      "stored": 77.98,
+      "current": 77.98,
+      "fixed": 79.17
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "mean:common10:random4": {
+     "all": {
+      "n": 672,
+      "stored": 88.39,
+      "current": 88.39,
+      "fixed": 90.33
+     },
+     "capital": {
+      "n": 168,
+      "stored": 89.88,
+      "current": 89.88,
+      "fixed": 89.88
+     },
+     "currency": {
+      "n": 168,
+      "stored": 76.79,
+      "current": 76.79,
+      "fixed": 77.98
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 93.45
+     }
+    },
+    "mean:common10:random5": {
+     "all": {
+      "n": 672,
+      "stored": 89.29,
+      "current": 89.29,
+      "fixed": 91.37
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 79.17,
+      "current": 79.17,
+      "fixed": 80.36
+     },
+     "language": {
+      "n": 168,
+      "stored": 92.86,
+      "current": 92.86,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "mean:common10:random6": {
+     "all": {
+      "n": 672,
+      "stored": 88.99,
+      "current": 88.99,
+      "fixed": 90.92
+     },
+     "capital": {
+      "n": 168,
+      "stored": 90.48,
+      "current": 90.48,
+      "fixed": 90.48
+     },
+     "currency": {
+      "n": 168,
+      "stored": 78.57,
+      "current": 78.57,
+      "fixed": 79.76
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 93.45
+     }
+    },
+    "mean:common10:random7": {
+     "all": {
+      "n": 672,
+      "stored": 88.54,
+      "current": 88.54,
+      "fixed": 90.62
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 76.79,
+      "current": 76.79,
+      "fixed": 77.98
+     },
+     "language": {
+      "n": 168,
+      "stored": 92.86,
+      "current": 92.86,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 93.45
+     }
+    },
+    "mean:common10:random8": {
+     "all": {
+      "n": 672,
+      "stored": 89.43,
+      "current": 89.43,
+      "fixed": 91.37
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 79.17,
+      "current": 79.17,
+      "fixed": 80.36
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 94.05
+     }
+    },
+    "mean:common10:random9": {
+     "all": {
+      "n": 672,
+      "stored": 89.29,
+      "current": 89.29,
+      "fixed": 91.22
+     },
+     "capital": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     },
+     "currency": {
+      "n": 168,
+      "stored": 79.17,
+      "current": 79.17,
+      "fixed": 80.36
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 100.0
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 93.45
+     }
+    }
+   },
+   "derived": {
+    "all": {
+     "stored": {
+      "clean": 88.99,
+      "drop_zero_common10": 50.75,
+      "zero_random_range": [
+       88.1,
+       90.18
+      ],
+      "drop_zero_common10_net_random": 51.0,
+      "drop_mean_common10": 62.2,
+      "drop_mean_common10_net_random": 62.35,
+      "drop_park_vrh": 7.74
+     },
+     "current": {
+      "clean": 88.99,
+      "drop_zero_common10": 50.75,
+      "zero_random_range": [
+       88.1,
+       90.18
+      ],
+      "drop_zero_common10_net_random": 51.0,
+      "drop_mean_common10": 62.2,
+      "drop_mean_common10_net_random": 62.35,
+      "drop_park_vrh": 7.74
+     },
+     "fixed": {
+      "clean": 90.92,
+      "drop_zero_common10": 50.0,
+      "zero_random_range": [
+       90.03,
+       92.11
+      ],
+      "drop_zero_common10_net_random": 50.2,
+      "drop_mean_common10": 62.65,
+      "drop_mean_common10_net_random": 62.8,
+      "drop_park_vrh": 8.03
+     }
+    },
+    "capital": {
+     "stored": {
+      "clean": 91.07,
+      "drop_zero_common10": 51.19,
+      "zero_random_range": [
+       90.48,
+       91.07
+      ],
+      "drop_zero_common10_net_random": 50.95,
+      "drop_mean_common10": 67.86,
+      "drop_mean_common10_net_random": 67.44,
+      "drop_park_vrh": 7.14
+     },
+     "current": {
+      "clean": 91.07,
+      "drop_zero_common10": 51.19,
+      "zero_random_range": [
+       90.48,
+       91.07
+      ],
+      "drop_zero_common10_net_random": 50.95,
+      "drop_mean_common10": 67.86,
+      "drop_mean_common10_net_random": 67.44,
+      "drop_park_vrh": 7.14
+     },
+     "fixed": {
+      "clean": 91.07,
+      "drop_zero_common10": 51.19,
+      "zero_random_range": [
+       90.48,
+       91.07
+      ],
+      "drop_zero_common10_net_random": 50.95,
+      "drop_mean_common10": 67.86,
+      "drop_mean_common10_net_random": 67.44,
+      "drop_park_vrh": 7.14
+     }
+    },
+    "currency": {
+     "stored": {
+      "clean": 77.38,
+      "drop_zero_common10": 54.17,
+      "zero_random_range": [
+       73.81,
+       82.14
+      ],
+      "drop_zero_common10_net_random": 55.48,
+      "drop_mean_common10": 45.83,
+      "drop_mean_common10_net_random": 47.02,
+      "drop_park_vrh": 20.83
+     },
+     "current": {
+      "clean": 77.38,
+      "drop_zero_common10": 54.17,
+      "zero_random_range": [
+       73.81,
+       82.14
+      ],
+      "drop_zero_common10_net_random": 55.48,
+      "drop_mean_common10": 45.83,
+      "drop_mean_common10_net_random": 47.02,
+      "drop_park_vrh": 20.83
+     },
+     "fixed": {
+      "clean": 78.57,
+      "drop_zero_common10": 55.36,
+      "zero_random_range": [
+       75.0,
+       83.33
+      ],
+      "drop_zero_common10_net_random": 56.67,
+      "drop_mean_common10": 45.83,
+      "drop_mean_common10_net_random": 47.02,
+      "drop_park_vrh": 21.43
+     }
+    },
+    "language": {
+     "stored": {
+      "clean": 93.45,
+      "drop_zero_common10": 16.07,
+      "zero_random_range": [
+       92.26,
+       94.64
+      ],
+      "drop_zero_common10_net_random": 16.13,
+      "drop_mean_common10": 44.64,
+      "drop_mean_common10_net_random": 44.64,
+      "drop_park_vrh": 2.38
+     },
+     "current": {
+      "clean": 93.45,
+      "drop_zero_common10": 16.07,
+      "zero_random_range": [
+       92.26,
+       94.64
+      ],
+      "drop_zero_common10_net_random": 16.13,
+      "drop_mean_common10": 44.64,
+      "drop_mean_common10_net_random": 44.64,
+      "drop_park_vrh": 2.38
+     },
+     "fixed": {
+      "clean": 100.0,
+      "drop_zero_common10": 11.9,
+      "zero_random_range": [
+       98.81,
+       100.0
+      ],
+      "drop_zero_common10_net_random": 11.72,
+      "drop_mean_common10": 46.43,
+      "drop_mean_common10_net_random": 46.43,
+      "drop_park_vrh": 2.98
+     }
+    },
+    "calling_code": {
+     "stored": {
+      "clean": 94.05,
+      "drop_zero_common10": 81.55,
+      "zero_random_range": [
+       93.45,
+       94.64
+      ],
+      "drop_zero_common10_net_random": 81.43,
+      "drop_mean_common10": 90.48,
+      "drop_mean_common10_net_random": 90.3,
+      "drop_park_vrh": 0.6
+     },
+     "current": {
+      "clean": 94.05,
+      "drop_zero_common10": 81.55,
+      "zero_random_range": [
+       93.45,
+       94.64
+      ],
+      "drop_zero_common10_net_random": 81.43,
+      "drop_mean_common10": 90.48,
+      "drop_mean_common10_net_random": 90.3,
+      "drop_park_vrh": 0.6
+     },
+     "fixed": {
+      "clean": 94.05,
+      "drop_zero_common10": 81.55,
+      "zero_random_range": [
+       93.45,
+       94.64
+      ],
+      "drop_zero_common10_net_random": 81.43,
+      "drop_mean_common10": 90.48,
+      "drop_mean_common10_net_random": 90.3,
+      "drop_park_vrh": 0.6
+     }
+    }
+   },
+   "source": "results/x11_hold_checks/full/raw/x11_flags/rows.jsonl",
+   "old_summary": {
+    "clean": {
+     "accuracy": 0.8898809523809523,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.7738095238095238,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.599702380952381,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "zero:park_vrh": {
+     "accuracy": 0.8125,
+     "by_attribute": {
+      "capital": 0.8392857142857143,
+      "currency": 0.5654761904761905,
+      "language": 0.9107142857142857,
+      "calling_code": 0.9345238095238095
+     },
+     "mover_rank_mean": 2.5,
+     "mover_rank1": 0.9136904761904762,
+     "n": 672
+    },
+    "zero:common10": {
+     "accuracy": 0.38244047619047616,
+     "by_attribute": {
+      "capital": 0.39880952380952384,
+      "currency": 0.23214285714285715,
+      "language": 0.7738095238095238,
+      "calling_code": 0.125
+     },
+     "mover_rank_mean": null,
+     "mover_rank1": null,
+     "n": 672
+    },
+    "zero:common10:random0": {
+     "accuracy": 0.8943452380952381,
+     "by_attribute": {
+      "capital": 0.9047619047619048,
+      "currency": 0.7916666666666666,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9464285714285714
+     },
+     "mover_rank_mean": 1.6875,
+     "mover_rank1": 0.9315476190476191,
+     "n": 672
+    },
+    "zero:common10:random1": {
+     "accuracy": 0.8973214285714286,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.8035714285714286,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.625,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "zero:common10:random2": {
+     "accuracy": 0.9017857142857143,
+     "by_attribute": {
+      "capital": 0.9047619047619048,
+      "currency": 0.8154761904761905,
+      "language": 0.9464285714285714,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.599702380952381,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "zero:common10:random3": {
+     "accuracy": 0.8809523809523809,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.75,
+      "language": 0.9226190476190477,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.6130952380952381,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "zero:common10:random4": {
+     "accuracy": 0.8928571428571429,
+     "by_attribute": {
+      "capital": 0.9047619047619048,
+      "currency": 0.7976190476190477,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9345238095238095
+     },
+     "mover_rank_mean": 1.6488095238095237,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "zero:common10:random5": {
+     "accuracy": 0.8883928571428571,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.7678571428571429,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.6056547619047619,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "zero:common10:random6": {
+     "accuracy": 0.9017857142857143,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.8214285714285714,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.5982142857142858,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "zero:common10:random7": {
+     "accuracy": 0.8869047619047619,
+     "by_attribute": {
+      "capital": 0.9047619047619048,
+      "currency": 0.7738095238095238,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9345238095238095
+     },
+     "mover_rank_mean": 1.59375,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "zero:common10:random8": {
+     "accuracy": 0.8958333333333334,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.8095238095238095,
+      "language": 0.9285714285714286,
+      "calling_code": 0.9345238095238095
+     },
+     "mover_rank_mean": 1.6145833333333333,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "zero:common10:random9": {
+     "accuracy": 0.8839285714285714,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.7380952380952381,
+      "language": 0.9464285714285714,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.6205357142857142,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "mean:common10": {
+     "accuracy": 0.26785714285714285,
+     "by_attribute": {
+      "capital": 0.23214285714285715,
+      "currency": 0.31547619047619047,
+      "language": 0.4880952380952381,
+      "calling_code": 0.03571428571428571
+     },
+     "mover_rank_mean": null,
+     "mover_rank1": null,
+     "n": 672
+    },
+    "mean:common10:random0": {
+     "accuracy": 0.8988095238095238,
+     "by_attribute": {
+      "capital": 0.9047619047619048,
+      "currency": 0.8035714285714286,
+      "language": 0.9404761904761905,
+      "calling_code": 0.9464285714285714
+     },
+     "mover_rank_mean": 1.6116071428571428,
+     "mover_rank1": 0.9360119047619048,
+     "n": 672
+    },
+    "mean:common10:random1": {
+     "accuracy": 0.8943452380952381,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.7857142857142857,
+      "language": 0.9404761904761905,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.6026785714285714,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "mean:common10:random2": {
+     "accuracy": 0.8928571428571429,
+     "by_attribute": {
+      "capital": 0.9047619047619048,
+      "currency": 0.7916666666666666,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.6041666666666667,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "mean:common10:random3": {
+     "accuracy": 0.8883928571428571,
+     "by_attribute": {
+      "capital": 0.8988095238095238,
+      "currency": 0.7797619047619048,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.5967261904761905,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "mean:common10:random4": {
+     "accuracy": 0.8839285714285714,
+     "by_attribute": {
+      "capital": 0.8988095238095238,
+      "currency": 0.7678571428571429,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9345238095238095
+     },
+     "mover_rank_mean": 1.5922619047619047,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "mean:common10:random5": {
+     "accuracy": 0.8928571428571429,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.7916666666666666,
+      "language": 0.9285714285714286,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.6071428571428572,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "mean:common10:random6": {
+     "accuracy": 0.8898809523809523,
+     "by_attribute": {
+      "capital": 0.9047619047619048,
+      "currency": 0.7857142857142857,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9345238095238095
+     },
+     "mover_rank_mean": 1.6011904761904763,
+     "mover_rank1": 0.9375,
+     "n": 672
+    },
+    "mean:common10:random7": {
+     "accuracy": 0.8854166666666666,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.7678571428571429,
+      "language": 0.9285714285714286,
+      "calling_code": 0.9345238095238095
+     },
+     "mover_rank_mean": 1.6011904761904763,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "mean:common10:random8": {
+     "accuracy": 0.8943452380952381,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.7916666666666666,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9404761904761905
+     },
+     "mover_rank_mean": 1.599702380952381,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "mean:common10:random9": {
+     "accuracy": 0.8928571428571429,
+     "by_attribute": {
+      "capital": 0.9107142857142857,
+      "currency": 0.7916666666666666,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9345238095238095
+     },
+     "mover_rank_mean": 1.6056547619047619,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    }
+   }
+  },
+  "P2": {
+   "arms": [
+    "clean",
+    "zero:park_vrh",
+    "zero:common10",
+    "zero:common10:random0",
+    "zero:common10:random1",
+    "zero:common10:random2",
+    "zero:common10:random3",
+    "zero:common10:random4"
+   ],
+   "n_rows": 5376,
+   "stored_vs_current_mismatches": 0,
+   "mismatch_examples": [],
+   "acc": {
+    "clean": {
+     "all": {
+      "n": 672,
+      "stored": 88.69,
+      "current": 88.69,
+      "fixed": 90.33
+     },
+     "capital": {
+      "n": 168,
+      "stored": 87.5,
+      "current": 87.5,
+      "fixed": 87.5
+     },
+     "currency": {
+      "n": 168,
+      "stored": 82.74,
+      "current": 82.74,
+      "fixed": 83.93
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 98.81
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     }
+    },
+    "zero:park_vrh": {
+     "all": {
+      "n": 672,
+      "stored": 81.55,
+      "current": 81.55,
+      "fixed": 83.04
+     },
+     "capital": {
+      "n": 168,
+      "stored": 82.14,
+      "current": 82.14,
+      "fixed": 82.14
+     },
+     "currency": {
+      "n": 168,
+      "stored": 61.31,
+      "current": 61.31,
+      "fixed": 62.5
+     },
+     "language": {
+      "n": 168,
+      "stored": 90.48,
+      "current": 90.48,
+      "fixed": 95.24
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 92.26,
+      "current": 92.26,
+      "fixed": 92.26
+     }
+    },
+    "zero:common10": {
+     "all": {
+      "n": 672,
+      "stored": 38.1,
+      "current": 38.1,
+      "fixed": 40.62
+     },
+     "capital": {
+      "n": 168,
+      "stored": 37.5,
+      "current": 37.5,
+      "fixed": 37.5
+     },
+     "currency": {
+      "n": 168,
+      "stored": 26.79,
+      "current": 26.79,
+      "fixed": 26.79
+     },
+     "language": {
+      "n": 168,
+      "stored": 75.6,
+      "current": 75.6,
+      "fixed": 85.71
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 12.5,
+      "current": 12.5,
+      "fixed": 12.5
+     }
+    },
+    "zero:common10:random0": {
+     "all": {
+      "n": 672,
+      "stored": 89.58,
+      "current": 89.58,
+      "fixed": 91.07
+     },
+     "capital": {
+      "n": 168,
+      "stored": 87.5,
+      "current": 87.5,
+      "fixed": 87.5
+     },
+     "currency": {
+      "n": 168,
+      "stored": 83.93,
+      "current": 83.93,
+      "fixed": 85.12
+     },
+     "language": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 98.81
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 92.86,
+      "current": 92.86,
+      "fixed": 92.86
+     }
+    },
+    "zero:common10:random1": {
+     "all": {
+      "n": 672,
+      "stored": 88.69,
+      "current": 88.69,
+      "fixed": 90.48
+     },
+     "capital": {
+      "n": 168,
+      "stored": 86.9,
+      "current": 86.9,
+      "fixed": 86.9
+     },
+     "currency": {
+      "n": 168,
+      "stored": 83.93,
+      "current": 83.93,
+      "fixed": 85.12
+     },
+     "language": {
+      "n": 168,
+      "stored": 92.86,
+      "current": 92.86,
+      "fixed": 98.81
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 91.07,
+      "current": 91.07,
+      "fixed": 91.07
+     }
+    },
+    "zero:common10:random2": {
+     "all": {
+      "n": 672,
+      "stored": 89.58,
+      "current": 89.58,
+      "fixed": 91.07
+     },
+     "capital": {
+      "n": 168,
+      "stored": 87.5,
+      "current": 87.5,
+      "fixed": 87.5
+     },
+     "currency": {
+      "n": 168,
+      "stored": 85.12,
+      "current": 85.12,
+      "fixed": 86.31
+     },
+     "language": {
+      "n": 168,
+      "stored": 94.05,
+      "current": 94.05,
+      "fixed": 98.81
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 91.67,
+      "current": 91.67,
+      "fixed": 91.67
+     }
+    },
+    "zero:common10:random3": {
+     "all": {
+      "n": 672,
+      "stored": 87.35,
+      "current": 87.35,
+      "fixed": 88.99
+     },
+     "capital": {
+      "n": 168,
+      "stored": 87.5,
+      "current": 87.5,
+      "fixed": 87.5
+     },
+     "currency": {
+      "n": 168,
+      "stored": 79.76,
+      "current": 79.76,
+      "fixed": 80.95
+     },
+     "language": {
+      "n": 168,
+      "stored": 92.26,
+      "current": 92.26,
+      "fixed": 97.62
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 89.88,
+      "current": 89.88,
+      "fixed": 89.88
+     }
+    },
+    "zero:common10:random4": {
+     "all": {
+      "n": 672,
+      "stored": 89.14,
+      "current": 89.14,
+      "fixed": 90.77
+     },
+     "capital": {
+      "n": 168,
+      "stored": 86.9,
+      "current": 86.9,
+      "fixed": 86.9
+     },
+     "currency": {
+      "n": 168,
+      "stored": 84.52,
+      "current": 84.52,
+      "fixed": 85.71
+     },
+     "language": {
+      "n": 168,
+      "stored": 93.45,
+      "current": 93.45,
+      "fixed": 98.81
+     },
+     "calling_code": {
+      "n": 168,
+      "stored": 91.67,
+      "current": 91.67,
+      "fixed": 91.67
+     }
+    }
+   },
+   "derived": {
+    "all": {
+     "stored": {
+      "clean": 88.69,
+      "drop_zero_common10": 50.59,
+      "zero_random_range": [
+       87.35,
+       89.58
+      ],
+      "drop_zero_common10_net_random": 50.77,
+      "drop_park_vrh": 7.14
+     },
+     "current": {
+      "clean": 88.69,
+      "drop_zero_common10": 50.59,
+      "zero_random_range": [
+       87.35,
+       89.58
+      ],
+      "drop_zero_common10_net_random": 50.77,
+      "drop_park_vrh": 7.14
+     },
+     "fixed": {
+      "clean": 90.33,
+      "drop_zero_common10": 49.71,
+      "zero_random_range": [
+       88.99,
+       91.07
+      ],
+      "drop_zero_common10_net_random": 49.86,
+      "drop_park_vrh": 7.29
+     }
+    },
+    "capital": {
+     "stored": {
+      "clean": 87.5,
+      "drop_zero_common10": 50.0,
+      "zero_random_range": [
+       86.9,
+       87.5
+      ],
+      "drop_zero_common10_net_random": 49.76,
+      "drop_park_vrh": 5.36
+     },
+     "current": {
+      "clean": 87.5,
+      "drop_zero_common10": 50.0,
+      "zero_random_range": [
+       86.9,
+       87.5
+      ],
+      "drop_zero_common10_net_random": 49.76,
+      "drop_park_vrh": 5.36
+     },
+     "fixed": {
+      "clean": 87.5,
+      "drop_zero_common10": 50.0,
+      "zero_random_range": [
+       86.9,
+       87.5
+      ],
+      "drop_zero_common10_net_random": 49.76,
+      "drop_park_vrh": 5.36
+     }
+    },
+    "currency": {
+     "stored": {
+      "clean": 82.74,
+      "drop_zero_common10": 55.95,
+      "zero_random_range": [
+       79.76,
+       85.12
+      ],
+      "drop_zero_common10_net_random": 56.66,
+      "drop_park_vrh": 21.43
+     },
+     "current": {
+      "clean": 82.74,
+      "drop_zero_common10": 55.95,
+      "zero_random_range": [
+       79.76,
+       85.12
+      ],
+      "drop_zero_common10_net_random": 56.66,
+      "drop_park_vrh": 21.43
+     },
+     "fixed": {
+      "clean": 83.93,
+      "drop_zero_common10": 57.14,
+      "zero_random_range": [
+       80.95,
+       86.31
+      ],
+      "drop_zero_common10_net_random": 57.85,
+      "drop_park_vrh": 21.43
+     }
+    },
+    "language": {
+     "stored": {
+      "clean": 93.45,
+      "drop_zero_common10": 17.85,
+      "zero_random_range": [
+       92.26,
+       94.05
+      ],
+      "drop_zero_common10_net_random": 17.73,
+      "drop_park_vrh": 2.97
+     },
+     "current": {
+      "clean": 93.45,
+      "drop_zero_common10": 17.85,
+      "zero_random_range": [
+       92.26,
+       94.05
+      ],
+      "drop_zero_common10_net_random": 17.73,
+      "drop_park_vrh": 2.97
+     },
+     "fixed": {
+      "clean": 98.81,
+      "drop_zero_common10": 13.1,
+      "zero_random_range": [
+       97.62,
+       98.81
+      ],
+      "drop_zero_common10_net_random": 12.86,
+      "drop_park_vrh": 3.57
+     }
+    },
+    "calling_code": {
+     "stored": {
+      "clean": 91.07,
+      "drop_zero_common10": 78.57,
+      "zero_random_range": [
+       89.88,
+       92.86
+      ],
+      "drop_zero_common10_net_random": 78.93,
+      "drop_park_vrh": -1.19
+     },
+     "current": {
+      "clean": 91.07,
+      "drop_zero_common10": 78.57,
+      "zero_random_range": [
+       89.88,
+       92.86
+      ],
+      "drop_zero_common10_net_random": 78.93,
+      "drop_park_vrh": -1.19
+     },
+     "fixed": {
+      "clean": 91.07,
+      "drop_zero_common10": 78.57,
+      "zero_random_range": [
+       89.88,
+       92.86
+      ],
+      "drop_zero_common10_net_random": 78.93,
+      "drop_park_vrh": -1.19
+     }
+    }
+   },
+   "source": "results/tier3/vrh_mover_random/rows.jsonl",
+   "old_summary": {
+    "clean": {
+     "accuracy": 0.8869047619047619,
+     "by_attribute": {
+      "capital": 0.875,
+      "currency": 0.8273809523809523,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9107142857142857
+     },
+     "mover_rank_mean": 1.6145833333333333,
+     "mover_rank1": 0.9375,
+     "n": 672
+    },
+    "zero:park_vrh": {
+     "accuracy": 0.8154761904761905,
+     "by_attribute": {
+      "capital": 0.8214285714285714,
+      "currency": 0.6130952380952381,
+      "language": 0.9047619047619048,
+      "calling_code": 0.9226190476190477
+     },
+     "mover_rank_mean": 2.4851190476190474,
+     "mover_rank1": 0.9136904761904762,
+     "n": 672
+    },
+    "zero:common10": {
+     "accuracy": 0.38095238095238093,
+     "by_attribute": {
+      "capital": 0.375,
+      "currency": 0.26785714285714285,
+      "language": 0.7559523809523809,
+      "calling_code": 0.125
+     },
+     "mover_rank_mean": null,
+     "mover_rank1": null,
+     "n": 672
+    },
+    "zero:common10:random0": {
+     "accuracy": 0.8958333333333334,
+     "by_attribute": {
+      "capital": 0.875,
+      "currency": 0.8392857142857143,
+      "language": 0.9404761904761905,
+      "calling_code": 0.9285714285714286
+     },
+     "mover_rank_mean": 1.6919642857142858,
+     "mover_rank1": 0.9315476190476191,
+     "n": 672
+    },
+    "zero:common10:random1": {
+     "accuracy": 0.8869047619047619,
+     "by_attribute": {
+      "capital": 0.8690476190476191,
+      "currency": 0.8392857142857143,
+      "language": 0.9285714285714286,
+      "calling_code": 0.9107142857142857
+     },
+     "mover_rank_mean": 1.6354166666666667,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    },
+    "zero:common10:random2": {
+     "accuracy": 0.8958333333333334,
+     "by_attribute": {
+      "capital": 0.875,
+      "currency": 0.8511904761904762,
+      "language": 0.9404761904761905,
+      "calling_code": 0.9166666666666666
+     },
+     "mover_rank_mean": 1.6041666666666667,
+     "mover_rank1": 0.9375,
+     "n": 672
+    },
+    "zero:common10:random3": {
+     "accuracy": 0.8735119047619048,
+     "by_attribute": {
+      "capital": 0.875,
+      "currency": 0.7976190476190477,
+      "language": 0.9226190476190477,
+      "calling_code": 0.8988095238095238
+     },
+     "mover_rank_mean": 1.6175595238095237,
+     "mover_rank1": 0.9404761904761905,
+     "n": 672
+    },
+    "zero:common10:random4": {
+     "accuracy": 0.8913690476190477,
+     "by_attribute": {
+      "capital": 0.8690476190476191,
+      "currency": 0.8452380952380952,
+      "language": 0.9345238095238095,
+      "calling_code": 0.9166666666666666
+     },
+     "mover_rank_mean": 1.650297619047619,
+     "mover_rank1": 0.9389880952380952,
+     "n": 672
+    }
+   }
+  }
+ },
+ "clean_accuracy_all84": {
+  "calling_code": {
+   "n": 504,
+   "stored": 99.6,
+   "current": 99.6,
+   "fixed": 99.6
+  },
+  "capital": {
+   "n": 504,
+   "stored": 99.8,
+   "current": 99.8,
+   "fixed": 99.8
+  },
+  "currency": {
+   "n": 504,
+   "stored": 86.9,
+   "current": 86.9,
+   "fixed": 88.1
+  },
+  "language": {
+   "n": 504,
+   "stored": 92.46,
+   "current": 92.46,
+   "fixed": 99.6
+  }
+ },
+ "sensitivity_accept_ZMK": {
+  "no_intervention": {
+   "overall": {
+    "n": 14052,
+    "pct_accuracy": 74.6,
+    "cause_accuracy": 0.0,
+    "iso_mean_accuracy": 100.0,
+    "final_score": 50.0
+   },
+   "by_queried": [
+    {
+     "queried": "calling_code",
+     "n": 3600,
+     "is_cause": false,
+     "pct_accuracy": 100.0,
+     "pct_matches_source": 0.0,
+     "pct_matches_base": 100.0
+    },
+    {
+     "queried": "capital",
+     "n": 3600,
+     "is_cause": false,
+     "pct_accuracy": 100.0,
+     "pct_matches_source": 0.0,
+     "pct_matches_base": 100.0
+    },
+    {
+     "queried": "currency",
+     "n": 3564,
+     "is_cause": true,
+     "pct_accuracy": 0.0,
+     "pct_matches_source": 0.0,
+     "pct_matches_base": 90.9
+    },
+    {
+     "queried": "language",
+     "n": 3288,
+     "is_cause": false,
+     "pct_accuracy": 100.0,
+     "pct_matches_source": 3.1,
+     "pct_matches_base": 100.0
+    }
+   ],
+   "cause_hits": 0,
+   "n_cause": 3564,
+   "cause_base_match": 3240
+  },
+  "P3/heads_heldout": {
+   "overall": {
+    "n": 14052,
+    "pct_accuracy": 20.2,
+    "cause_accuracy": 76.2,
+    "iso_mean_accuracy": 1.2,
+    "final_score": 38.7
+   },
+   "by_queried": [
+    {
+     "queried": "calling_code",
+     "n": 3600,
+     "is_cause": false,
+     "pct_accuracy": 0.2,
+     "pct_matches_source": 95.4,
+     "pct_matches_base": 0.2
+    },
+    {
+     "queried": "capital",
+     "n": 3600,
+     "is_cause": false,
+     "pct_accuracy": 0.2,
+     "pct_matches_source": 98.2,
+     "pct_matches_base": 0.2
+    },
+    {
+     "queried": "currency",
+     "n": 3564,
+     "is_cause": true,
+     "pct_accuracy": 76.2,
+     "pct_matches_source": 76.2,
+     "pct_matches_base": 4.8
+    },
+    {
+     "queried": "language",
+     "n": 3288,
+     "is_cause": false,
+     "pct_accuracy": 3.3,
+     "pct_matches_source": 99.9,
+     "pct_matches_base": 3.3
+    }
+   ],
+   "cause_hits": 2714,
+   "n_cause": 3564,
+   "cause_base_match": 171
+  },
+  "P3/random_heads_heldout": {
+   "overall": {
+    "n": 14052,
+    "pct_accuracy": 74.4,
+    "cause_accuracy": 0.0,
+    "iso_mean_accuracy": 99.7,
+    "final_score": 49.9
+   },
+   "by_queried": [
+    {
+     "queried": "calling_code",
+     "n": 3600,
+     "is_cause": false,
+     "pct_accuracy": 99.1,
+     "pct_matches_source": 0.0,
+     "pct_matches_base": 99.1
+    },
+    {
+     "queried": "capital",
+     "n": 3600,
+     "is_cause": false,
+     "pct_accuracy": 100.0,
+     "pct_matches_source": 0.0,
+     "pct_matches_base": 100.0
+    },
+    {
+     "queried": "currency",
+     "n": 3564,
+     "is_cause": true,
+     "pct_accuracy": 0.0,
+     "pct_matches_source": 0.0,
+     "pct_matches_base": 87.1
+    },
+    {
+     "queried": "language",
+     "n": 3288,
+     "is_cause": false,
+     "pct_accuracy": 100.0,
+     "pct_matches_source": 3.1,
+     "pct_matches_base": 100.0
+    }
+   ],
+   "cause_hits": 0,
+   "n_cause": 3564,
+   "cause_base_match": 3103
+  },
+  "P3/heads_heldout_per_attr": {
+   "overall": {
+    "n": 14052,
+    "pct_accuracy": 20.7,
+    "cause_accuracy": 78.4,
+    "iso_mean_accuracy": 1.2,
+    "final_score": 39.8
+   },
+   "by_queried": [
+    {
+     "queried": "calling_code",
+     "n": 3600,
+     "is_cause": false,
+     "pct_accuracy": 0.1,
+     "pct_matches_source": 95.6,
+     "pct_matches_base": 0.1
+    },
+    {
+     "queried": "capital",
+     "n": 3600,
+     "is_cause": false,
+     "pct_accuracy": 0.2,
+     "pct_matches_source": 98.1,
+     "pct_matches_base": 0.2
+    },
+    {
+     "queried": "currency",
+     "n": 3564,
+     "is_cause": true,
+     "pct_accuracy": 78.4,
+     "pct_matches_source": 78.4,
+     "pct_matches_base": 4.5
+    },
+    {
+     "queried": "language",
+     "n": 3288,
+     "is_cause": false,
+     "pct_accuracy": 3.2,
+     "pct_matches_source": 99.8,
+     "pct_matches_base": 3.2
+    }
+   ],
+   "cause_hits": 2793,
+   "n_cause": 3564,
+   "cause_base_match": 162
+  },
+  "X11": {
+   "clean": 79.76,
+   "zero:park_vrh": 57.74,
+   "zero:common10": 23.21,
+   "zero:common10:random0": 81.55,
+   "zero:common10:random1": 82.74,
+   "zero:common10:random2": 83.93,
+   "zero:common10:random3": 77.38,
+   "zero:common10:random4": 82.14,
+   "zero:common10:random5": 78.57,
+   "zero:common10:random6": 84.52,
+   "zero:common10:random7": 79.76,
+   "zero:common10:random8": 83.33,
+   "zero:common10:random9": 76.19,
+   "mean:common10": 32.74,
+   "mean:common10:random0": 82.74,
+   "mean:common10:random1": 80.95,
+   "mean:common10:random2": 81.55,
+   "mean:common10:random3": 80.36,
+   "mean:common10:random4": 79.17,
+   "mean:common10:random5": 81.55,
+   "mean:common10:random6": 80.95,
+   "mean:common10:random7": 79.17,
+   "mean:common10:random8": 81.55,
+   "mean:common10:random9": 81.55
+  },
+  "P2": {
+   "clean": 85.12,
+   "zero:park_vrh": 63.1,
+   "zero:common10": 26.79,
+   "zero:common10:random0": 86.31,
+   "zero:common10:random1": 86.31,
+   "zero:common10:random2": 87.5,
+   "zero:common10:random3": 82.14,
+   "zero:common10:random4": 86.9
+  }
+ },
+ "p3_bootstrap": {
+  "current": {
+   "capital": {
+    "n_cause_rows": 3600,
+    "cause": {
+     "heldout": {
+      "point_pct": 98.02777777777779,
+      "ci95_crossed": [
+       93.32677087900352,
+       100.0
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 98.02777777777779,
+      "ci95_crossed": [
+       93.32677087900352,
+       100.0
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 98.02777777777779,
+      "ci95_crossed": [
+       93.32677087900352,
+       100.0
+      ]
+     }
+    }
+   },
+   "currency": {
+    "n_cause_rows": 3564,
+    "cause": {
+     "heldout": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     }
+    }
+   },
+   "language": {
+    "n_cause_rows": 3288,
+    "cause": {
+     "heldout": {
+      "point_pct": 93.7956204379562,
+      "ci95_crossed": [
+       84.2590832277144,
+       99.53299804610921
+      ]
+     },
+     "random": {
+      "point_pct": 2.18978102189781,
+      "ci95_crossed": [
+       0.0,
+       5.724648583587671
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 2.18978102189781,
+      "ci95_crossed": [
+       0.0,
+       5.724648583587671
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 91.6058394160584,
+      "ci95_crossed": [
+       82.26242083631554,
+       98.1550582885508
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 91.6058394160584,
+      "ci95_crossed": [
+       82.26242083631554,
+       98.1550582885508
+      ]
+     }
+    }
+   },
+   "calling_code": {
+    "n_cause_rows": 3600,
+    "cause": {
+     "heldout": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     }
+    }
+   }
+  },
+  "fixed": {
+   "capital": {
+    "n_cause_rows": 3600,
+    "cause": {
+     "heldout": {
+      "point_pct": 98.16666666666667,
+      "ci95_crossed": [
+       93.42224407059452,
+       100.0
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 98.16666666666667,
+      "ci95_crossed": [
+       93.42224407059452,
+       100.0
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 98.16666666666667,
+      "ci95_crossed": [
+       93.42224407059452,
+       100.0
+      ]
+     }
+    }
+   },
+   "currency": {
+    "n_cause_rows": 3564,
+    "cause": {
+     "heldout": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     }
+    }
+   },
+   "language": {
+    "n_cause_rows": 3180,
+    "cause": {
+     "heldout": {
+      "point_pct": 99.87421383647799,
+      "ci95_crossed": [
+       99.55889530942697,
+       100.0
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 99.87421383647799,
+      "ci95_crossed": [
+       99.55889530942697,
+       100.0
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 99.87421383647799,
+      "ci95_crossed": [
+       99.55889530942697,
+       100.0
+      ]
+     }
+    }
+   },
+   "calling_code": {
+    "n_cause_rows": 3600,
+    "cause": {
+     "heldout": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     }
+    }
+   }
+  },
+  "fixed_primary": {
+   "capital": {
+    "n_cause_rows": 3600,
+    "cause": {
+     "heldout": {
+      "point_pct": 98.16666666666667,
+      "ci95_crossed": [
+       93.42224407059452,
+       100.0
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 98.16666666666667,
+      "ci95_crossed": [
+       93.42224407059452,
+       100.0
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 98.16666666666667,
+      "ci95_crossed": [
+       93.42224407059452,
+       100.0
+      ]
+     }
+    }
+   },
+   "currency": {
+    "n_cause_rows": 3564,
+    "cause": {
+     "heldout": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 72.19416386083053,
+      "ci95_crossed": [
+       57.35287644639219,
+       86.07664088272095
+      ]
+     }
+    }
+   },
+   "language": {
+    "n_cause_rows": 3192,
+    "cause": {
+     "heldout": {
+      "point_pct": 99.87468671679198,
+      "ci95_crossed": [
+       99.56138285921962,
+       100.0
+      ]
+     },
+     "random": {
+      "point_pct": 0.18796992481203006,
+      "ci95_crossed": [
+       0.0,
+       1.0968921389396709
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.18796992481203006,
+      "ci95_crossed": [
+       0.0,
+       1.0968921389396709
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 99.68671679197996,
+      "ci95_crossed": [
+       98.77964566548383,
+       100.0
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 99.68671679197996,
+      "ci95_crossed": [
+       98.77964566548383,
+       100.0
+      ]
+     }
+    }
+   },
+   "calling_code": {
+    "n_cause_rows": 3600,
+    "cause": {
+     "heldout": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     },
+     "random": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     },
+     "no_intervention": {
+      "point_pct": 0.0,
+      "ci95_crossed": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "diffs": {
+     "heldout - random [cause]": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     },
+     "heldout - no_intervention [cause]": {
+      "point_pct": 95.36111111111111,
+      "ci95_crossed": [
+       88.23104354354354,
+       99.21575196242651
+      ]
+     }
+    }
+   }
+  }
+ }
+}

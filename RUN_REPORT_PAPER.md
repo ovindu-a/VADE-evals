@@ -129,7 +129,7 @@ CROSSMODAL install into the text condition (donor = cross/same condition), n=232
 **Where the image run becomes the text run: layer 20** (first layer with `resid` ridge top-1 > 50%:
 74.4%; centered 92.0%). It is ≤ 32% at every earlier layer.
 
-`entity` site (image: object tokens; text: name token): centered top-1 79.8% at L1, 92-99% from L3
+`entity` site (image: all 144 image tokens, `ids == image_id` — corrected 2026-12-08, review C1; text: name token): centered top-1 79.8% at L1, 92-99% from L3
 on; ridge only 20-60% (peak 59.5% at L10, falling to 37-44% by L22-27).
 
 Mover heads (centered / ridge):
