@@ -89,7 +89,7 @@ Not here: R19's year DAS (a VADE-side change, never made from this repo), and R1
 tmux new -s review
 cd /workspace/VADE-evals && export HF_HOME=/workspace/hf_home PYTORCH_ALLOC_CONF=expandable_segments:True
 git pull
-python -m pytest -q -rs tests/test_review_followups.py      # 17 passed, 0 skipped
+python -m pytest -q -rs tests/test_review_followups.py      # 16 passed, 0 skipped
 python -m pytest -q tests/test_tier1_circuit.py tests/test_tier3_route.py tests/test_x2b_entities.py tests/test_crossmodal.py
 DRY=1 bash scripts/run_review_gpu.sh smoke session1 session2 idefics3   # 0 FAILED; validates every command
 bash scripts/run_review_gpu.sh smoke                        # every new code path on the real model, tiny sizes
