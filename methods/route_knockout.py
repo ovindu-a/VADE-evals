@@ -48,6 +48,11 @@ KNOCKOUT SPECS. `name=PART[+PART...]`, PART = `queries:a-b[@group]`:
                  object (the entity's smallest object_token_indices set: flags'
                  entity_only, 8 tokens) or background (image minus object)
 
+      #heads     optional, LAST in the part (PAPER_TODO R13): cut only these heads' edges --
+                 `#movers` (common10) or `#B.H,B.H,...`; every head must sit in the part's
+                 blocks. Without it the part cuts every head of its blocks, as before (so
+                 P27's `readout:21-23` arms cut all 84 heads of 21-23, not the 10 movers).
+
 `readout_all=readout:0-27` parses exactly as it always has. Stacked parts remove the
 UNION of their edges in one EdgeKnockout (see EdgeKnockout.union for why two separate
 corrections would not compose), renormalized once per query row over that union.
@@ -99,10 +104,14 @@ ADDED_OPTS = {"install_heads": None, "entity": "flags", "template": 0, "max_new_
 
 
 def parse_ko_parts(spec, n_layers=None):
-    """'name=PART[+PART...]', PART = 'queries:a-b[@group]' -> (name, [(queries, [blocks], group)])."""
+    """'name=PART[+PART...]', PART = 'queries:a-b[@group][#heads]' -> (name, [(queries, [blocks], group)]).
+
+    A head restriction stays inside `group` ('image#21.1,22.13', canonical B.H order) so every
+    part remains a 3-tuple; split_group() takes it apart."""
     name, body = spec.split("=", 1)
     parts = []
     for part in body.split("+"):
+        part, _, heads = part.partition("#")
         part, _, group = part.partition("@")
         group = group or "image"
         assert group in KEY_GROUPS, f"{spec}: key group must be one of {KEY_GROUPS}"
@@ -112,15 +121,25 @@ def parse_ko_parts(spec, n_layers=None):
         blocks = list(range(int(a), int(b or a) + 1))
         if n_layers is not None:
             assert all(0 <= x < n_layers for x in blocks), f"{spec}: blocks outside 0..{n_layers - 1}"
+        if heads:
+            hl = sorted(set(parse_heads(MOVERS if heads == "movers" else heads)))
+            assert all(bh[0] in blocks for bh in hl), f"{spec}: #heads {hl} outside the part's blocks {blocks}"
+            group = f"{group}#" + ",".join(f"{bh[0]}.{bh[1]}" for bh in hl)
         parts.append((queries, blocks, group))
     return name, parts
+
+
+def split_group(group):
+    """'image#21.1,22.13' -> ('image', [(21, 1), (22, 13)]); 'image' -> ('image', None)."""
+    g, _, heads = group.partition("#")
+    return g, (parse_heads(heads) if heads else None)
 
 
 def parse_ko(spec, n_layers=None):
     """'name=queries:a-b' -> (name, queries, [blocks]): the original single-part,
     image-keyed form. Stacked or @object/@background specs need parse_ko_parts."""
     name, parts = parse_ko_parts(spec, n_layers)
-    assert len(parts) == 1 and parts[0][2] == "image", f"{spec}: stacked/grouped spec; use parse_ko_parts"
+    assert len(parts) == 1 and parts[0][2] == "image", f"{spec}: stacked/grouped/head spec; use parse_ko_parts"
     return name, parts[0][0], parts[0][1]
 
 
@@ -157,18 +176,20 @@ def install_clashes(kos, install):
 
 
 class EdgeKnockout:
-    """Remove attention edges (queries -> keys) in `blocks`, all heads, batched.
+    """Remove attention edges (queries -> keys) in `blocks`, batched: every head, or with
+    `heads` [(block, head)] only those (a head outside `blocks` is ignored per block).
 
     Needs eager attention and output_attentions=True (the weights are read off the
     attention module's own output). queries/keys are column lists shared by every row,
     which holds for the unpadded, equal-layout batches this script builds."""
 
-    def __init__(self, m, blocks, queries, keys, renormalize=True, check=False):
-        self._setup(m, [(blocks, queries, keys)], renormalize, check)
+    def __init__(self, m, blocks, queries, keys, renormalize=True, check=False, heads=None):
+        self._setup(m, [(blocks, queries, keys, heads)], renormalize, check)
 
     @classmethod
     def union(cls, m, parts, renormalize=True, check=False):
-        """parts = [(blocks, queries, keys)] -> ONE knockout removing the union of their edges.
+        """parts = [(blocks, queries, keys[, heads])] -> ONE knockout removing the union of their
+        edges. `heads` (optional, [(block, head)]) restricts a part to those heads.
 
         Two EdgeKnockouts on one block do NOT compose: each computes its correction from
         the ORIGINAL A (modify leaves output[1] untouched), so on a query row both touch
@@ -184,9 +205,14 @@ class EdgeKnockout:
 
     def _setup(self, m, parts, renormalize, check):
         self.m = m
-        parts = [(sorted(bl), list(q), list(k)) for bl, q, k in parts]
-        self.blocks = sorted({b for bl, _, _ in parts for b in bl})
-        self.edges = {b: [(q, k) for bl, q, k in parts if b in bl] for b in self.blocks}
+        parts = [(sorted(p[0]), list(p[1]), list(p[2]), None if len(p) < 4 or p[3] is None
+                  else sorted({tuple(h) for h in p[3]})) for p in parts]
+        self.blocks = sorted({b for bl, _, _, hs in parts for b in bl
+                              if hs is None or any(hb == b for hb, _ in hs)})
+        # Per block: (queries, keys, head indices or None = every head).
+        self.edges = {b: [(q, k, None if hs is None else [h for hb, h in hs if hb == b])
+                          for bl, q, k, hs in parts if b in bl and (hs is None or any(hb == b for hb, _ in hs))]
+                      for b in self.blocks}
         self.renormalize, self.check = renormalize, check
         self.values, self.z, self.handles = {}, {}, []
         self.max_recon_rel = 0.0
@@ -229,7 +255,7 @@ class EdgeKnockout:
         kv = V.shape[-1] // d
         assert V.shape[-1] % d == 0 and H % kv == 0 and A.shape[1] == H, "unexpected GQA layout"
         Vh = V.view(Bsz, T, kv, d).permute(0, 2, 1, 3).float().repeat_interleave(H // kv, dim=1)  # [B,H,T,d]
-        queries = list(dict.fromkeys(q for qs, _ in self.edges[block] for q in qs))  # order kept for one part
+        queries = list(dict.fromkeys(q for qs, _, _ in self.edges[block] for q in qs))  # order kept for one part
         Q = torch.tensor(queries, device=out.device)
         Aq = A[:, :, Q, :].float()                                                              # [B,H,q,T]
         if self.check:
@@ -239,11 +265,13 @@ class EdgeKnockout:
             tol = 1e-4 if out.dtype == torch.float32 else 0.02
             if rel > tol:
                 raise AssertionError(f"A@V != o_proj input at block {block}: {rel:.3%}; wrong tensor/GQA layout")
-        kill = torch.zeros(len(queries), T, dtype=torch.bool, device=out.device)  # [q,T]: edges to remove
+        kill = torch.zeros(H, len(queries), T, dtype=torch.bool, device=out.device)  # [H,q,T]: edges to remove
         row = {q: i for i, q in enumerate(queries)}
-        for qs, ks in self.edges[block]:
+        for qs, ks, hs in self.edges[block]:
             r = torch.tensor([row[q] for q in qs], dtype=torch.long, device=out.device)
-            kill[r[:, None], torch.tensor(ks, dtype=torch.long, device=out.device)[None, :]] = True
+            k = torch.tensor(ks, dtype=torch.long, device=out.device)
+            hh = torch.tensor(range(H) if hs is None else hs, dtype=torch.long, device=out.device)
+            kill[hh[:, None, None], r[None, :, None], k[None, None, :]] = True
         An = Aq.masked_fill(kill, 0)
         if self.renormalize:
             # Back to each row's OWN original mass, not to 1. Identical in exact arithmetic, but
@@ -467,8 +495,10 @@ def run_batch(m, args, kos, rows, ids_b, ids_s, mask, xb, xs, check=False, obj=N
             records.append({"row_index": r["row_index"], "attribute": r["attribute"], "arm": arm, **met})
 
     def knockout(parts, check):
-        assert all(g in keys for _, _, g in parts), "object/background keys need obj=object_index(entity_dir)"
-        return EdgeKnockout.union(m, [(bl, groups[q], keys[g]) for q, bl, g in parts],
+        assert all(split_group(g)[0] in keys for _, _, g in parts), \
+            "object/background keys need obj=object_index(entity_dir)"
+        return EdgeKnockout.union(m, [(bl, groups[q], keys[split_group(g)[0]], split_group(g)[1])
+                                      for q, bl, g in parts],
                                   renormalize=not args.no_renormalize, check=check)
 
     def run(arm, hooks=(), ko=None, z=None):
@@ -586,7 +616,8 @@ def main():
     clash = install_clashes(kos, install)
     assert not clash, (f"knockouts {clash} remove readout-query edges in blocks holding installed heads; "
                        f"the correction would be computed against A@V that the install replaced -- refused")
-    obj = object_index(entity_dir) if any(g != "image" for _, parts in kos for _, _, g in parts) else None
+    obj = (object_index(entity_dir) if any(split_group(g)[0] != "image" for _, parts in kos for _, _, g in parts)
+           else None)
     pairs = sample_pairs(items, args.n_pairs, args.seed)
     n_arms = 3 + 2 * len(kos) + 2 * len(args.q_layers) + ((1 + len(kos)) if install else 0)
     print(f"[route_knockout] {len(pairs)} pairs x {len(args.attributes)} attributes; img_layer={args.img_layer}; "

@@ -922,3 +922,22 @@ sets (top-k's per-block counts) to phase 3; `image_head_pipeline` passes them th
 `methods/x15_summary.py` reduces the pipeline outputs to k90 (smallest top-k install reaching 90% of the
 image swap) with the null at k90. Tests: `tests/test_{gemma3,pixtral}_adapter.py`,
 `tests/test_own_accuracy_prune.py`, `tests/test_x15_summary.py`.
+
+## Review follow-ups (2026-12-08): scripts/run_review_gpu.sh, PAPER_RUNBOOK X16-X29
+
+The GPU half of PAPER_TODO §10 (R9-R22). One launcher (`smoke`, `session1`, `session2`, `idefics3`,
+`x16`..`x29`; `DRY=1` validates every command without a model), outputs under `results/review_gpu/`.
+New options, all defaulting to the old behaviour (tests: `tests/test_review_followups.py`):
+- `text_entity_contrast --image_entity_site object|ring1` (R9): image entity columns = the object's own
+  tokens (Qwen geometry; asserts the image-token count, so other models refuse it).
+  `--freeze_values ... other`: a third entity's clean values (another batch row whose base AND answer are
+  neither of the pair's; @other covers only rows with such a donor, so compare arms on matched rows). Freeze records now go to `freeze_rows.jsonl`. `--text_order name_first` (R14):
+  `circuit_common.text_question(..., order)` / `Model.text_order` open the text prompt with the name.
+  `--crossmodal_mlp A-B` (R15): crossmodal also interchanges those blocks' last-token MLP outputs.
+  The added options are left out of summary.json's config at their defaults.
+- `readout_jacobian --gold own` (R11): fit units read at each item's own-answer DIVERGENCE POINT
+  (`divergence_points`: force the deepest prefix shared with another value; candidates = the next
+  tokens of every value with that prefix). Clean answers cached in `own_answers.json`.
+- `route_knockout` part suffix `#movers` / `#B.H,...` (R13): `EdgeKnockout(heads=...)` cuts only those
+  heads' edges. The head list rides inside the part's group string (`split_group`), so parts stay
+  3-tuples and every earlier spec parses identically.

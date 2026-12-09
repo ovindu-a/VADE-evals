@@ -55,7 +55,62 @@ VADE's unmodified accuracy-sweep call was also checked: one BOS and 576 image to
 the six must still show as PASSED, not skipped.
 
 
-## 2. Batch 3 (next): X4, LLaVA-1.5-7B
+## 2. Batch 4 (next): X16-X29, the review follow-ups (independent of batch 3)
+
+The GPU half of PAPER_TODO §10 (R9-R22, from `analysis/paper_review_2026_12_02/REPORT.md`). One launcher,
+`scripts/run_review_gpu.sh`, one function per X-step, every output under `results/review_gpu/`, logs in
+`logs/review_gpu/`. Five steps needed new code, all off by default so earlier runs are unchanged:
+
+| ID | Experiment | PAPER_TODO | Step | New code |
+|---|---|---|---|---|
+| X16 | Upstream image-vs-text freeze, object-only image site, `@other` | R9 (P0) | `x16` | `text_entity_contrast --image_entity_site object`, `--freeze_values ... other`, `freeze_rows.jsonl` |
+| X17 | Composition off flags at router_k 4 / 16 | R10 (P0) | `x17` | none |
+| X18 | X14 refit with own-answer candidates (celebrities) | R11 (P0) | `x18` | `readout_jacobian --gold own` |
+| X19 | Necessity of common10 vs where the entity enters (L14-21) | R12 (P1) | `x19` | none |
+| X20 | Same-pairs route knockout restricted to the 10 movers | R13 (P1) | `x20` | `route_knockout` `#heads` part suffix |
+| X21 | Name-first text prompt: curves + crossmodal | R14 (P1) | `x21` | `text_entity_contrast --text_order name_first` |
+| X22 | Cross-modal interchange at last-token MLPs 23-26 | R15 (P1) | `x22` | `text_entity_contrast --crossmodal_mlp 23-26` |
+| X23 | Block-23 sublayer superadditivity, n=128 | R16 (P1) | `x23` | none |
+| X24 | Full-coverage head_trace (blocks 21-27) | R17 (P1) | `x24` | none |
+| X25 | Layer-28 cells on post-fix code; `seq:before` per token | R18 (P1) | `x25` | none |
+| X26 | vrh clean arm at batch 1 vs 16; DBM MLP masks at mask_lr 1e-2, 2 seeds | R19 (P2) | `x26` | none |
+| X27 | Idefics3 two-wave windows + k = 10/12/14 | R20 (P0) | `x27` | none |
+| X28 | The shared-circuit chain on Idefics3 | R21 (P0) | `x28` | none |
+| X29 | Nested discovery: window chosen on train; 100-draw null | R22 (P1) | `x29` | none |
+
+Not here: R19's year DAS (a VADE-side change, never made from this repo), and R15's router half (a
+cross-modal ROUTER interchange needs a question-swap design; `--crossmodal_mlp` covers the MLP half only).
+
+**Steps** (one A100 / RTX Pro 6000; Qwen steps and Idefics3 steps can share the card as two lanes):
+
+```bash
+tmux new -s review
+cd /workspace/VADE-evals && export HF_HOME=/workspace/hf_home PYTORCH_ALLOC_CONF=expandable_segments:True
+git pull
+python -m pytest -q -rs tests/test_review_followups.py      # 13 passed, 0 skipped
+python -m pytest -q tests/test_tier1_circuit.py tests/test_tier3_route.py tests/test_x2b_entities.py tests/test_crossmodal.py
+DRY=1 bash scripts/run_review_gpu.sh smoke session1 session2 idefics3   # 0 FAILED; validates every command
+bash scripts/run_review_gpu.sh smoke                        # every new code path on the real model, tiny sizes
+GPU=a100 bash scripts/run_review_gpu.sh session1            # lane 1: X16 X17 X18 X20 X21 X22 (P0 first)
+GPU=a100 bash scripts/run_review_gpu.sh idefics3            # lane 2: X27 X28 (prunes Idefics3 tuples if absent)
+GPU=a100 bash scripts/run_review_gpu.sh session2            # after lane 1: X19 X23 X24 X25 X26 X29
+```
+
+Any step reruns alone by name (`GPU=a100 bash scripts/run_review_gpu.sh x20`). Steps that write a JSON per
+row group resume; the others rerun from the start into the same directory.
+
+**Smoke must show** (else stop and report): X16 smoke prints `image entity site: object = 8 of 144 image
+tokens` and a FREEZE table with `@other` rows, and writes `freeze_rows.jsonl`; X18 smoke prints
+`own nationality/...: N/6 items with a readout` with N >= 2 and writes `own_answers.json`; X20 smoke prints
+`[check] knockout with NO keys vs clean` and `stacked knockout with NO keys` both < 1e-2; the X21/X22 smoke
+prints an example prompt starting `The country is` and a CROSSMODAL install table with `install:mlp23-26<-cross`
+and `install:mlp23-26<-cross:self` rows.
+
+**Time is not estimated.** Smoke prints each step's minutes. The largest are X29 (two 100-draw nulls,
+~6,500 generations each), X25's per-token `seq:before` (64 specs x 128 rows) and X28 (all phases on a 32-block
+model). If session 2 must be cut, drop X29's null first, then X25's per-token run.
+
+## 2. Batch 3 (queued): X4, LLaVA-1.5-7B
 
 | ID | Experiment | PAPER_TODO item | Steps | Lane |
 |---|---|---|---|---|
@@ -844,10 +899,279 @@ list; the k-curve for `language`; every warning. Compare with Qwen (21-23 of 28,
 and X3's hand-picked Idefics3 window (16-24, no ≤3-block window). Role checks (name rank, cross-modal
 swap, mean ablation) are a later step.
 
+### X16. Upstream image-vs-text freeze, at matched entity sites (R9)
+
+**Question.** Do the two modalities differ upstream at all? The old upstream contrast (0.9 vs 32.3) was
+`@base` only and froze MLPs at all 144 image positions against ONE name token; `@mean` read 80.1 vs 84.3
+(review C1). Closes PAPER_TODO R9.
+
+**Run:** `x16` -- `text_entity_contrast --phases curves freeze --image_entity_site object --freeze_values base
+mean other` on flags, brands and celebrities (64 pairs, every attribute, default freeze specs
+`readout:16-22 readout:23-26 readout:22-27 entity:+0-+5`), plus flags at the old all-image site with the same
+three values. `@other` = a third entity's clean values (another row of the batch, same attribute, whose base
+is neither of the pair's AND whose answer is neither of theirs). `@other` covers only rows that have such a
+donor, so compare it with `@base`/`@mean` on the rows carrying an `other` key in `freeze_rows.jsonl`.
+
+**Self-checks:**
+1. The log prints `image entity site: object = 8 of 144` (flags, brands) / `16 of 144` (celebrities).
+2. The object-site image `entity@L` curve is ~100% transfer at the earliest layers (if it is not, the
+   object's 8 tokens do not hold the entity at L0-2 -- report the curve; the picked L_e is then not comparable).
+3. `freeze_rows.jsonl` exists and its `@other` rows carry an `other` key different from both row entities.
+
+**Outputs:** `results/review_gpu/x16_freeze_object/<entity>/{summary.json,rows.jsonl,freeze_rows.jsonl}`,
+`results/review_gpu/x16_freeze_image/flags/`.
+
+**Report back:** per entity, L_e for both conditions; the FREEZE tables (transfer / base_kept / other) for
+image and text at `entity:+0-+5` and `readout:23-26`, each at `@base`, `@mean`, `@other`; and the flags
+object-site vs image-site difference for `entity:+0-+5`.
+
+### X17. Composition off flags at router_k 4 and 16 (R10)
+
+**Question.** Does composition (movers from B + routers from C → B's value for C's question) hold on brands
+and celebrities once the router set is not the dip at k = 8 (brands 39.1 / 15.8 / 32.0 at k = 4 / 8 / 16)?
+Decides whether composition returns to the main text.
+
+**Run:** `x17` -- `circuit_compose --entity brands|celebrities --movers common10 --router_trace
+results/paper/x2b_attr_trace_<e>.json --router_k 4|16 --n_items 32` (same seed and items as X13's k = 8).
+
+**Self-checks:** 1. `clean` matches X13's clean arm row for row (same items). 2. `compose_random` stays near 0.
+
+**Outputs:** `results/review_gpu/x17_compose/<entity>_rk{4,16}/`.
+
+**Report back:** `compose` and `compose_random` at k = 4, 8 (X13), 16 per entity, with the router lists.
+
+### X18. X14 refit with own-answer candidates (R11)
+
+**Question.** Is the site-dependent selectivity (attribute-selective at MLPs 23-26, whole-entity at the
+movers; E3 on flags) a fact past flags? X14 could not say: its candidates were the stored lowercase labels,
+which the model never emits first (R7: 0% on celebrities).
+
+**Run:** `x18` -- `readout_jacobian --entity celebrities --attributes nationality occupation native_language
+--gold own --phase all`, at the movers (default site) and at `mlp_hidden 23-26 --max_rank 128`. `--gold own`
+generates each fit unit's clean answer (cached in `own_answers.json`), cuts it to the answer phrase, and reads
+it at its divergence point: the deepest prefix it shares with another value is teacher-forced (`' the United'`,
+`' a'`) and the candidates are the next tokens of every value sharing it.
+
+**Self-checks:**
+1. `own_readout.json`: most items get a readout per template (expect nationality and occupation to need a
+   1-token forced prefix for 8% / ~60% of items, as R7 predicted).
+2. The fit log's clean divergence-point accuracy is high (> 80%): the model's own answer IS its argmax.
+3. The geometry is two-fold item-held-out as before; the eval phase is the unchanged VADE-scored code.
+
+**Outputs:** `results/review_gpu/x18_readout_own/celebrities_{heads,mlp23-26}/` (`geometry.json`,
+`eval_summary.json`, `own_readout.json`, `own_answers.json`; `readout_fit.pt` is gitignored -- package it).
+
+**Report back:** per site the held-out cross / isolated-reach table and the eval phase's cause / iso / final
+for the `readout`, `isolated` and `random` edits, next to X14's numbers and flags' E3.
+
+### X19. Necessity as a function of where the entity enters (R12)
+
+**Question.** Restoring common10 at the answer position sends 90.6% back to base when the image is patched at
+L21, but a question-token route carries the answer when it is patched at L16 (review C3). Is necessity a
+smooth function of the patch layer (a backup route that needs time to form)?
+
+**Run:** `x19` -- for language and calling_code: `head_trace --patch_layer L --blocks 21 22 23 --positions
+full_image --n_rows 64 --skip_knockout` for L = 14, 16, 18, 20 (L21 reuses the committed trace), then
+`head_decode_trace --trace <it> --heads common10 --head_ks 10 --random_repeats 5 --limit 32`. Same 32 rows at
+every L (same seed and n_rows).
+
+**Self-checks:** 1. `image_patch` full-match is high at every L (if it falls at L14, say so: necessity there
+is then out of range). 2. `all_downstream_continuous` == `image_patch` (identity flag in the rows).
+
+**Outputs:** `results/review_gpu/x19_necessity/{traces/,<attr>_L<L>/}`.
+
+**Report back:** per attribute and L: `image_patch`, `necessity_custom10_continuous` base_full_match, the five
+`necessity_random10_r*_continuous` values (min/max), and `sufficiency_custom10_continuous`.
+
+### X20. Same-pairs route knockout restricted to the 10 movers (R13)
+
+**Question.** P27's "movers" arm cut every head of blocks 21-23 (84 heads), not the movers (review C4). On the
+SAME pairs: the readout→image cut through the 10 movers only, the question→image cut, both, the all-heads
+version, and a block-matched random 10.
+
+**Run:** `x20` -- `route_knockout --q_layers 16` with knockouts `ro_movers=readout:21-23#movers`,
+`ro_blocks=readout:21-23`, `ro_random=readout:21-23#<RAND10_A>`, `q_all=question:0-27`, each `ro_*` again
+`+question:0-27`, and `ro_movers_obj` / `ro_movers_bg` (object vs background keys, movers only). `#heads`
+limits that part's cut to those heads (`EdgeKnockout(heads=...)`). RAND10_A =
+`21.7,21.18,22.1,22.11,22.21,22.25,23.5,23.13,23.18,23.23` (2/4/4 per block, no mover,
+`random.Random(20261208)`).
+
+**Self-checks:** 1. both `[check] ... NO keys vs clean` lines < 1e-2. 2. A@V reconstruction printed in the
+bf16 floor (~1e-3), as in P27.
+
+**Outputs:** `results/review_gpu/x20_route_movers/`.
+
+**Report back:** the 2x2 (readout cut: none / movers / all heads / random) x (question cut: off / on), each
+with img_patch transfer, base_kept and other; plus the object / background split.
+
+### X21. Prompt-order control: name first (R14)
+
+**Question.** The text prompt names the entity AFTER the instruction, the image prompt shows it BEFORE. Does
+moving the name to where the image sits change the handoff curves or the crossmodal interchange?
+
+**Run:** `x21` -- `text_entity_contrast --text_order name_first --phases accuracy curves crossmodal
+--n_pairs 128` on flags and celebrities (celebrities is the one not-equivalent crossmodal result, R2).
+
+**Self-checks:** 1. the example prompt printed starts `The country is France. For the country named,`.
+2. Text accuracy within a few points of the default order (if it drops a lot, report it: the comparison is then
+confounded by accuracy).
+
+**Outputs:** `results/review_gpu/x21_name_first/<entity>/`.
+
+**Report back:** text accuracy; the text entity / readout curves next to the default-order run's
+(`results/text_entity_contrast/flags`); the crossmodal install table (movers same / cross / self).
+
+### X22. Cross-modal interchange at the last-token MLPs 23-26 (R15)
+
+**Question.** "Same lookup in both modalities" rests on freezes. Is the MLP 23-26 output itself
+interchangeable: text-run MLP outputs into image runs and back?
+
+**Run:** `x22` -- `text_entity_contrast --phases crossmodal --crossmodal_mlp 23-26 --n_pairs 128` on flags,
+brands, celebrities. Adds `install:mlp23-26<-{same,cross,cross:self}` next to the existing mover arms on the
+same rows.
+
+**Self-checks:** 1. `install:mlp23-26<-cross:self` keeps the base answer (base_kept near clean). 2. the
+mover arms reproduce X1/X13 within noise.
+
+**Outputs:** `results/review_gpu/x22_crossmodal_mlp/<entity>/` (`summary.json`, `crossmodal_rows.jsonl`,
+`crossmodal_reps.pt`).
+
+**Report back:** per entity and direction: MLP same vs cross vs self, next to movers same vs cross.
+
+### X23. Block-23 sublayer superadditivity, n = 128 (R16)
+
+**Question.** At the last token, attention-only / MLP-only / both read 9.4 / 0 / 75.0 on language at n = 32
+(N6). Hold at n = 128 on all four flags attributes?
+
+**Run:** `x23` -- `ceiling_sweep --positions last_token --sites residual attn_output mlp_output
+attn_output+mlp_output --layers 21 22 23 24 --n_rows 128` per attribute (L = block L-1).
+
+**Self-checks:** the `residual` row at L24 matches the committed last_token curve within noise.
+
+**Outputs:** `results/review_gpu/x23_block23/<attr>.json`.
+
+**Report back:** the four-site table per attribute and layer (cause, base_kept, other).
+
+### X24. One full-coverage head_trace (R17)
+
+**Question.** Phase 1c's closed identity (all blocks from the patch layer to the last traced: installing
+every traced head must reproduce the image patch exactly) has never run with full coverage.
+
+**Run:** `x24` -- `head_trace --patch_layer 21 --blocks 21 22 23 24 25 26 27 --positions full_image
+--n_rows 64` on language and calling_code.
+
+**Self-checks:** 1. read-back exact. 2. phase-1c final-residual divergence ~0 with COMPLETE coverage (the log
+says which case it is). 3. phase 3's all-traced arm equals the image patch's cause; phase 2's restore-all
+arm falls to base. Any miss is a fault -- stop and report it.
+
+**Outputs:** `results/review_gpu/x24_full_coverage/<attr>.json` (+ the log under `logs/.../head_trace_patch21_blocks21-27.log`).
+
+**Report back:** the phase-1c numbers, phase-3 all-traced vs image patch, and the top-10 heads.
+
+### X25. Layer-28 cells and the `seq:before` null (R18)
+
+**Question.** (a) The L28 last-token cells predate the double-norm fix (review C7): rerun them. (b)
+`seq:before` read exactly 5/32 at L0-L1 on all three entities (C8): is any single preceding token live?
+
+**Run:** `x25` -- (a) `ceiling_sweep --positions last_token --sites residual --layers 26 27 28 --n_rows 128`
+per flags attribute, and `swap_trace` currency at L27-28 (n = 384); (b) `seq:before ring:3 ring:4` at L0-2,
+n = 128, on flags/language, brands/hq_country, celebrities/nationality (`--text_match` off flags), then each
+of flags' 64 preceding tokens alone (`idx:0` .. `idx:63`) at L0.
+
+**Self-checks:** (a) L28 within a few points of L27 and no `' Tatar'`-style "other" answers. (b) ring:3/4 read
+0 as before.
+
+**Outputs:** `results/review_gpu/x25_l28/`; the `seq:before` / `idx:` JSONs land in ceiling_sweep's usual
+per-position log directories with the suffix `_x25` (each run prints its paths; package them).
+
+**Report back:** the L26-28 table per attribute; seq:before per entity at n = 128; every `idx:i` above 0 at L0
+(index, cause, rows), and whether the live tokens sit next to the object (rows 4-5 of the 12x12 grid).
+
+### X26. Clean-arm hygiene (R19)
+
+**Question.** (a) Garbled clean answers differ between runs (P2 vs X11 share 586/672 texts; C16): is it batched
+left padding? (b) The DBM masks on MLPs 23-26 selected 0 neurons because the mask logits never moved at
+lr 1e-3 (C11): with mask_lr 1e-2 and two seeds, do they select anything, and do the seeds agree?
+
+**Run:** `x26` -- (a) `vrh_ablation --lists park_vrh --n_random 0 --ablation zero --index_items 0` at
+`--batch_size 1` and `16`; (b) `head_das --method dbm --site mlp_hidden --blocks 23-26 --mask_lr 1e-2 --epochs 2`
+(otherwise P29's settings) for language and calling_code, seeds 0 and 1.
+
+**Self-checks:** (a) the bs1 run's clean texts are identical across its own arms' clean rows (determinism).
+
+**Outputs:** `results/review_gpu/x26_vrh_clean/{bs1,bs16}/`, `results/review_gpu/x26_dbm_mlr/<attr>_s<seed>/`.
+
+**Report back:** (a) clean accuracy at bs1 vs bs16 and the count of differing clean texts, plus the movers'
+drop at each; (b) per run `n_selected` per block, mask logit range, cause / iso / final, and the overlap of
+selected neurons between seeds (`methods/mask_overlap.py` on the two `mask_selected.json`).
+
+### X27. Idefics3 two-wave windows (R20)
+
+**Question.** Idefics3's read is two-wave (blocks 16-19 and 24; review C5). Do the two-wave windows beat every
+<= 3-block window, and what is k90 on that window?
+
+**Run:** `x27` -- `head_window_sweep --model_id HuggingFaceM4/Idefics3-8B-Llama3 --patch_layer 16 --range 16 24
+--max_len 3 --extra_windows 16-19 24 16.17.18.19.24 16.24 --n_rows 64` on the four flags attributes and
+brands/hq_country (`--text_match`), then `head_trace --blocks 16 17 18 19 24 --knockout_ks 4 8 10 12 14 16 24
+--null_ks 10 12 14 --null_draws 3`. Patch layer 16 = "the layer before the largest single drop", the rule the
+review proposes. The late-attention `@mean` arm (N9) already exists: X3's
+`results/x3_idefics3/severed/*/summary.json`, arm `heads+attn[25-31]@mean` -- read it, no rerun.
+
+**Self-checks:** 1. stage guard as in X15 (source read >= 85%). 2. phase 3 `k=0` reproduces the unhooked row.
+
+**Outputs:** `results/review_gpu/x27_idefics3_windows/<entity>_<attr>/{windows.json,head_trace_b16-19.24.json}`.
+
+**Report back:** per attribute the best <= 3-block window vs each two-wave window (first_src), and phase 3 at
+k = 8/10/12/14/16 with the block-matched null.
+
+### X28. The shared-circuit chain on Idefics3 (R21)
+
+**Question.** Does the Qwen chain (image and text handoffs at the same depth, a shared head set, interchangeable
+mover and MLP contents, late-MLP freeze) hold on a Llama-3.1 language model?
+
+**Run:** `x28` -- `text_entity_contrast --model_id HuggingFaceM4/Idefics3-8B-Llama3 --movers
+16.9,16.11,16.18,22.20,24.1,24.3 --layers 0..31 --phases accuracy curves heads freeze crossmodal --freeze
+readout:16-22 readout:23-31 entity:+0-+5 --freeze_values base mean other --crossmodal_mlp 23-31` on flags. Movers
+= heads in >= 3 of the 4 flags top-8s of the committed Idefics3 pipeline traces (X4's consensus rule);
+23-31 = circuit_windows' late-MLP span for Idefics3. Image entity site = every image column (the object-only
+site is Qwen geometry and is refused on other models).
+
+**Self-checks:** 1. image and text accuracy printed and comparable to X3's. 2. `install:movers<-cross:self` and
+`install:mlp23-31<-cross:self` keep the base answer.
+
+**Outputs:** `results/review_gpu/x28_chain_idefics3/flags/`.
+
+**Report back:** curves (entity / readout per condition, L_e), heads (top-10 per condition, overlap, the
+image-movers-into-text install), freeze tables, crossmodal (representation top-1 by layer; mover and MLP
+installs same / cross / self). Compare with Qwen's flags run.
+
+### X29. Nested discovery (R22)
+
+**Question.** Common10's window (21-23) was chosen on the test countries. Chosen on the 59 train countries
+too, does the window stay 21-23? And against 100 random 10-head sets (not 3-10), is the train-ranked top-10's
+transfer still extreme?
+
+**Run:** `x29` -- per flags attribute on the TRAIN split: `ceiling_sweep` (full_image and last_token, layers
+0-28, n = 32) → `image_head_pipeline.select_handoff` → `head_window_sweep --range` → `select_window`
+(printed and saved as `window.json`). Then, for language and capital, `head_decode_trace --trace
+results/tier3/heldout_heads/<a>_train_b21-23.json --split test --head_ks 10 --random_repeats 100
+--skip_necessity --limit 32`: P3's train ranking, test rows. The random sets are drawn from the trace's
+84 heads in blocks 21-23 (a pool null over the same blocks, not per-block matched).
+
+**Self-checks:** the train-selected patch layer is 21 or 22 (if not, report the curves before reading the
+window).
+
+**Outputs:** `results/review_gpu/x29_nested/<attr>/{handoff.json,windows.json,window.json}`,
+`results/review_gpu/x29_nested/null_<attr>/`.
+
+**Report back:** train-selected patch layer and window per attribute vs test's 21-23; for the null, the
+top-10's continuous full match and the 100 random values' distribution (max, 99th percentile, rank of top-10).
+
 ## 4. Report
 
 When the batch is done, write its report: `RUN_REPORT_PAPER.md` (batch 1, written) or
-`RUN_REPORT_PAPER_BATCH2.md` (batch 2) or `RUN_REPORT_PAPER_BATCH3.md` (batch 3), with:
+`RUN_REPORT_PAPER_BATCH2.md` (batch 2) or `RUN_REPORT_PAPER_BATCH3.md` (batch 3) or
+`RUN_REPORT_REVIEW_GPU.md` (batch 4), with:
 - the environment (GPU, torch and transformers versions, commit, MPS on/off);
 - per-step status and wall time (each step's `done in N min` line), and which lane ran it;
 - GPU usage from `logs/paper/gpu_usage.csv`: per-lane memory peaks, mean power, and whether
@@ -863,7 +1187,10 @@ Then package for the user, including the gitignored `.pt` files:
   `logs/attr_head_trace/{brands,celebrities}/`, `logs/paper/`, and `../VADE/models/Idefics3-8B-Llama3/`;
 - batch 3: `results/x4_llava/`, `results/image_head_pipeline_llava-1.5-7b-hf/`,
   `logs/image_head_pipeline_llava-1.5-7b-hf/`, `logs/attr_head_trace/flags/` (X4's new files only),
-  `logs/paper/x4_*`, and `../VADE/models/llava-1.5-7b-hf/`.
+  `logs/paper/x4_*`, and `../VADE/models/llava-1.5-7b-hf/`;
+- batch 4: `results/review_gpu/` (including `readout_fit.pt` and `crossmodal_reps.pt`), `logs/review_gpu/`,
+  the new `head_trace_*` / `ceiling_sweep_*_x25*` files under `logs/Qwen2.5-VL-7B-Instruct/` and
+  `logs/Idefics3-8B-Llama3/`, and `../VADE/models/Idefics3-8B-Llama3/` if `idefics3_prep` ran.
 
 ## 5. Not runnable yet
 

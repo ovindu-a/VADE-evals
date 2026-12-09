@@ -101,6 +101,14 @@ READING IT
   * The first-token restriction is real: candidates are FIRST answer tokens, so
     this measures what determines the first token. The eval phase patches every
     step, so the full answer is still scored.
+  * --gold own (R11) replaces the stored-label first tokens with the model's own
+    clean answers read at their DIVERGENCE POINT: each (item, template) is
+    teacher-forced through the deepest prefix its answer shares with another value
+    (' the United'), and the candidates are the next tokens of every value with that
+    prefix. Off flags this is required: the stored labels are lowercase and never
+    the token the model emits first (R7). Answers are cached in own_answers.json,
+    per-template readout depth in own_readout.json. Only the FIT changes; geometry
+    and the VADE-scored eval are the same code.
 
 Usage
 -----
@@ -116,6 +124,7 @@ Usage
 """
 import argparse
 import json
+import re
 import os
 import sys
 import zlib
@@ -420,6 +429,62 @@ def candidates(tokenizer, items, attributes, lookup):
     return out
 
 
+# --gold own (PAPER_TODO R11). The stored labels of brands/celebrities are lowercase and the
+# model writes ' the United States.', so a label first token is never the token the model emits
+# (R7: 0% on celebrities and brands). Own mode reads each (item, template) at the DIVERGENCE POINT
+# of the model's own clean answer -- head_severed --gold own's readout, per item instead of per
+# pair: teacher-force the deepest prefix this answer shares with any other value, and contrast the
+# tokens every value with that prefix writes next (' the United' -> ' States' / ' Kingdom').
+ANSWER_BREAK = re.compile(r"[,.;(\n]")
+
+
+def answer_core(token_ids, decode, stop_ids=()):
+    """Own generated ids -> the answer phrase's ids: cut at a stop/special id or at the first
+    token whose text holds a clause break (', which ...', '.'), as R7's own_core does on text."""
+    core = []
+    for t in token_ids:
+        if t in stop_ids or ANSWER_BREAK.search(decode([t])):
+            break
+        core.append(int(t))
+    return tuple(core)
+
+
+def divergence_points(own):
+    """{item: core ids} -> {item: (forced prefix, candidate ids, own id)}.
+
+    For item k, p = the longest common prefix with any DIFFERENT value; the readout is at
+    position p after forcing own[:p], over the distinct next tokens of every value sharing
+    that prefix. Collisions are then impossible by construction. Items whose answer is a
+    prefix of another value, or that have no other value, have no readout and are left out."""
+    def lcp(x, y):
+        n = 0
+        while n < min(len(x), len(y)) and x[n] == y[n]:
+            n += 1
+        return n
+    values = {v for v in own.values() if v}
+    out = {}
+    for k, o in own.items():
+        others = [v for v in values if v != o]
+        if not o or not others:
+            continue
+        p = max(lcp(o, v) for v in others)
+        if p >= len(o):
+            continue
+        cands = sorted({v[p] for v in values if len(v) > p and v[:p] == o[:p]})
+        if len(cands) >= 2:
+            out[k] = (o[:p], cands, o[p])
+    return out
+
+
+def unit_readout(cands, a, tid, k):
+    """-> (forced prefix ids, candidate ids, own id or None) for one fit unit, or None if this
+    unit has no readout (own mode only). Label mode is the old behaviour: no prefix."""
+    entry = cands[(a, tid)]
+    if isinstance(entry, dict):                       # own mode
+        return entry.get(k)
+    return (), entry[0], entry[1].get(k)
+
+
 def run_fit(args, heads, items, entity_dir, lookup, attributes, fit_items):
     import numpy as np
     import torch
@@ -432,7 +497,6 @@ def run_fit(args, heads, items, entity_dir, lookup, attributes, fit_items):
     tok = processor.tokenizer
     heads, head_dim = site_units(adapter, model, args.site, heads=heads, blocks=sorted({b for b, _ in heads}))
     pad_id = tok.pad_token_id or tok.eos_token_id
-    cands = candidates(tok, items, attributes, lookup)
     units = fit_units(fit_items, attributes, lookup, args.fit_templates, args.probes, args.seed)
     blocks = sorted({b for b, _ in heads})
     G = {a: {b: [] for b in blocks} for a in attributes}
@@ -447,37 +511,103 @@ def run_fit(args, heads, items, entity_dir, lookup, attributes, fit_items):
         t = lookup[a][tid]
         return build_prompt(processor, image_cache[k], t["question"], t["prefill"])
 
-    print(f"  {len(units)} probe rows over {len(fit_items)} items; batch {args.jac_batch}", flush=True)
-    for start in range(0, len(units), args.jac_batch):
-        chunk = units[start:start + args.jac_batch]
-        ps = [prompt(k, t, a) for a, k, t, _ in chunk]
-        n = max(p["input_ids"].shape[1] for p in ps)
+    def pack(ps, tails):
+        """LEFT-pack prompts, each followed by its own forced answer prefix (own mode; () otherwise)."""
+        seqs = [torch.cat([p["input_ids"][0], torch.tensor(list(tl), dtype=torch.long)]) for p, tl in zip(ps, tails)]
+        n = max(len(x) for x in seqs)
         ids = torch.full((len(ps), n), pad_id, dtype=torch.long)
         mask = torch.zeros((len(ps), n), dtype=torch.long)
-        for i, p in enumerate(ps):
-            L = p["input_ids"].shape[1]
-            ids[i, n - L:] = p["input_ids"][0]
-            mask[i, n - L:] = 1
+        for i, x in enumerate(seqs):
+            ids[i, n - len(x):] = x
+            mask[i, n - len(x):] = 1
         extra = {"pixel_values": torch.cat([p["pixel_values"] for p in ps]),
                  "image_grid_thw": torch.cat([p["image_grid_thw"] for p in ps])}
-        cl = [cands[(a, t)][0] for a, _, t, _ in chunk]
+        return ids, mask, extra
+
+    if args.gold == "own":
+        cands, own_report = own_candidates(args, model, tok, attributes, lookup, fit_items, prompt, pack)
+    else:
+        cands, own_report = candidates(tok, items, attributes, lookup), None
+    readouts = [unit_readout(cands, a, t, k) for a, k, t, _ in units]
+    kept = [(u, r) for u, r in zip(units, readouts) if r is not None]
+    if len(kept) < len(units):
+        print(f"  --gold own: {len(units) - len(kept)}/{len(units)} probe rows have no divergence-point readout "
+              f"(answer is a prefix of another value, or no other value) and are skipped", flush=True)
+    empty = [a for a in attributes if not any(u[0] == a for u, _ in kept)]
+    assert not empty, (f"no probe rows with a readout for {empty} (with --gold own: every fit item gave the "
+                       f"same answer, or every answer is a prefix of another); drop it or widen --items_limit")
+
+    print(f"  {len(kept)} probe rows over {len(fit_items)} items; batch {args.jac_batch}", flush=True)
+    for start in range(0, len(kept), args.jac_batch):
+        chunk = [u for u, _ in kept[start:start + args.jac_batch]]
+        reads = [r for _, r in kept[start:start + args.jac_batch]]
+        ids, mask, extra = pack([prompt(k, t, a) for a, k, t, _ in chunk], [r[0] for r in reads])
+        cl = [r[1] for r in reads]
         ws = [probe_weights(len(c), s) for c, (_, _, _, s) in zip(cl, chunk)]
         rows, logits = jacobian_rows(adapter, model, ids, mask, extra, heads, head_dim, cl, ws, args.site)
         for i, (a, k, t, _) in enumerate(chunk):
             row_items[a].append(k)
             for b in blocks:
                 G[a][b].append(rows[b][i].numpy())
-            own = cands[(a, t)][1].get(k)
+            own = reads[i][2]
             if own is not None:
-                c = cands[(a, t)][0]
+                c = cl[i]
                 acc[a][0] += int(c[int(logits[i, c].argmax())] == own)
                 acc[a][1] += 1
-        print(f"    {min(start + args.jac_batch, len(units))}/{len(units)}", flush=True)
+        print(f"    {min(start + args.jac_batch, len(kept))}/{len(kept)}", flush=True)
     G = {a: {b: np.stack(v) for b, v in bb.items()} for a, bb in G.items()}
     clean_acc = {a: acc[a][0] / max(acc[a][1], 1) for a in attributes}
-    print(f"  clean first-token accuracy among candidates: "
+    print(f"  clean {'divergence-point' if args.gold == 'own' else 'first'}-token accuracy among candidates: "
           + ", ".join(f"{a} {v:.1%}" for a, v in clean_acc.items()))
-    return G, row_items, clean_acc
+    return G, row_items, clean_acc, own_report
+
+
+def own_candidates(args, model, tok, attributes, lookup, fit_items, prompt, pack):
+    """--gold own: greedy clean answers for every (attribute, fit template, fit item), cut to
+    the answer phrase, then divergence_points per (attribute, template).
+    -> ({(a, tid): {item: (prefix, candidates, own id)}}, report). Answers are cached in
+    <out_dir>/own_answers.json (keyed 'a|tid|item'), so a rerun does not regenerate."""
+    import torch
+    path = os.path.join(args.out_dir, "own_answers.json")
+    meta = {"model_id": args.model_id, "own_max_new_tokens": args.own_max_new_tokens,
+            "prompt_style": os.environ.get("VADE_PROMPT_STYLE", "")}
+    cache = json.load(open(path)) if os.path.exists(path) else {"_meta": meta}
+    assert cache.get("_meta") == meta, (f"{path} was generated with {cache.get('_meta')}, this run is {meta}; "
+                                        f"use a fresh --out_dir")
+    stop = {i for i in (tok.eos_token_id, tok.pad_token_id) if i is not None} | set(tok.all_special_ids)
+    jobs = [(a, tid, k) for a in attributes for tid in sorted(lookup[a])
+            if tid.rsplit("_", 1)[-1] in args.fit_templates for k in fit_items
+            if f"{a}|{tid}|{k}" not in cache]
+    for start in range(0, len(jobs), args.batch_size):
+        chunk = jobs[start:start + args.batch_size]
+        ids, mask, extra = pack([prompt(k, tid, a) for a, tid, k in chunk], [()] * len(chunk))
+        with torch.no_grad():
+            out = model.generate(input_ids=ids.to(model.device), attention_mask=mask.to(model.device),
+                                 **{n: v.to(model.device) for n, v in extra.items()},
+                                 max_new_tokens=args.own_max_new_tokens, do_sample=False)
+        for (a, tid, k), row in zip(chunk, out[:, ids.shape[1]:].tolist()):
+            cache[f"{a}|{tid}|{k}"] = row
+        print(f"    own answers {min(start + args.batch_size, len(jobs))}/{len(jobs)}", flush=True)
+    if jobs:
+        os.makedirs(args.out_dir, exist_ok=True)
+        json.dump(cache, open(path, "w"))
+    cands, report = {}, {}
+    for a in attributes:
+        for tid in sorted(lookup[a]):
+            if tid.rsplit("_", 1)[-1] not in args.fit_templates:
+                continue
+            core = {k: answer_core(cache[f"{a}|{tid}|{k}"], tok.decode, stop) for k in fit_items}
+            div = divergence_points(core)
+            cands[(a, tid)] = div
+            depth = [len(v[0]) for v in div.values()]
+            report[f"{a}|{tid}"] = {
+                "n_items": len(core), "n_readout": len(div), "n_values": len({v for v in core.values() if v}),
+                "depth_counts": {d: depth.count(d) for d in sorted(set(depth))},
+                "examples": {k: tok.decode(list(core[k])) for k in sorted(core)[:6]}}
+            print(f"  own {a}/{tid}: {len(div)}/{len(core)} items with a readout, "
+                  f"{report[f'{a}|{tid}']['n_values']} values, forced-prefix depth {report[f'{a}|{tid}']['depth_counts']}",
+                  flush=True)
+    return cands, report
 
 
 # ---------------------------------------------------------------------------
@@ -665,6 +795,11 @@ def main():
                     help="Template-id suffixes used to fit; keep them disjoint from the eval templates you "
                          "care about (VADE's test rows use all six).")
     ap.add_argument("--items_limit", type=int, default=0)
+    ap.add_argument("--gold", choices=["label", "own"], default="label",
+                    help="Fit-phase candidates. label (default): the stored labels' first tokens. own: the "
+                         "model's own clean answers read at their divergence point (PAPER_TODO R11; needed "
+                         "off flags, where stored labels are lowercase and never the token the model emits).")
+    ap.add_argument("--own_max_new_tokens", type=int, default=10, help="--gold own: clean answer length.")
     ap.add_argument("--probes", type=int, default=4, help="Random candidate combinations per (item, template).")
     ap.add_argument("--jac_batch", type=int, default=8)
     ap.add_argument("--energy", type=float, default=0.9)
@@ -725,9 +860,12 @@ def main():
     import torch
     os.makedirs(args.out_dir, exist_ok=True)
     if args.phase in ("fit", "all"):
-        G, row_items, clean_acc = run_fit(args, heads, items, entity_dir, lookup, attributes, fit_items)
+        G, row_items, clean_acc, own_report = run_fit(args, heads, items, entity_dir, lookup, attributes, fit_items)
+        if own_report is not None:
+            with open(os.path.join(args.out_dir, "own_readout.json"), "w") as fh:
+                json.dump(own_report, fh, indent=1)
         torch.save({"G": {a: {b: torch.from_numpy(m) for b, m in bb.items()} for a, bb in G.items()},
-                    "row_items": row_items, "site": args.site,
+                    "row_items": row_items, "site": args.site, "gold": args.gold,
                     "heads": heads, "attributes": attributes, "fit_items": fit_items,
                     "fit_templates": args.fit_templates, "probes": args.probes, "clean_acc": clean_acc},
                    fit_path)

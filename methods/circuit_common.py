@@ -75,14 +75,25 @@ def name_sentence(entity, name):
     return f"{name_intro(entity)}{name}" + ("" if name.endswith(".") else ".")
 
 
-def text_question(attribute, name):
+# Where the name sits in the text-entity prompt (PAPER_TODO R14, review §6). `default` puts it
+# after the instruction, just before the question; `name_first` opens the prompt with it, i.e.
+# where the image sits in the image prompt, so the instruction tokens can attend to the entity
+# in BOTH conditions. Only `default` is used unless a caller asks (Model.text_order).
+TEXT_ORDERS = ("default", "name_first")
+
+
+def text_question(attribute, name, order="default"):
     from methods.attribute_switch_sweep import PROMPT_STYLE, style_question
+    assert order in TEXT_ORDERS, f"text order {order!r}; known: {TEXT_ORDERS}"
     if PROMPT_STYLE != 'default':
+        assert order == "default", f"text order {order!r} is defined only for the default prompt style"
         return style_question(attribute, PROMPT_STYLE, text_name=name)
     entity = ATTRIBUTE_ENTITY[attribute]
     spec = ENTITY_SPECS[entity]
-    return (text_instruction(entity) + f"{name_sentence(entity, name)} "
-            f"Report the {spec['fields'][attribute]} of this {spec['noun']}.")
+    ask = f"Report the {spec['fields'][attribute]} of this {spec['noun']}."
+    if order == "name_first":
+        return f"{name_sentence(entity, name)} " + text_instruction(entity) + ask
+    return text_instruction(entity) + f"{name_sentence(entity, name)} " + ask
 
 
 def parse_heads(spec):
@@ -241,6 +252,7 @@ class Model:
 
     def _init_common(self, vade_root):
         self.vade_root = vade_root
+        self.text_order = "default"                     # text_prompt's name position (TEXT_ORDERS)
         self.layers = self.adapter.get_decoder_layers(self.model)
         self.n_layers = len(self.layers)
         self.n_heads = self.adapter.n_attention_heads(self.model)
@@ -274,7 +286,7 @@ class Model:
         offsets in the rendered chat text, so they are exact whatever the tokenizer
         does at the name's boundaries."""
         import torch
-        q = text_question(attribute, name)
+        q = text_question(attribute, name, getattr(self, "text_order", "default"))
         messages = [{"role": "user", "content": [{"type": "text", "text": q}]},
                     {"role": "assistant", "content": [{"type": "text", "text": PREFILL}]}]
         text = self.processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=False,

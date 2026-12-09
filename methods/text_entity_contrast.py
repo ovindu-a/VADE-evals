@@ -67,6 +67,19 @@ PHASES (--phases, any subset; each is cheap, forward-only except `accuracy`)
             self also breaks -> the two conditions' mover spaces are not compatible.
             Arrays are saved to crossmodal_reps.pt for CPU re-analysis.
 
+REVIEW FOLLOW-UPS (PAPER_TODO §10b; every one defaults off, so earlier runs are unchanged)
+  --image_entity_site object|ring1  (R9) the image entity site is the object's own tokens
+            (flags/brands 8, celebrities 16) instead of all 144 image columns. The old
+            upstream freeze compared 144 frozen image positions with ONE name token.
+  --freeze_values ... other  (R9) freeze at a THIRD entity's clean values (another row of
+            the batch, same attribute, whose base is neither of the pair's); separates
+            "needed" from "writes the base answer". Freeze rows -> freeze_rows.jsonl.
+  --text_order name_first  (R14) the text prompt opens with 'The country is France.',
+            where the image sits, so the instruction can attend to the entity in both
+            conditions.
+  --crossmodal_mlp 23-26  (R15) crossmodal also interchanges the last-token MLP outputs of
+            those blocks (same / cross / cross:self donors), the lookup's own site.
+
 READOUT. Divergence-point transfer / base_kept / normalized logit difference, as in
 methods/circuit_common.py. Text prompts differ in length between countries, so text
 batches are left-padded; readout columns are aligned from the end.
@@ -125,7 +138,20 @@ def chunk_rows(rows, batch_size):
             yield g[i:i + batch_size]
 
 
-def build_side(m, cond, entity_dir, items, rows, who, text_site="last"):
+def image_entity_index(entity_dir, site):
+    """--image_entity_site -> None (every image column, the default) or (n image tokens,
+    sorted image-relative indices) of the entity's object_location.json set: `object` = its
+    SMALLEST set (flags/brands entity_only, 8 tokens; celebrities 16), `ring1` = entity_ring1.
+    Qwen geometry only: build_side asserts the batch has exactly n image tokens."""
+    if site == "image":
+        return None
+    loc = json.load(open(os.path.join(entity_dir, "object_location.json")))
+    sets = loc["object_token_indices"]
+    flat = (min(sets.values(), key=lambda v: len(v["flat"])) if site == "object" else sets["entity_ring1"])["flat"]
+    return loc["vlm_token_grid"]["n_tokens"], sorted(flat)
+
+
+def build_side(m, cond, entity_dir, items, rows, who, text_site="last", image_index=None):
     """-> dict(ids, mask, extra, entity [B, n_e], readout [B, k+1]) for the base or
     source side of a batch in one condition.
 
@@ -155,7 +181,12 @@ def build_side(m, cond, entity_dir, items, rows, who, text_site="last"):
     if cond == "image":
         img = ids == m.image_id
         assert torch.equal(img, img[:1].expand_as(img)), "image rows must share one layout"
-        entity = torch.tensor([img[0].nonzero().flatten().tolist()] * len(rows))
+        cols = img[0].nonzero().flatten().tolist()
+        if image_index is not None:                     # R9: the object's tokens only
+            n, idx = image_index
+            assert len(cols) == n, f"object geometry is for {n} image tokens, this batch has {len(cols)}"
+            cols = [cols[i] for i in idx]
+        entity = torch.tensor([cols] * len(rows))
     else:
         width = max(len(o) for o in ent_offs)
         entity = torch.tensor([[T - k + off for off in o + o[-1:] * (width - len(o))] for o in ent_offs])
@@ -429,6 +460,14 @@ def delta_resid(m, zc, zp, blocks):
     return out
 
 
+def parse_blocks(spec):
+    """'23-26' -> [23, 24, 25, 26]; '23,25' -> [23, 25]."""
+    if "-" in spec:
+        a, b = spec.split("-")
+        return list(range(int(a), int(b) + 1))
+    return sorted(int(x) for x in spec.split(",") if x.strip())
+
+
 def parse_freeze(spec, L_e, n_layers):
     where, span = spec.split(":", 1)
     assert where in ("readout", "entity"), f"freeze spec {spec!r}: readout:A-B or entity:+a-+b"
@@ -462,6 +501,32 @@ def mlp_capture(m, side, where, blocks, hooks=()):
         for h in handles:
             h.remove()
     return sinks
+
+
+def other_donors(chunk):
+    """`other` freeze values (R9): row i takes the clean values of the nearest later row j
+    (cyclically) whose base is neither row i's base nor its source AND whose answer is neither
+    of theirs (labels compared casefolded; rows without labels compare by entity only) -- a
+    third entity, asked the same attribute, that writes neither answer of the pair. The @other
+    arm covers only rows with such a donor, so compare it with @base/@mean on the rows that
+    carry an "other" key in freeze_rows.jsonl, not through summary.json's all-row rates. -> (permutation, valid
+    mask); a row with no such j keeps its own index and is left out of the @other arm."""
+    perm, ok = [], []
+
+    def lab(r, k):
+        return str(r.get(k, r[k.split("_")[0]])).strip().casefold()
+
+    def third(r, d):
+        # A different entity AND a different answer: a donor that shares the base's value
+        # (two countries speaking Spanish) would make @other read as "writes the base answer".
+        return (d["base"] not in (r["base"], r["source"])
+                and lab(d, "base_label") not in (lab(r, "base_label"), lab(r, "source_label")))
+    for i, r in enumerate(chunk):
+        j = next((j % len(chunk) for j in range(i + 1, i + len(chunk))
+                  if third(r, chunk[j % len(chunk)])), None)
+        perm.append(i if j is None else j)
+        ok.append(j is not None)
+    return perm, ok
 
 
 def loo_mean(v):
@@ -507,7 +572,8 @@ def phase_crossmodal(m, args, entity_dir, items, chunks, sides, readout_metrics)
     for i, chunk in enumerate(list(chunk_rows(rep_rows, args.batch_size))):
         order += chunk
         for cond in CONDITIONS:
-            side = build_side(m, cond, entity_dir, items, chunk, "base", args.text_entity_site)
+            side = build_side(m, cond, entity_dir, items, chunk, "base", args.text_entity_site,
+                              getattr(args, "image_index", None))
             for key, v in zip(("z", "write", "resid", "entity"), crossmodal_capture(m, side, movers)):
                 reps[cond][key].append(v)
         print(f"  crossmodal/capture {i + 1}", flush=True)
@@ -554,6 +620,7 @@ def phase_crossmodal(m, args, entity_dir, items, chunks, sides, readout_metrics)
     # -- install: cross-condition donors into clean base runs ---------------------------
     blocks = sorted({b for b, _ in movers})
     rng = random.Random(args.seed + 11)
+    mlp_blocks = parse_blocks(args.crossmodal_mlp) if args.crossmodal_mlp else []
     random10 = sorted(rng.sample([(b, h) for b in blocks for h in range(m.n_heads) if (b, h) not in set(movers)], 10))
     recs = []
     for i, chunk in enumerate(chunks):
@@ -581,6 +648,29 @@ def phase_crossmodal(m, args, entity_dir, items, chunks, sides, readout_metrics)
                 for r, met in zip(chunk, readout_metrics(logits.cpu(), chunk)):
                     recs.append({"row_index": r["row_index"], "attribute": r["attribute"], "cond": r_cond,
                                  "arm": arm, **met})
+        if mlp_blocks:
+            # R15: the same interchange one step later in the circuit -- the last-token MLP
+            # OUTPUTS of blocks --crossmodal_mlp (the lookup), from a clean source run in each
+            # condition, written over a clean base run at the readout columns (the freeze
+            # hooks' mechanics, with a donor's values instead of the base's own). `self` (the
+            # base entity in the other condition) must keep the base answer.
+            mcap = {c: {w: mlp_capture(m, sd[c][0 if w == "base" else 1], "readout", mlp_blocks)
+                        for w in ("base", "src")} for c in CONDITIONS}
+            tag_m = f"mlp{mlp_blocks[0]}-{mlp_blocks[-1]}"
+            for r_cond in CONDITIONS:
+                base, _ = sd[r_cond]
+                arms = []
+                for d_cond in CONDITIONS:
+                    tag = "same" if d_cond == r_cond else "cross"
+                    arms.append((f"install:{tag_m}<-{tag}", mcap[d_cond]["src"]))
+                    if tag == "cross":
+                        arms.append((f"install:{tag_m}<-cross:self", mcap[d_cond]["base"]))
+                for arm, vals in arms:
+                    logits = m.forward(base["ids"], base["mask"], base["extra"],
+                                       hooks=mlp_freeze_hooks(m, base, "readout", mlp_blocks, vals)).logits[:, -1]
+                    for r, met in zip(chunk, readout_metrics(logits.cpu(), chunk)):
+                        recs.append({"row_index": r["row_index"], "attribute": r["attribute"], "cond": r_cond,
+                                     "arm": arm, **met})
         print(f"  crossmodal/install {i + 1}/{len(chunks)}", flush=True)
     inst: dict = {"random10": [fmt_head(h) for h in random10]}
     report["install"] = inst
@@ -622,7 +712,20 @@ def main():
                          "set (single:B.H, pair:B.H+B.H, loo:-B.H), and write per-row records to "
                          "heads_rows.jsonl.")
     ap.add_argument("--freeze", nargs="+", default=DEFAULT_FREEZE)
-    ap.add_argument("--freeze_values", nargs="+", default=["base", "mean"], choices=["base", "mean"])
+    ap.add_argument("--freeze_values", nargs="+", default=["base", "mean"], choices=["base", "mean", "other"],
+                    help="base: the base's own clean values; mean: leave-one-out batch mean; other (R9): a "
+                         "third entity's clean values (another row of the batch whose base is neither of "
+                         "this pair's), which writes a third answer.")
+    ap.add_argument("--image_entity_site", choices=["image", "object", "ring1"], default="image",
+                    help="Image entity columns for curves/heads/freeze/crossmodal: every image column "
+                         "(default, all 144 on Qwen), the object's own tokens (R9: flags/brands 8, "
+                         "celebrities 16; the closer match to the text name's one token) or entity_ring1.")
+    ap.add_argument("--text_order", choices=["default", "name_first"], default="default",
+                    help="R14: where the text prompt names the entity. name_first opens the prompt with "
+                         "'The country is France.', where the image sits in the image prompt.")
+    ap.add_argument("--crossmodal_mlp", default=None, metavar="A-B",
+                    help="crossmodal: also interchange the last-token MLP OUTPUTS of these blocks across "
+                         "conditions (R15; e.g. 23-26), with same/cross/self donors like the movers.")
     ap.add_argument("--max_new_tokens", type=int, default=8)
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--seed", type=int, default=0)
@@ -641,13 +744,16 @@ def main():
     args.out_dir = args.out_dir or os.path.join(REPO_ROOT, "results", "text_entity_contrast", args.entity)
 
     entity_dir, items, gt_sha = load_entity(args.vade_root, args.entity)
+    image_index = image_entity_index(entity_dir, args.image_entity_site)
     pairs = sample_pairs(items, args.n_pairs, args.seed)
     if ("heads" in args.phases or "freeze" in args.phases) and "curves" not in args.phases:
         assert args.entity_layer, "--entity_layer IMAGE TEXT is required when `curves` is not run"
     print(f"[text_entity_contrast] {args.entity}: phases={args.phases}; {len(pairs)} pairs x "
           f"{len(args.attributes)} attributes")
     example = ("capital", "France") if args.entity == "flags" else (args.attributes[0], items[sorted(items)[0]]["name"])
-    print(f"  example text prompt: {text_question(*example)!r}")
+    print(f"  example text prompt: {text_question(*example, args.text_order)!r}")
+    if image_index is not None:
+        print(f"  image entity site: {args.image_entity_site} = {len(image_index[1])} of {image_index[0]} image tokens")
     if uses_own_golds(args.entity):
         print("  golds: the model's own clean answers, kept where image and text runs agree to the divergence token")
     if "crossmodal" in args.phases:
@@ -659,12 +765,17 @@ def main():
 
     from methods.circuit_common import Model, pair_rows, readout_metrics
     m = Model(args.model_id, args.device, attn_impl="sdpa", vade_root=args.vade_root)
+    m.text_order = args.text_order
     assert all(0 <= L < m.n_layers for L in args.layers)
     os.makedirs(args.out_dir, exist_ok=True)
     # mover_subsets is left out of the config when off, so default runs write the same summary.json as before.
+    # So are the R9/R14/R15 options at their defaults.
+    added = {"image_entity_site": "image", "text_order": "default", "crossmodal_mlp": None}
     report = {"config": {k: v for k, v in vars(args).items()
                          if k != "dry_run" and not (k == "mover_subsets" and not v)
-                         and not (k == "entity" and v == "flags")}, "ground_truth_sha256": gt_sha}
+                         and not (k == "entity" and v == "flags") and not (k in added and v == added[k])},
+              "ground_truth_sha256": gt_sha}
+    args.image_index = image_index
 
     if "accuracy" in args.phases:
         report["accuracy"] = phase_accuracy(m, args, entity_dir, items)
@@ -685,8 +796,8 @@ def main():
     chunks = list(chunk_rows(rows, args.batch_size))
 
     def sides(chunk):
-        return {c: (build_side(m, c, entity_dir, items, chunk, "base", args.text_entity_site),
-                    build_side(m, c, entity_dir, items, chunk, "source", args.text_entity_site))
+        return {c: (build_side(m, c, entity_dir, items, chunk, "base", args.text_entity_site, args.image_index),
+                    build_side(m, c, entity_dir, items, chunk, "source", args.text_entity_site, args.image_index))
                 for c in CONDITIONS}
 
     records = []
@@ -810,15 +921,18 @@ def main():
     if "freeze" in args.phases:
         frz_recs = []
         for i, chunk in enumerate(chunks):
-            if len(chunk) < 2 and "mean" in args.freeze_values:
-                continue                                    # no leave-one-out mean from one row
+            if len(chunk) < 2 and {"mean", "other"} & set(args.freeze_values):
+                continue                                    # no leave-one-out mean / third row from one row
             sd = sides(chunk)
+            perm, has_other = other_donors(chunk)
             for cond in CONDITIONS:
                 base, src = sd[cond]
                 patch = entity_patch(base, src, L_e[cond])
-                emit = lambda arm, lg: frz_recs.extend(  # noqa: E731
-                    {"row_index": r["row_index"], "cond": cond, "arm": arm, **met}
-                    for r, met in zip(chunk, readout_metrics(lg, chunk)))
+                emit = lambda arm, lg, keep=None: frz_recs.extend(  # noqa: E731
+                    {"row_index": r["row_index"], "attribute": r["attribute"], "cond": cond, "arm": arm, **met,
+                     **({"other": chunk[perm[j]]["base"]} if arm.endswith("@other") else {})}
+                    for j, (r, met) in enumerate(zip(chunk, readout_metrics(lg, chunk)))
+                    if keep is None or keep[j])
                 emit("clean", m.forward(base["ids"], base["mask"], base["extra"]).logits[:, -1])
                 emit("source_clean", m.forward(src["ids"], src["mask"], src["extra"]).logits[:, -1])
                 emit("entity_patch", m.forward(base["ids"], base["mask"], base["extra"], hooks=[patch]).logits[:, -1])
@@ -828,10 +942,15 @@ def main():
                         continue
                     clean_vals = mlp_capture(m, base, where, blocks)
                     for mode in args.freeze_values:
-                        vals = clean_vals if mode == "base" else {b: loo_mean(v) for b, v in clean_vals.items()}
+                        if mode == "other" and not any(has_other):
+                            continue
+                        vals = (clean_vals if mode == "base" else
+                                {b: loo_mean(v) for b, v in clean_vals.items()} if mode == "mean" else
+                                {b: v[perm] for b, v in clean_vals.items()})
                         hooks = [patch] + mlp_freeze_hooks(m, base, where, blocks, vals)
                         lg = m.forward(base["ids"], base["mask"], base["extra"], hooks=hooks).logits[:, -1]
-                        emit(f"freeze:{where}:{blocks[0]}-{blocks[-1]}@{mode}", lg)
+                        emit(f"freeze:{where}:{blocks[0]}-{blocks[-1]}@{mode}", lg,
+                             has_other if mode == "other" else None)
             print(f"  freeze {i + 1}/{len(chunks)}", flush=True)
         report["freeze"] = {}
         for cond in CONDITIONS:
@@ -841,6 +960,11 @@ def main():
                                       "arms_all_rows": summarize_arms(rr)}
             print_table(report["freeze"][cond]["arms"], f"FREEZE [{cond}] entity patch at L_e={L_e[cond]}")
         write_json(os.path.join(args.out_dir, "summary.json"), report)
+        # Per-row records (summary.json holds only aggregates; rows.jsonl is the curves').
+        with open(os.path.join(args.out_dir, "freeze_rows.jsonl"), "w") as fh:
+            for r in frz_recs:
+                fh.write(json.dumps(r) + "\n")
+        print(f"  wrote {args.out_dir}/freeze_rows.jsonl ({len(frz_recs)} records)")
 
     if "crossmodal" in args.phases:
         report["crossmodal"], cm_recs = phase_crossmodal(m, args, entity_dir, items, chunks, sides, readout_metrics)

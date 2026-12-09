@@ -493,48 +493,58 @@ All done 2026-12-08: outputs and a summary in `analysis/cpu_followups_2026_12/RE
   - Run: `text_entity_contrast --phases freeze` with an OBJECT-ONLY image entity site (8 tokens,
     not all 144). Arms: @base, @mean and a third-entity @other. Entities: flags, brands,
     celebrities.
-  - **code:** an object-only image site, and an `other` freeze value.
+  - **code:** an object-only image site, and an `other` freeze value. → Code done 2026-12-08
+    (`--image_entity_site object`, `--freeze_values ... other`, per-row `freeze_rows.jsonl`); **runbook X16**.
 - [ ] **[P0] R10. Composition off flags with other router-k** (§4, X13b).
   - Decides: does composition go back in the main text?
   - The router sufficiency curve dips at k = 8 (brands 39.1 / 15.8 / 32.0 at k = 4 / 8 / 16;
     celebrities 49.4 / 23.5 / 68.2).
   - Run: `circuit_compose.py --entity brands|celebrities --movers common10 --router_k 4` and `16`.
     Also try a router list ranked by phase-3 sufficiency (`--routers`).
-  - **ready.**
+  - **ready.** → **Runbook X17** (k = 4 and 16; the sufficiency-ranked list is not batched).
 - [ ] **[P0] R11. X14 refit with own-answer candidates** (C9 / X14).
   - Decides: does site-dependent selectivity generalize past flags?
   - Run: `readout_jacobian.py --entity celebrities --site mlp_hidden --blocks 23-26`, with candidate
     tokens = the model's own unhooked answers at the base / source divergence point (as
     `head_severed --gold own` does).
-  - **code:** a `--gold own` candidate mode in `readout_jacobian.candidates()`.
+  - **code:** a `--gold own` candidate mode in `readout_jacobian.candidates()`. → Code done 2026-12-08
+    (`readout_jacobian --gold own`: per-item divergence-point readout, R7's design); **runbook X18**.
 - [ ] **[P1] R12. Necessity as a function of where the entity enters** (C3).
   - Image patch at L14 / 16 / 18 / 20 / 21 / 22, then restore common10 at the last token, vs
     10 block-matched random sets.
   - Expected to turn "necessary only at L21" into a finding about the backup route.
-  - **ready** (head_trace / head_swap_vade `--patch_layer`).
+  - **ready** (head_trace / head_swap_vade `--patch_layer`). → **Runbook X19** (head_trace phase 1 at
+    L14-20 + head_decode_trace `--heads common10`; the random sets are drawn from blocks 21-23).
 - [ ] **[P1] R13. Same-pairs 2×2 route knockout restricted to the 10 movers** (C4).
   - Readout→image cut × question→image cut, mover heads only, plus single cuts, on the SAME pairs.
-  - **code:** a head-restricted `EdgeKnockout` (it currently cuts every head in the block).
+  - **code:** a head-restricted `EdgeKnockout` (it currently cuts every head in the block). → Code done
+    2026-12-08 (`route_knockout` part suffix `#movers` / `#B.H,...`); **runbook X20**.
 - [ ] **[P1] R14. Prompt-order control for the text condition** (C report §6).
   - A text arm with the country name placed where the image sits (before the instruction), so the
     instruction can attend to the entity in both conditions.
   - Rerun the handoff curves and the crossmodal install.
-  - **code:** a prompt variant in `circuit_common.text_prompt`.
+  - **code:** a prompt variant in `circuit_common.text_prompt`. → Code done 2026-12-08
+    (`text_entity_contrast --text_order name_first`); **runbook X21**.
 - [ ] **[P1] R15. Cross-modal interchange at MLPs 23-26 and at the routers.** Extends "same lookup"
   from freezes to interchange: install text-run MLP 23-26 outputs into image runs, and vice versa.
-  **code:** a crossmodal arm for the mlp_output site in text_entity_contrast.
+  **code:** a crossmodal arm for the mlp_output site in text_entity_contrast. → Code done 2026-12-08
+  (`--crossmodal_mlp 23-26`); **runbook X22**. The ROUTER half is not built: a cross-modal router
+  interchange needs a question-swap design.
 - [ ] **[P1] R16. Block-23 sublayer superadditivity figure** (N6).
   - attn-only / mlp-only / both at the last token, L21-24, all four flags attributes, at n = 128.
   - Existing numbers are n = 32.
-  - **ready** (`ceiling_sweep --sites attn_output mlp_output attn_output+mlp_output`).
+  - **ready** (`ceiling_sweep --sites attn_output mlp_output attn_output+mlp_output`). → **Runbook X23**.
 - [ ] **[P1] R17. One full-coverage head_trace** (`--patch_layer 21 --blocks 21 22 23 24 25 26 27`).
-  The phase-1c closed-identity check has never run with full coverage. **ready.**
+  The phase-1c closed-identity check has never run with full coverage. **ready.** → **Runbook X24**.
 - [ ] **[P1] R18. Rerun the layer-28 cells on post-fix code** (C7), and per-token `seq:before` at
-  L0 at n = 128 (C8). **ready.**
+  L0 at n = 128 (C8). **ready.** → **Runbook X25**.
 - [ ] **[P2] R19. Clean-arm hygiene:**
   - vrh_ablation clean arm at batch size 1 or length-sorted (C16);
   - DBM at L16 with ≥ 2 seeds and a higher `mask_lr` (C11);
   - year DAS retrained with ≥ 5 target tokens (C13; a VADE-side change, not made from this repo).
+  → **Runbook X26** for the first two (the DBM part runs at MLPs 23-26 through head_das, which has
+  `--seed`/`--mask_lr`; dbm/run_layer.py at L16 has neither, so its run-to-run spread is not rerun).
+  Year DAS stays VADE-side.
 
 ### 10c. Generality (the top reviewer risk; still open from §0)
 
@@ -544,11 +554,15 @@ All done 2026-12-08: outputs and a summary in `analysis/cpu_followups_2026_12/RE
     install arm (N9: freezing attention 25-31 raises transfer 41 → 78).
   - Adopt the "layer before the largest single drop" patch rule. On every existing pipeline it
     gives Idefics3 16, Qwen-3B 27 / 31 and InternVL 22.
-  - **ready.**
+  - **ready.** → **Runbook X27**. The late-attention @mean arm already exists in X3
+    (`results/x3_idefics3/severed/*/summary.json`, `heads+attn[25-31]@mean`): read it, no rerun.
 - [ ] **[P0] R21. The shared-circuit chain on one non-Qwen language model:** handoff curves in both
   modalities, head-set install, image↔text activation interchange, late-MLP freeze.
   - Cheapest: Idefics3 (adapter + windows exist).
   - Best answer to Venhoff and Nikankin: Gemma-3-12B (X15 adapter built).
   - Alternative: LLaVA X4 (queued).
+  → **Runbook X28** (Idefics3, flags; movers = 16.9, 16.11, 16.18, 22.20, 24.1, 24.3, the ≥3-of-4 top-8
+    consensus of the committed traces).
 - [ ] **[P1] R22. Nested discovery:** choose the window on training countries too, then rank heads;
-  100+ block-matched random sets (Kadir & Sonntag used 250).
+  100+ block-matched random sets (Kadir & Sonntag used 250). → **Runbook X29** (window on train; a
+  100-draw null over blocks 21-23 for language and capital, on P3's train ranking).
