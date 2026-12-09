@@ -1,0 +1,89 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[text_entity_contrast] brands: phases=['curves', 'freeze']; 64 pairs x 3 attributes
+  example text prompt: 'For the brand named, country means the country where its company is headquartered, in its short common form; year means the year its company was founded, digits only; industry means its sector, exactly one of: Automotive, Technology, Electronics, Media & Entertainment, Gaming, Financial Services, Retail, Food & Beverage, Fashion, Energy, Healthcare & Pharmaceuticals, Travel & Hospitality. Give only the requested value. The brand is 20th Century Studios. Report the country of this brand.'
+  image entity site: object = 8 of 144 image tokens
+  golds: the model's own clean answers, kept where image and text runs agree to the divergence token
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:01<16:04,  1.33s/it]Loading weights:   1%|          | 4/729 [00:01<03:55,  3.08it/s]Loading weights:   2%|▏         | 16/729 [00:01<00:48, 14.72it/s]Loading weights:   3%|▎         | 21/729 [00:01<00:41, 16.91it/s]Loading weights:   4%|▍         | 28/729 [00:02<00:29, 23.45it/s]Loading weights:   5%|▍         | 33/729 [00:02<00:28, 24.44it/s]Loading weights:   5%|▌         | 40/729 [00:02<00:22, 31.01it/s]Loading weights:   6%|▌         | 45/729 [00:02<00:22, 30.02it/s]Loading weights:   7%|▋         | 52/729 [00:02<00:18, 35.69it/s]Loading weights:   8%|▊         | 57/729 [00:02<00:20, 33.19it/s]Loading weights:   9%|▉         | 64/729 [00:03<00:20, 32.85it/s]Loading weights:  10%|▉         | 70/729 [00:03<00:17, 37.39it/s]Loading weights:  10%|█         | 76/729 [00:03<00:15, 41.62it/s]Loading weights:  11%|█         | 81/729 [00:03<00:17, 36.80it/s]Loading weights:  12%|█▏        | 88/729 [00:03<00:18, 35.08it/s]Loading weights:  13%|█▎        | 94/729 [00:03<00:16, 38.81it/s]Loading weights:  14%|█▎        | 100/729 [00:03<00:14, 43.01it/s]Loading weights:  14%|█▍        | 105/729 [00:04<00:17, 35.55it/s]Loading weights:  15%|█▌        | 112/729 [00:04<00:17, 34.78it/s]Loading weights:  16%|█▌        | 118/729 [00:04<00:15, 39.48it/s]Loading weights:  17%|█▋        | 124/729 [00:04<00:13, 43.52it/s]Loading weights:  18%|█▊        | 129/729 [00:04<00:15, 38.02it/s]Loading weights:  19%|█▊        | 136/729 [00:04<00:13, 42.94it/s]Loading weights:  19%|█▉        | 141/729 [00:05<00:16, 36.48it/s]Loading weights:  20%|██        | 148/729 [00:05<00:13, 41.67it/s]Loading weights:  21%|██        | 153/729 [00:05<00:15, 36.84it/s]Loading weights:  22%|██▏       | 160/729 [00:05<00:13, 41.74it/s]Loading weights:  23%|██▎       | 165/729 [00:05<00:15, 37.57it/s]Loading weights:  24%|██▎       | 172/729 [00:05<00:14, 39.02it/s]Loading weights:  24%|██▍       | 177/729 [00:05<00:15, 35.94it/s]Loading weights:  25%|██▌       | 184/729 [00:06<00:13, 41.06it/s]Loading weights:  26%|██▌       | 189/729 [00:06<00:14, 37.22it/s]Loading weights:  27%|██▋       | 196/729 [00:06<00:12, 42.61it/s]Loading weights:  28%|██▊       | 201/729 [00:06<00:14, 35.34it/s]Loading weights:  29%|██▊       | 208/729 [00:06<00:12, 40.72it/s]Loading weights:  29%|██▉       | 213/729 [00:06<00:14, 35.10it/s]Loading weights:  30%|███       | 220/729 [00:07<00:13, 38.90it/s]Loading weights:  31%|███       | 225/729 [00:07<00:14, 35.91it/s]Loading weights:  32%|███▏      | 232/729 [00:07<00:12, 38.98it/s]Loading weights:  33%|███▎      | 237/729 [00:07<00:13, 35.51it/s]Loading weights:  33%|███▎      | 244/729 [00:07<00:13, 35.24it/s]Loading weights:  34%|███▍      | 250/729 [00:07<00:11, 39.98it/s]Loading weights:  35%|███▌      | 256/729 [00:07<00:10, 43.71it/s]Loading weights:  36%|███▌      | 261/729 [00:08<00:12, 36.59it/s]Loading weights:  37%|███▋      | 268/729 [00:08<00:11, 41.22it/s]Loading weights:  37%|███▋      | 273/729 [00:08<00:12, 36.79it/s]Loading weights:  38%|███▊      | 280/729 [00:08<00:10, 42.01it/s]Loading weights:  39%|███▉      | 285/729 [00:08<00:11, 37.86it/s]Loading weights:  40%|████      | 292/729 [00:08<00:10, 43.24it/s]Loading weights:  41%|████      | 297/729 [00:09<00:11, 36.85it/s]Loading weights:  42%|████▏     | 304/729 [00:09<00:10, 42.03it/s]Loading weights:  42%|████▏     | 309/729 [00:09<00:11, 37.26it/s]Loading weights:  43%|████▎     | 316/729 [00:09<00:11, 35.49it/s]Loading weights:  44%|████▍     | 322/729 [00:09<00:10, 40.27it/s]Loading weights:  45%|████▍     | 328/729 [00:09<00:09, 44.46it/s]Loading weights:  46%|████▌     | 333/729 [00:09<00:10, 37.88it/s]Loading weights:  51%|█████     | 370/729 [00:10<00:03, 110.63it/s]Loading weights:  57%|█████▋    | 417/729 [00:10<00:01, 195.04it/s]Loading weights:  64%|██████▎   | 463/729 [00:10<00:01, 260.54it/s]Loading weights:  70%|██████▉   | 510/729 [00:10<00:00, 312.09it/s]Loading weights:  77%|███████▋  | 561/729 [00:10<00:00, 362.15it/s]Loading weights:  84%|████████▎ | 609/729 [00:10<00:00, 390.27it/s]Loading weights:  90%|████████▉ | 655/729 [00:10<00:00, 408.09it/s]Loading weights:  96%|█████████▌| 698/729 [00:10<00:00, 405.45it/s]Loading weights: 100%|██████████| 729/729 [00:10<00:00, 66.74it/s] 
+  89 pair rows (dropped: {'no_label': 0, 'same_label': 26, 'model_wrong': 64, 'no_divergence': 0, 'modality_mismatch': 13})
+  curves 1/6
+  curves 2/6
+  curves 3/6
+  curves 4/6
+  curves 5/6
+  curves 6/6
+
+   L     image:entity   image:readout     text:entity    text:readout
+   0           72.1%            0.0%           38.2%            0.0% 
+   1           70.9%            0.0%           44.9%            0.0% 
+   2           70.9%            0.0%           50.6%            0.0% 
+   3           70.9%            0.0%           56.2%            0.0% 
+   4           72.1%            0.0%           66.3%            0.0% 
+   5           70.9%            0.0%           66.3%            0.0% 
+   6           72.1%            0.0%           67.4%            0.0% 
+   7           70.9%            0.0%           71.9%            0.0% 
+   8           67.4%            0.0%           83.1%            0.0% 
+   9           65.1%            0.0%           84.3%            0.0% 
+  10           57.0%            0.0%           84.3%            0.0% 
+  11           52.3%            0.0%           84.3%            0.0% 
+  12           44.2%            0.0%           82.0%            0.0% 
+  13           29.1%            0.0%           80.9%            0.0% 
+  14           22.1%            1.2%           77.5%            0.0% 
+  15           12.8%            1.2%           70.8%            1.1% 
+  16            7.0%            1.2%           68.5%            1.1% 
+  17            5.8%            1.2%           65.2%            1.1% 
+  18            5.8%            1.2%           61.8%            1.1% 
+  19            5.8%            1.2%           55.1%            1.1% 
+  20            4.7%            4.7%           43.8%            5.6% 
+  21            4.7%            5.8%           40.4%            9.0% 
+  22            3.5%           12.8%           15.7%           42.7% 
+  23            0.0%           74.4%            1.1%           80.9% 
+  24            0.0%           95.3%            0.0%           98.9% 
+  25            0.0%           98.8%            0.0%           98.9% 
+  26            0.0%          100.0%            0.0%           98.9% 
+  27            0.0%          100.0%            0.0%           98.9% 
+
+  entity patch layer L_e: {'image': 9, 'text': 14}
+  freeze 1/6
+  freeze 2/6
+  freeze 3/6
+  freeze 4/6
+  freeze 6/6
+
+FREEZE [image] entity patch at L_e=9
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                           85     0.0%         0%-4% 100.0%   0.0%    -8.44    0.00
+  source_clean                                    85   100.0%      96%-100%   0.0%   0.0%     8.01    1.00
+  entity_patch                                    85    64.7%       54%-74%  34.1%   1.2%     1.27    0.59
+  freeze:readout:16-22@base                       85    31.8%       23%-42%  65.9%   2.4%    -1.84    0.40
+  freeze:readout:16-22@mean                       85    58.8%       48%-69%  37.6%   3.5%     0.74    0.56
+  freeze:readout:16-22@other                      81    54.3%       44%-65%  33.3%  12.3%     0.39    0.54
+  freeze:readout:23-26@base                       85     9.4%        5%-17%  90.6%   0.0%    -4.51    0.24
+  freeze:readout:23-26@mean                       85    45.9%       36%-56%  30.6%  23.5%     0.54    0.55
+  freeze:readout:23-26@other                      81    23.5%       16%-34%  17.3%  59.3%     0.20    0.53
+  freeze:readout:22-27@base                       85     4.7%        2%-11%  95.3%   0.0%    -5.75    0.16
+  freeze:readout:22-27@mean                       85    43.5%       33%-54%  31.8%  24.7%     0.28    0.53
+  freeze:readout:22-27@other                      81    16.0%       10%-26%  17.3%  66.7%     0.00    0.51
+  freeze:entity:9-14@base                         85     8.2%        4%-16%  90.6%   1.2%    -5.56    0.18
+  freeze:entity:9-14@mean                         85    23.5%       16%-34%  74.1%   2.4%    -2.87    0.34
+  freeze:entity:9-14@other                        81    19.8%       13%-30%  74.1%   6.2%    -3.41    0.31
+
+FREEZE [text] entity patch at L_e=14
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                           88     0.0%         0%-4% 100.0%   0.0%    -8.31    0.00
+  source_clean                                    88   100.0%      96%-100%   0.0%   0.0%     8.10    1.00
+  entity_patch                                    88    77.3%       67%-85%  15.9%   6.8%     3.93    0.75
+  freeze:readout:16-22@base                       88    53.4%       43%-63%  39.8%   6.8%     0.43    0.53
+  freeze:readout:16-22@mean                       88    75.0%       65%-83%  14.8%  10.2%     3.38    0.71
+  freeze:readout:16-22@other                      84    57.1%       46%-67%  11.9%  31.0%     2.79    0.68
+  freeze:readout:23-26@base                       88     6.8%        3%-14%  92.0%   1.1%    -4.53    0.23
+  freeze:readout:23-26@mean                       88    48.9%       39%-59%  25.0%  26.1%     1.43    0.59
+  freeze:readout:23-26@other                      84    15.5%        9%-25%  10.7%  73.8%     1.16    0.58
+  freeze:readout:22-27@base                       88     1.1%         0%-6%  97.7%   1.1%    -6.09    0.13
+  freeze:readout:22-27@mean                       88    34.1%       25%-44%  31.8%  34.1%     0.75    0.55
+  freeze:readout:22-27@other                      84     4.8%        2%-12%   9.5%  85.7%     0.47    0.53
+  freeze:entity:14-19@base                        88    60.2%       50%-70%  30.7%   9.1%     0.77    0.55
+  freeze:entity:14-19@mean                        88    68.2%       58%-77%  21.6%  10.2%     2.66    0.67
+  freeze:entity:14-19@other                       84    63.1%       52%-73%  25.0%  11.9%     2.16    0.64
+  wrote results/review_gpu/x16_freeze_object/brands/freeze_rows.jsonl (2608 records)
+
+wrote results/review_gpu/x16_freeze_object/brands/summary.json

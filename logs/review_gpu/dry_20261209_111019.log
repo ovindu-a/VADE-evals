@@ -1,0 +1,4 @@
+[text_entity_contrast] flags: phases=['accuracy', 'curves', 'heads', 'freeze', 'crossmodal']; 64 pairs x 4 attributes
+  example text prompt: 'For the country named, capital means its capital city; currency means its three-letter currency code; language means one official language; calling means its international calling code, digits only without a plus sign. Give only the requested value. The country is France. Report the capital of this country.'
+  crossmodal: 84 countries x 4 attributes per condition for the representation part; movers 16.9,16.11,16.18,22.20,24.1,24.3
+Metadata valid.

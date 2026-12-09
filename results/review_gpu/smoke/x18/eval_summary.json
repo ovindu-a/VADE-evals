@@ -1,0 +1,126 @@
+{
+  "nationality": {
+    "clean": {
+      "cause": 0.0,
+      "iso_by_queried": {
+        "birth_year": 0.6666666666666666,
+        "native_language": 0.6666666666666666,
+        "occupation": 1.0
+      },
+      "iso_mean": 0.7777777777777777,
+      "final": 0.38888888888888884,
+      "n_cause": 18,
+      "n_iso": 46
+    },
+    "full": {
+      "cause": 0.5555555555555556,
+      "iso_by_queried": {
+        "birth_year": 0.0,
+        "native_language": 0.05555555555555555,
+        "occupation": 0.6
+      },
+      "iso_mean": 0.21851851851851853,
+      "final": 0.38703703703703707,
+      "n_cause": 18,
+      "n_iso": 46
+    },
+    "readout": {
+      "cause": 0.0,
+      "iso_by_queried": {
+        "birth_year": 0.6111111111111112,
+        "native_language": 0.6666666666666666,
+        "occupation": 1.0
+      },
+      "iso_mean": 0.7592592592592592,
+      "final": 0.3796296296296296,
+      "n_cause": 18,
+      "n_iso": 46
+    },
+    "isolated": {
+      "cause": 0.0,
+      "iso_by_queried": {
+        "birth_year": 0.6666666666666666,
+        "native_language": 0.6666666666666666,
+        "occupation": 1.0
+      },
+      "iso_mean": 0.7777777777777777,
+      "final": 0.38888888888888884,
+      "n_cause": 18,
+      "n_iso": 46
+    },
+    "random": {
+      "cause": 0.0,
+      "iso_by_queried": {
+        "birth_year": 0.6666666666666666,
+        "native_language": 0.6666666666666666,
+        "occupation": 1.0
+      },
+      "iso_mean": 0.7777777777777777,
+      "final": 0.38888888888888884,
+      "n_cause": 18,
+      "n_iso": 46
+    }
+  },
+  "occupation": {
+    "clean": {
+      "cause": 0.0,
+      "iso_by_queried": {
+        "birth_year": 0.0,
+        "nationality": 1.0,
+        "native_language": 1.0
+      },
+      "iso_mean": 0.6666666666666666,
+      "final": 0.3333333333333333,
+      "n_cause": 15,
+      "n_iso": 42
+    },
+    "full": {
+      "cause": 0.2,
+      "iso_by_queried": {
+        "birth_year": 0.0,
+        "nationality": 0.0,
+        "native_language": 0.0
+      },
+      "iso_mean": 0.0,
+      "final": 0.1,
+      "n_cause": 15,
+      "n_iso": 42
+    },
+    "readout": {
+      "cause": 0.0,
+      "iso_by_queried": {
+        "birth_year": 0.0,
+        "nationality": 1.0,
+        "native_language": 1.0
+      },
+      "iso_mean": 0.6666666666666666,
+      "final": 0.3333333333333333,
+      "n_cause": 15,
+      "n_iso": 42
+    },
+    "isolated": {
+      "cause": 0.0,
+      "iso_by_queried": {
+        "birth_year": 0.0,
+        "nationality": 1.0,
+        "native_language": 1.0
+      },
+      "iso_mean": 0.6666666666666666,
+      "final": 0.3333333333333333,
+      "n_cause": 15,
+      "n_iso": 42
+    },
+    "random": {
+      "cause": 0.0,
+      "iso_by_queried": {
+        "birth_year": 0.0,
+        "nationality": 1.0,
+        "native_language": 1.0
+      },
+      "iso_mean": 0.6666666666666666,
+      "final": 0.3333333333333333,
+      "n_cause": 15,
+      "n_iso": 42
+    }
+  }
+}

@@ -1,0 +1,398 @@
+{
+  "config": {
+    "vade_root": "../VADE",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "attributes": [
+      "language"
+    ],
+    "n_pairs": 4,
+    "knockouts": [
+      "ro_movers=readout:21-23#movers",
+      "ro_movers_noq=readout:21-23#movers+question:0-27",
+      "ro_random=readout:21-23#21.7,21.18,22.1,22.11,22.21,22.25,23.5,23.13,23.18,23.23"
+    ],
+    "img_layer": 16,
+    "q_layers": [
+      16
+    ],
+    "no_renormalize": false,
+    "batch_size": 8,
+    "seed": 0,
+    "device": "cuda:0",
+    "out_dir": "results/review_gpu/smoke/x20"
+  },
+  "ground_truth_sha256": "d0275933149ad667050e9f4cfe18540447dbf546891d0fe02108fa011e188683",
+  "n_rows": 4,
+  "n_eligible": 3,
+  "all": {
+    "clean": {
+      "n": 4,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "base_kept": 0.75,
+      "other": 0.25,
+      "mean_ld": -9.9765625
+    },
+    "source_clean": {
+      "n": 4,
+      "transfer": 1.0,
+      "transfer_ci95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "base_kept": 0.0,
+      "other": 0.0,
+      "mean_ld": 13.328125
+    },
+    "img_patch": {
+      "n": 4,
+      "transfer": 1.0,
+      "transfer_ci95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "base_kept": 0.0,
+      "other": 0.0,
+      "mean_ld": 13.2734375
+    },
+    "ko:ro_movers": {
+      "n": 4,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "base_kept": 0.75,
+      "other": 0.25,
+      "mean_ld": -9.5
+    },
+    "ko:ro_movers+img_patch": {
+      "n": 4,
+      "transfer": 1.0,
+      "transfer_ci95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "base_kept": 0.0,
+      "other": 0.0,
+      "mean_ld": 9.6171875
+    },
+    "ko:ro_movers_noq": {
+      "n": 4,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "base_kept": 0.25,
+      "other": 0.75,
+      "mean_ld": -2.8046875
+    },
+    "ko:ro_movers_noq+img_patch": {
+      "n": 4,
+      "transfer": 0.25,
+      "transfer_ci95": [
+        0.045586062644636216,
+        0.6993639475573634
+      ],
+      "base_kept": 0.0,
+      "other": 0.75,
+      "mean_ld": 2.703125
+    },
+    "ko:ro_random": {
+      "n": 4,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "base_kept": 0.75,
+      "other": 0.25,
+      "mean_ld": -10.109375
+    },
+    "ko:ro_random+img_patch": {
+      "n": 4,
+      "transfer": 1.0,
+      "transfer_ci95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "base_kept": 0.0,
+      "other": 0.0,
+      "mean_ld": 13.2890625
+    },
+    "qpatch@16": {
+      "n": 4,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "base_kept": 0.75,
+      "other": 0.25,
+      "mean_ld": -9.6796875
+    },
+    "qpatch@16+ko:readout_all": {
+      "n": 4,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "base_kept": 0.75,
+      "other": 0.25,
+      "mean_ld": -6.171875
+    }
+  },
+  "eligible": {
+    "clean": {
+      "n": 3,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "base_kept": 1.0,
+      "other": 0.0,
+      "mean_ld": -14.739583333333334
+    },
+    "source_clean": {
+      "n": 3,
+      "transfer": 1.0,
+      "transfer_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "base_kept": 0.0,
+      "other": 0.0,
+      "mean_ld": 12.364583333333334
+    },
+    "img_patch": {
+      "n": 3,
+      "transfer": 1.0,
+      "transfer_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "base_kept": 0.0,
+      "other": 0.0,
+      "mean_ld": 12.510416666666666
+    },
+    "ko:ro_movers": {
+      "n": 3,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "base_kept": 1.0,
+      "other": 0.0,
+      "mean_ld": -14.447916666666666
+    },
+    "ko:ro_movers+img_patch": {
+      "n": 3,
+      "transfer": 1.0,
+      "transfer_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "base_kept": 0.0,
+      "other": 0.0,
+      "mean_ld": 7.760416666666667
+    },
+    "ko:ro_movers_noq": {
+      "n": 3,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "base_kept": 0.3333333333333333,
+      "other": 0.6666666666666666,
+      "mean_ld": -5.802083333333333
+    },
+    "ko:ro_movers_noq+img_patch": {
+      "n": 3,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "base_kept": 0.0,
+      "other": 1.0,
+      "mean_ld": 0.8541666666666666
+    },
+    "ko:ro_random": {
+      "n": 3,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "base_kept": 1.0,
+      "other": 0.0,
+      "mean_ld": -14.927083333333334
+    },
+    "ko:ro_random+img_patch": {
+      "n": 3,
+      "transfer": 1.0,
+      "transfer_ci95": [
+        0.43849391955098227,
+        1.0
+      ],
+      "base_kept": 0.0,
+      "other": 0.0,
+      "mean_ld": 12.572916666666666
+    },
+    "qpatch@16": {
+      "n": 3,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "base_kept": 1.0,
+      "other": 0.0,
+      "mean_ld": -14.552083333333334
+    },
+    "qpatch@16+ko:readout_all": {
+      "n": 3,
+      "transfer": 0.0,
+      "transfer_ci95": [
+        0.0,
+        0.5615060804490177
+      ],
+      "base_kept": 1.0,
+      "other": 0.0,
+      "mean_ld": -11.135416666666666
+    }
+  },
+  "by_attribute": {
+    "language": {
+      "clean": {
+        "n": 3,
+        "transfer": 0.0,
+        "transfer_ci95": [
+          0.0,
+          0.5615060804490177
+        ],
+        "base_kept": 1.0,
+        "other": 0.0,
+        "mean_ld": -14.739583333333334
+      },
+      "source_clean": {
+        "n": 3,
+        "transfer": 1.0,
+        "transfer_ci95": [
+          0.43849391955098227,
+          1.0
+        ],
+        "base_kept": 0.0,
+        "other": 0.0,
+        "mean_ld": 12.364583333333334
+      },
+      "img_patch": {
+        "n": 3,
+        "transfer": 1.0,
+        "transfer_ci95": [
+          0.43849391955098227,
+          1.0
+        ],
+        "base_kept": 0.0,
+        "other": 0.0,
+        "mean_ld": 12.510416666666666
+      },
+      "ko:ro_movers": {
+        "n": 3,
+        "transfer": 0.0,
+        "transfer_ci95": [
+          0.0,
+          0.5615060804490177
+        ],
+        "base_kept": 1.0,
+        "other": 0.0,
+        "mean_ld": -14.447916666666666
+      },
+      "ko:ro_movers+img_patch": {
+        "n": 3,
+        "transfer": 1.0,
+        "transfer_ci95": [
+          0.43849391955098227,
+          1.0
+        ],
+        "base_kept": 0.0,
+        "other": 0.0,
+        "mean_ld": 7.760416666666667
+      },
+      "ko:ro_movers_noq": {
+        "n": 3,
+        "transfer": 0.0,
+        "transfer_ci95": [
+          0.0,
+          0.5615060804490177
+        ],
+        "base_kept": 0.3333333333333333,
+        "other": 0.6666666666666666,
+        "mean_ld": -5.802083333333333
+      },
+      "ko:ro_movers_noq+img_patch": {
+        "n": 3,
+        "transfer": 0.0,
+        "transfer_ci95": [
+          0.0,
+          0.5615060804490177
+        ],
+        "base_kept": 0.0,
+        "other": 1.0,
+        "mean_ld": 0.8541666666666666
+      },
+      "ko:ro_random": {
+        "n": 3,
+        "transfer": 0.0,
+        "transfer_ci95": [
+          0.0,
+          0.5615060804490177
+        ],
+        "base_kept": 1.0,
+        "other": 0.0,
+        "mean_ld": -14.927083333333334
+      },
+      "ko:ro_random+img_patch": {
+        "n": 3,
+        "transfer": 1.0,
+        "transfer_ci95": [
+          0.43849391955098227,
+          1.0
+        ],
+        "base_kept": 0.0,
+        "other": 0.0,
+        "mean_ld": 12.572916666666666
+      },
+      "qpatch@16": {
+        "n": 3,
+        "transfer": 0.0,
+        "transfer_ci95": [
+          0.0,
+          0.5615060804490177
+        ],
+        "base_kept": 1.0,
+        "other": 0.0,
+        "mean_ld": -14.552083333333334
+      },
+      "qpatch@16+ko:readout_all": {
+        "n": 3,
+        "transfer": 0.0,
+        "transfer_ci95": [
+          0.0,
+          0.5615060804490177
+        ],
+        "base_kept": 1.0,
+        "other": 0.0,
+        "mean_ld": -11.135416666666666
+      }
+    }
+  }
+}
