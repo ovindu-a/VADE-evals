@@ -54,6 +54,13 @@ Usage
     python methods/circuit_compose.py                        # 32 countries x 12 attribute pairs
     python methods/circuit_compose.py --entity brands --movers <traced> --router_trace <brands trace>
 
+CROSS-MODAL QUESTION DONOR (--question_donor text; PAPER_TODO R15, router half). The question
+donor Q becomes the TEXT prompt that NAMES C and asks A (circuit_common.text_prompt, no image),
+left-padded, captured at its own last column. Everything else is unchanged: the recipient and
+the E / T donors are still image runs. `routers` then asks whether the routers' text-run values
+switch an IMAGE run's question (C.X -> C.A), and `compose` whether image movers + text routers
+still build B.A. Ref Q must still answer C.A for a row to be eligible.
+
 OTHER ENTITIES (--entity brands|celebrities). Their own controlled prompts
 (attribute_switch_sweep.ENTITY_SPECS). Scoring is already VADE's casefold matcher, so stored
 lowercase labels need no own-answer golds here. --movers and --router_trace (or --routers)
@@ -135,9 +142,9 @@ def arm_plan(arm, movers, routers, rnd_movers, rnd_routers, window, complement):
     }[arm]
 
 
-def capture_o_proj_inputs(m, ids, extra, blocks, start):
+def capture_o_proj_inputs(m, ids, extra, blocks, start, mask=None):
     """One full-prefix forward -> {block: [B, T-start, hidden]} of o_proj's input
-    (attn_head_output) at columns start.."""
+    (attn_head_output) at columns start.. (`mask` for a left-padded donor; default all ones)."""
     import torch
     sinks, handles = {}, []
     for b in blocks:
@@ -145,7 +152,7 @@ def capture_o_proj_inputs(m, ids, extra, blocks, start):
         handles.append(mod.register_forward_pre_hook(
             lambda _m, inp, _b=b: sinks.__setitem__(_b, inp[0][:, start:].detach().clone())))
     try:
-        m.forward(ids, torch.ones_like(ids), extra)
+        m.forward(ids, torch.ones_like(ids) if mask is None else mask, extra)
     finally:
         for h in handles:
             h.remove()
@@ -186,14 +193,14 @@ def run_batch(m, args, rows, prompts, plans, check=False):
     """-> {arm: [texts]}, {ref: [texts]} for one batch."""
     import torch
     P = prompts["base"][0].shape[1]
-    start = P - 1
+    start = P - 1                      # recipient's readout column; a text donor uses its own last column
     eos = m.model.generation_config.eos_token_id
     eos = set(eos if isinstance(eos, (list, tuple)) else [eos]) - {None}
 
     refs = {}
     for name in ("base", "E", "Q", "T"):
-        ids, extra = prompts[name]
-        refs[name] = m.decode(m.generate(ids, torch.ones_like(ids), extra, args.max_new_tokens))
+        ids, extra, mask = prompts[name]
+        refs[name] = m.decode(m.generate(ids, mask, extra, args.max_new_tokens))
 
     out = {}
     for arm, plan in plans.items():
@@ -204,10 +211,11 @@ def run_batch(m, args, rows, prompts, plans, check=False):
         for step in range(args.max_new_tokens):
             installs = []
             for donor, heads in plan:
-                ids_d, x_d = prompts[donor]
-                z = capture_o_proj_inputs(m, torch.cat([ids_d, gen], 1), x_d, sorted(donor_blocks[donor]), start)
+                ids_d, x_d, mask_d = prompts[donor]
+                z = capture_o_proj_inputs(m, torch.cat([ids_d, gen], 1), x_d, sorted(donor_blocks[donor]),
+                                          ids_d.shape[1] - 1, torch.cat([mask_d, torch.ones_like(gen)], 1))
                 installs.append((heads, z))
-            ids_r, x_r = prompts["base"]
+            ids_r, x_r, _ = prompts["base"]
             observe = {} if (check and step == 0 and installs) else None
             logits = patched_logits(m, torch.cat([ids_r, gen], 1), x_r, installs, start, observe)
             if observe is not None:
@@ -226,7 +234,7 @@ def run_batch(m, args, rows, prompts, plans, check=False):
         out[arm] = texts
     if check:
         # Self-install: the base's OWN values into every head of the window must be a no-op.
-        ids_r, x_r = prompts["base"]
+        ids_r, x_r, _ = prompts["base"]
         window = next(heads for arm, plan in plans.items() if arm == "target_window" for _, heads in plan)
         own = capture_o_proj_inputs(m, ids_r, x_r, sorted({b for b, _ in window}), start)
         a = patched_logits(m, ids_r, x_r, [(window, own)], start)
@@ -237,19 +245,28 @@ def run_batch(m, args, rows, prompts, plans, check=False):
     return out, refs
 
 
-def build_prompts(m, entity_dir, items, rows):
+def build_prompts(m, entity_dir, items, rows, question_donor="image"):
+    """-> {name: (ids, extra, mask)}. Image prompts are unpadded and share one length; with
+    question_donor='text' Q is the left-packed text prompt naming C, asked A."""
     import torch
-    from methods.circuit_common import cat_extra
+    from methods.circuit_common import cat_extra, left_pack
     spec = {"base": ("C", "X"), "E": ("B", "X"), "Q": ("C", "A"), "T": ("B", "A")}
     prompts = {}
     for name, (item_key, attr_key) in spec.items():
+        if name == "Q" and question_donor == "text":
+            ids, mask = left_pack([m.text_prompt(items[r[item_key]]["name"], r[attr_key])[0] for r in rows],
+                                  m.pad_id)
+            prompts[name] = (ids, {}, mask)
+            continue
         ids, extras = [], []
         for r in rows:
             i, x = m.image_prompt(entity_dir, items[r[item_key]], r[attr_key])
             ids.append(i); extras.append(x)
         assert len({len(i) for i in ids}) == 1
-        prompts[name] = (torch.stack(ids), cat_extra(extras))
-    assert len({p[0].shape[1] for p in prompts.values()}) == 1, "controlled prompts must share one length"
+        ids = torch.stack(ids)
+        prompts[name] = (ids, cat_extra(extras), torch.ones_like(ids))
+    assert len({p[0].shape[1] for n, p in prompts.items() if p[1]}) == 1, \
+        "controlled image prompts must share one length"
     return prompts
 
 
@@ -294,7 +311,11 @@ def main():
                                                     "--router_trace, skipping mover heads.")
     ap.add_argument("--router_trace", default=None, help="Default (flags only): R1's attr_head_trace JSON.")
     ap.add_argument("--router_k", type=int, default=8)
+    ap.add_argument("--router_rank", default="delta_resid", choices=["delta_resid", "delta_dla"],
+                    help="R10: rank --router_trace's phase-1 heads by this field (|delta_dla| = answer axis).")
     ap.add_argument("--arms", nargs="+", default=list(ARMS), choices=list(ARMS))
+    ap.add_argument("--question_donor", default="image", choices=["image", "text"],
+                    help="R15: 'text' makes the question donor Q the text prompt naming C (no image).")
     ap.add_argument("--max_new_tokens", type=int, default=8)
     ap.add_argument("--batch_size", type=int, default=12)
     ap.add_argument("--seed", type=int, default=0)
@@ -305,7 +326,7 @@ def main():
     resolve_entity_args(ap, args)
 
     movers = parse_heads(args.movers)
-    routers = parse_heads(args.routers) if args.routers else router_heads(args.router_trace, args.router_k, movers)
+    routers = parse_heads(args.routers) if args.routers else router_heads(args.router_trace, args.router_k, movers, args.router_rank)
     assert not set(movers) & set(routers), "a head cannot be in both sets: it has one value per forward"
     entity_dir, items, gt_sha = load_entity(args.vade_root, args.entity)
     rows = build_rows(items, args.attributes, args.n_items, args.seed)
@@ -324,6 +345,8 @@ def main():
     print(f"  movers  ({len(movers)}): {fmt(movers)}")
     print(f"  routers ({len(routers)}): {fmt(routers)}")
     print(f"  random movers / routers: {fmt(rnd_m)} / {fmt(rnd_r)}")
+    if args.question_donor != "image":
+        print(f"  question donor Q: {args.question_donor} prompt (C named, asked A); E/T/base stay image runs")
     print(f"  window: blocks {blocks[0]}-{blocks[-1]} ({len(window)} heads), complement {len(complement)}")
     n_fwd = sum(1 + len(p) for a, p in plans.items() if a != "clean") * args.max_new_tokens
     print(f"  ~{n_fwd} forwards + 4 generate calls per batch of {args.batch_size}")
@@ -339,7 +362,7 @@ def main():
     with open(os.path.join(args.out_dir, "rows.jsonl"), "w") as fh:
         for i in range(0, len(rows), args.batch_size):
             chunk = rows[i:i + args.batch_size]
-            prompts = build_prompts(m, entity_dir, items, chunk)
+            prompts = build_prompts(m, entity_dir, items, chunk, args.question_donor)
             texts, refs = run_batch(m, args, chunk, prompts, plans, check=(i == 0))
             for j, r in enumerate(chunk):
                 ref_ok = {"base": "C.X", "E": "B.X", "Q": "C.A", "T": "B.A"}
@@ -356,7 +379,9 @@ def main():
     summary = summarize(records)
     write_json(os.path.join(args.out_dir, "summary.json"),
                {"config": {k: v for k, v in vars(args).items()
-                           if k != "dry_run" and not (k == "entity" and v == "flags")},
+                           if k != "dry_run" and not (k == "entity" and v == "flags")
+                           and not (k == "question_donor" and v == "image")
+                           and not (k == "router_rank" and v == "delta_resid")},
                 "movers": movers, "routers": routers, "random_movers": rnd_m, "random_routers": rnd_r,
                 "ground_truth_sha256": gt_sha, **summary})
     s = summary["eligible_distinct"]

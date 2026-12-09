@@ -101,13 +101,21 @@ def parse_heads(spec):
     return _parse(spec)
 
 
-def router_heads(path, k, exclude=()):
+def router_heads(path, k, exclude=(), rank_by="delta_resid"):
     """Top-k of attr_head_trace's phase-1 ranking, skipping heads in `exclude`.
+
+    rank_by='delta_resid' (default) is the trace's own `phase1_ranked` order. 'delta_dla'
+    re-ranks the same phase-1 records by |delta_dla| (the answer-axis view; PAPER_TODO R10),
+    which needs no new trace.
 
     R1's top-8 contains 21.5, which is also one of the ten movers; in a two-donor
     install one head cannot carry both donors' values, so it is given to the movers
     and the routers take the next-ranked head instead."""
-    ranked = [tuple(h) for h in json.load(open(path))["phase1_ranked"]]
+    trace = json.load(open(path))
+    if rank_by == "delta_resid":
+        ranked = [tuple(h) for h in trace["phase1_ranked"]]
+    else:
+        ranked = [(r["block"], r["head"]) for r in sorted(trace["phase1"], key=lambda r: -abs(r[rank_by]))]
     out = [h for h in ranked if h not in set(exclude)][:k]
     assert len(out) == k, f"{path} ranks only {len(out)} heads outside the exclusion set"
     return sorted(out)

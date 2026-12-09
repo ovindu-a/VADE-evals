@@ -3,6 +3,7 @@
 Tiny random Qwen2.5-VL (test_head_followups.tiny) for the hook paths, pure Python for the
 rest; the real tokenizer / VADE data tests skip when those are not present.
 """
+import json
 import os
 from types import SimpleNamespace
 
@@ -234,3 +235,45 @@ def test_name_first_text_prompt_name_columns_with_real_tokenizer():
             if order == "name_first":
                 instr = proc.tokenizer.decode(ids).index("For the country named")
                 assert proc.tokenizer.decode(ids[:cols[-1] + 1]).__len__() < instr
+
+
+# ---------------------------------------------------------------------------
+# R15 router half: circuit_compose --question_donor text
+# ---------------------------------------------------------------------------
+
+def test_compose_left_padded_donor_capture_matches_unpadded(tiny):
+    """A text question donor is left-packed; its capture at its own last column must equal the
+    unpadded run's (so padding cannot leak into the installed router values)."""
+    from methods import circuit_compose as comp
+    runner, batch = tiny
+    m = cc.Model.wrap(runner.adapter, runner.model, None)
+    ids = batch["base_input_ids"][:1]
+    T = ids.shape[1]
+    text = ids[:, -3:]                                       # the prompt's text-only tail
+    assert not (text == runner.model.config.image_token_id).any()
+    ref = comp.capture_o_proj_inputs(m, text, {}, [1, 2], text.shape[1] - 1)
+    pad = torch.full((1, 3), 0, dtype=torch.long)
+    padded = torch.cat([pad, text], 1)
+    mask = torch.cat([torch.zeros_like(pad), torch.ones_like(text)], 1)
+    got = comp.capture_o_proj_inputs(m, padded, {}, [1, 2], padded.shape[1] - 1, mask)
+    for b in (1, 2):
+        torch.testing.assert_close(got[b], ref[b], atol=1e-4, rtol=1e-4)
+    assert T > 3
+
+
+def test_compose_question_donor_flag_and_config_default():
+    from methods import circuit_compose as comp
+    import inspect
+    assert "question_donor" in inspect.signature(comp.build_prompts).parameters
+    assert inspect.signature(comp.build_prompts).parameters["question_donor"].default == "image"
+
+
+def test_router_heads_dla_rank(tmp_path):
+    p = tmp_path / "t.json"
+    p.write_text(json.dumps({"phase1_ranked": [[19, 1], [20, 2], [21, 3]],
+                             "phase1": [{"block": 19, "head": 1, "delta_dla": 0.1},
+                                        {"block": 20, "head": 2, "delta_dla": -0.9},
+                                        {"block": 21, "head": 3, "delta_dla": 0.5}]}))
+    assert cc.router_heads(str(p), 2) == [(19, 1), (20, 2)]                       # default unchanged
+    assert cc.router_heads(str(p), 2, rank_by="delta_dla") == [(20, 2), (21, 3)]  # |dla| order
+    assert cc.router_heads(str(p), 1, exclude=[(20, 2)], rank_by="delta_dla") == [(21, 3)]

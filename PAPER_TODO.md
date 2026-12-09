@@ -501,7 +501,9 @@ All done 2026-12-08: outputs and a summary in `analysis/cpu_followups_2026_12/RE
     celebrities 49.4 / 23.5 / 68.2).
   - Run: `circuit_compose.py --entity brands|celebrities --movers common10 --router_k 4` and `16`.
     Also try a router list ranked by phase-3 sufficiency (`--routers`).
-  - **ready.** → **Runbook X17** (k = 4 and 16; the sufficiency-ranked list is not batched).
+  - **ready.** → **Runbook X17** (k = 4 and 16). The re-ranked list → **Runbook X30**
+    (`--router_rank delta_dla`: the same phase-1 records ranked by |delta_dla|, 4 of 8 heads differ;
+    a true per-head sufficiency ranking would need a new greedy-selection run and is not built).
 - [ ] **[P0] R11. X14 refit with own-answer candidates** (C9 / X14).
   - Decides: does site-dependent selectivity generalize past flags?
   - Run: `readout_jacobian.py --entity celebrities --site mlp_hidden --blocks 23-26`, with candidate
@@ -528,8 +530,9 @@ All done 2026-12-08: outputs and a summary in `analysis/cpu_followups_2026_12/RE
 - [ ] **[P1] R15. Cross-modal interchange at MLPs 23-26 and at the routers.** Extends "same lookup"
   from freezes to interchange: install text-run MLP 23-26 outputs into image runs, and vice versa.
   **code:** a crossmodal arm for the mlp_output site in text_entity_contrast. → Code done 2026-12-08
-  (`--crossmodal_mlp 23-26`); **runbook X22**. The ROUTER half is not built: a cross-modal router
-  interchange needs a question-swap design.
+  (`--crossmodal_mlp 23-26`); **runbook X22**. ROUTER half: code done 2026-12-09
+  (`circuit_compose --question_donor text`: routers from a text run asked A into an image run asked X);
+  **runbook X31**.
 - [ ] **[P1] R16. Block-23 sublayer superadditivity figure** (N6).
   - attn-only / mlp-only / both at the last token, L21-24, all four flags attributes, at n = 128.
   - Existing numbers are n = 32.

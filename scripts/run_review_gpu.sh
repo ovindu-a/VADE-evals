@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # GPU follow-ups from the 2026-12-02 raw-data review (PAPER_TODO §10b/§10c, R9-R22), as
-# PAPER_RUNBOOK.md X16-X29. One function per X-step; every output under results/review_gpu/.
+# PAPER_RUNBOOK.md X16-X31. One function per X-step; every output under results/review_gpu/.
 #
 #   bash scripts/run_review_gpu.sh smoke                  # every new code path at tiny size (~20 min)
-#   bash scripts/run_review_gpu.sh session1               # P0 Qwen steps: x16 x17 x18 x21 x22 (+ x20)
-#   bash scripts/run_review_gpu.sh session2               # P1/P2 Qwen steps: x19 x23 x24 x25 x26 x29
+#   bash scripts/run_review_gpu.sh session1               # P0 Qwen steps: x16 x17 x30 x18 x21 x22 (+ x20)
+#   bash scripts/run_review_gpu.sh session2               # P1/P2 Qwen steps: x31 x19 x23 x24 x25 x26 x29
 #   bash scripts/run_review_gpu.sh idefics3               # x27 x28 (Idefics3-8B-Llama3; prunes first if needed)
 #   bash scripts/run_review_gpu.sh x16 x20                # any steps by name
 #
@@ -98,6 +98,17 @@ x17() {  # R10: composition off flags at router_k 4 and 16 (k=8 is X13)
   done
 }
 
+x30() {  # R10b: composition with routers ranked on the ANSWER axis (|delta_dla|), not delta_resid
+  # The delta_resid ranking's sufficiency curve dips at k=8 (heads 5-8 hurt); the DLA ranking shares
+  # only 4 of its top-8 routers. Same rows/seed as X13 (k=8, delta_resid) and X17 (k=4/16).
+  local e
+  for e in brands celebrities; do
+    run "x30_compose_dla_$e" $PY methods/circuit_compose.py --entity $e --movers $COMMON10 \
+        --router_trace results/paper/x2b_attr_trace_$e.json --router_rank delta_dla --router_k 8 --n_items 32 --arms clean movers routers compose compose_random $(bs "$BS_CC") \
+        --out_dir $R/x30_compose_dla/${e}_rk8
+  done
+}
+
 x18() {  # R11: X14 refit, celebrities, own-answer divergence-point candidates, heads vs MLPs 23-26
   local att=(--attributes nationality occupation native_language)   # years: X14 left them out too
   run x18_readout_own_heads $PY methods/readout_jacobian.py --entity celebrities "${att[@]}" --gold own \
@@ -136,6 +147,17 @@ x22() {  # R15: cross-modal interchange at the last-token MLPs 23-26 (+ the move
 }
 
 # ================================================================ session 2 (P1/P2)
+
+x31() {  # R15b: cross-modal ROUTER interchange -- routers from a TEXT run (C named, asked A) into an
+         # IMAGE run (C shown, asked X): C.X -> C.A? And image movers + text routers -> B.A?
+  local e mv
+  for e in flags brands celebrities; do
+    mv=(); [ "$e" = flags ] || mv=(--movers $COMMON10 --router_trace results/paper/x2b_attr_trace_$e.json)
+    run "x31_compose_textq_$e" $PY methods/circuit_compose.py --entity $e ${mv[@]+"${mv[@]}"} --question_donor text \
+        --n_items 32 --arms clean movers routers compose compose_random $(bs "$BS_CC") \
+        --out_dir $R/x31_compose_textq/$e
+  done
+}
 
 x19() {  # R12: necessity of common10 as a function of where the entity enters (image patch layer)
   local a L T
@@ -297,6 +319,8 @@ smoke() {  # every changed path at tiny size; outputs under $R/smoke (delete fre
   run smoke_x17 $PY methods/circuit_compose.py --entity brands --movers $COMMON10 \
       --router_trace results/paper/x2b_attr_trace_brands.json --router_k 4 --n_items 2 \
       --arms clean movers routers compose compose_random --out_dir $S/x17
+  run smoke_x31 $PY methods/circuit_compose.py --entity flags --question_donor text --n_items 2 \
+      --arms clean routers compose --out_dir $S/x31
   run smoke_x18 $PY methods/readout_jacobian.py --entity celebrities --attributes nationality occupation --gold own \
       --phase all --site mlp_hidden --blocks 23-26 --max_rank 16 --items_limit 6 --probes 1 --limit_pairs 3 \
       --out_dir $S/x18
@@ -313,13 +337,13 @@ smoke() {  # every changed path at tiny size; outputs under $R/smoke (delete fre
       --positions_list seq:before idx:0 idx:63 --layers 0 --n_rows 4 --out_suffix _x25smoke
 }
 
-[ $# -gt 0 ] || { echo "usage: $0 smoke|session1|session2|idefics3|x16..x29 ..."; exit 1; }
+[ $# -gt 0 ] || { echo "usage: $0 smoke|session1|session2|idefics3|x16..x31 ..."; exit 1; }
 for step in "$@"; do
   case $step in
-    session1) x16; x17; x18; x20; x21; x22 ;;
-    session2) x19; x23; x24; x25; x26; x29 ;;
+    session1) x16; x17; x30; x18; x20; x21; x22 ;;
+    session2) x31; x19; x23; x24; x25; x26; x29 ;;
     idefics3) x27; x28 ;;
-    smoke|x16|x17|x18|x19|x20|x21|x22|x23|x24|x25|x26|x27|x28|x29|idefics3_prep) $step ;;
+    smoke|x16|x17|x18|x19|x20|x21|x22|x23|x24|x25|x26|x27|x28|x29|x30|x31|idefics3_prep) $step ;;
     *) echo "unknown step: $step"; exit 1 ;;
   esac
 done

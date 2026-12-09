@@ -55,11 +55,11 @@ VADE's unmodified accuracy-sweep call was also checked: one BOS and 576 image to
 the six must still show as PASSED, not skipped.
 
 
-## 2. Batch 4 (next): X16-X29, the review follow-ups (independent of batch 3)
+## 2. Batch 4 (next): X16-X31, the review follow-ups (independent of batch 3)
 
 The GPU half of PAPER_TODO §10 (R9-R22, from `analysis/paper_review_2026_12_02/REPORT.md`). One launcher,
 `scripts/run_review_gpu.sh`, one function per X-step, every output under `results/review_gpu/`, logs in
-`logs/review_gpu/`. Five steps needed new code, all off by default so earlier runs are unchanged:
+`logs/review_gpu/`. Seven steps needed new code, all off by default so earlier runs are unchanged:
 
 | ID | Experiment | PAPER_TODO | Step | New code |
 |---|---|---|---|---|
@@ -77,9 +77,11 @@ The GPU half of PAPER_TODO §10 (R9-R22, from `analysis/paper_review_2026_12_02/
 | X27 | Idefics3 two-wave windows + k = 10/12/14 | R20 (P0) | `x27` | none |
 | X28 | The shared-circuit chain on Idefics3 | R21 (P0) | `x28` | none |
 | X29 | Nested discovery: window chosen on train; 100-draw null | R22 (P1) | `x29` | none |
+| X30 | Composition off flags, routers ranked by \|delta_dla\| (answer axis) | R10b (P0) | `x30` | `circuit_compose --router_rank delta_dla` |
+| X31 | Cross-modal ROUTER interchange: text question donor into image runs | R15b (P1) | `x31` | `circuit_compose --question_donor text` |
 
-Not here: R19's year DAS (a VADE-side change, never made from this repo), and R15's router half (a
-cross-modal ROUTER interchange needs a question-swap design; `--crossmodal_mlp` covers the MLP half only).
+Not here: R19's year DAS (a VADE-side change, never made from this repo), and R19's DBM at residual L16
+(X26 runs DBM at MLPs 23-26 instead, where the full-swap ceiling is known to be live).
 
 **Steps** (one A100 / RTX Pro 6000; Qwen steps and Idefics3 steps can share the card as two lanes):
 
@@ -87,13 +89,13 @@ cross-modal ROUTER interchange needs a question-swap design; `--crossmodal_mlp` 
 tmux new -s review
 cd /workspace/VADE-evals && export HF_HOME=/workspace/hf_home PYTORCH_ALLOC_CONF=expandable_segments:True
 git pull
-python -m pytest -q -rs tests/test_review_followups.py      # 13 passed, 0 skipped
+python -m pytest -q -rs tests/test_review_followups.py      # 17 passed, 0 skipped
 python -m pytest -q tests/test_tier1_circuit.py tests/test_tier3_route.py tests/test_x2b_entities.py tests/test_crossmodal.py
 DRY=1 bash scripts/run_review_gpu.sh smoke session1 session2 idefics3   # 0 FAILED; validates every command
 bash scripts/run_review_gpu.sh smoke                        # every new code path on the real model, tiny sizes
-GPU=a100 bash scripts/run_review_gpu.sh session1            # lane 1: X16 X17 X18 X20 X21 X22 (P0 first)
+GPU=a100 bash scripts/run_review_gpu.sh session1            # lane 1: X16 X17 X30 X18 X20 X21 X22 (P0 first)
 GPU=a100 bash scripts/run_review_gpu.sh idefics3            # lane 2: X27 X28 (prunes Idefics3 tuples if absent)
-GPU=a100 bash scripts/run_review_gpu.sh session2            # after lane 1: X19 X23 X24 X25 X26 X29
+GPU=a100 bash scripts/run_review_gpu.sh session2            # after lane 1: X31 X19 X23 X24 X25 X26 X29
 ```
 
 Any step reruns alone by name (`GPU=a100 bash scripts/run_review_gpu.sh x20`). Steps that write a JSON per
@@ -104,11 +106,13 @@ tokens` and a FREEZE table with `@other` rows, and writes `freeze_rows.jsonl`; X
 `own nationality/...: N/6 items with a readout` with N >= 2 and writes `own_answers.json`; X20 smoke prints
 `[check] knockout with NO keys vs clean` and `stacked knockout with NO keys` both < 1e-2; the X21/X22 smoke
 prints an example prompt starting `The country is` and a CROSSMODAL install table with `install:mlp23-26<-cross`
-and `install:mlp23-26<-cross:self` rows.
+and `install:mlp23-26<-cross:self` rows; X31 smoke prints `question donor Q: text prompt` and a
+`[check] routers: read-back worst` line < 1e-2.
 
-**Time is not estimated.** Smoke prints each step's minutes. The largest are X29 (two 100-draw nulls,
-~6,500 generations each), X25's per-token `seq:before` (64 specs x 128 rows) and X28 (all phases on a 32-block
-model). If session 2 must be cut, drop X29's null first, then X25's per-token run.
+**Time (rough, A100, from Tier-3 step times; smoke prints the real minutes):** session 1 ~13-15 h
+(X17 and X30 composition are the longest, ~1-1.5 h per run), session 2 ~18-22 h (X19, X26, X29 ~4-5 h each),
+idefics3 ~6-8 h. ~40-45 GPU-hours serial; three lanes gave ~1.5x before, so about a day of wall time. If
+session 2 must be cut, drop X29's null first, then X25's per-token run.
 
 ## 2. Batch 3 (queued): X4, LLaVA-1.5-7B
 
@@ -1166,6 +1170,46 @@ window).
 
 **Report back:** train-selected patch layer and window per attribute vs test's 21-23; for the null, the
 top-10's continuous full match and the 100 random values' distribution (max, 99th percentile, rank of top-10).
+
+### X30. Composition with answer-axis-ranked routers (R10b)
+
+**Question.** X13/X17 rank routers by `delta_resid` (how much a head's write moves), whose sufficiency
+curve dips at k = 8 (brands 39.1 / 15.8 / 32.0, celebrities 49.4 / 23.5 / 68.2 at k = 4 / 8 / 16) --
+heads 5-8 hurt. Ranking the SAME phase-1 records by |delta_dla| (the write projected on the answer axis)
+picks a different set (4 of 8 shared on both entities). Does composition hold with that set at k = 8?
+
+**Run:** `x30` -- `circuit_compose --entity brands|celebrities --movers common10 --router_trace
+results/paper/x2b_attr_trace_<e>.json --router_rank delta_dla --router_k 8 --n_items 32` (same seed and
+items as X13/X17). No new trace: the re-ranking is read off the committed trace JSON.
+
+**Self-checks:** 1. The printed router list differs from X13's (brands X13: 19.21 19.27 20.2 20.17 20.18
+21.0 21.17 22.25). 2. `clean` matches X13 row for row. 3. `compose_random` near 0.
+
+**Outputs:** `results/review_gpu/x30_compose_dla/<entity>_rk8/`.
+
+**Report back:** the router list; `routers` (C.A) and `compose` (B.A) vs X13 (k = 8, delta_resid) and X17.
+
+### X31. Cross-modal router interchange (R15b)
+
+**Question.** X22 tests whether the late MLPs do the same lookup for image and text. The routers carry WHICH
+attribute was asked. Are their values the same in a text run? Install the routers' values from a TEXT run
+(C named, asked A, no image) into an IMAGE run (C shown, asked X): does the answer switch to C.A? And do
+image movers (from B) plus text routers (from C, asked A) still compose to B.A?
+
+**Run:** `x31` -- `circuit_compose --question_donor text --n_items 32 --arms clean movers routers compose
+compose_random` on flags (default movers/routers), brands and celebrities (common10 movers, their own
+router traces, k = 8). Base, E and T stay image runs; only Q is text (left-padded, captured at its own last
+column; tested against the unpadded capture).
+
+**Self-checks:** 1. `[check] ... read-back worst` < 1e-2 and the self-install check < 1e-2 (first batch).
+2. Ref Q (the text donor's own answer) gives C.A on most rows; rows where it does not are ineligible and
+counted. 3. `compose_random` near 0.
+
+**Outputs:** `results/review_gpu/x31_compose_textq/<entity>/`.
+
+**Report back:** `routers` C.A and `compose` B.A, eligible-distinct rows, next to the image-donor numbers
+(flags: `results/circuit_compose/flags`; brands/celebrities: X13); the fraction of rows ineligible because
+the text donor itself answered wrongly.
 
 ## 4. Report
 
