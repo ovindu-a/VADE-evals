@@ -122,10 +122,16 @@ def random_sets(movers, routers, n_heads, seed):
     rng = random.Random(seed + 1)
     used = set(movers) | set(routers)
 
-    def draw(real):
-        pool = [(b, h) for b in sorted({b for b, _ in real}) for h in range(n_heads) if (b, h) not in used]
+    def draw(real, exclude=()):
+        pool = [(b, h) for b in sorted({b for b, _ in real}) for h in range(n_heads)
+                if (b, h) not in used and (b, h) not in exclude]
         return sorted(rng.sample(pool, len(real)))
-    return draw(movers), draw(routers)
+    rnd_movers, rnd_routers = draw(movers), draw(routers)
+    if set(rnd_movers) & set(rnd_routers):
+        # A head in both null sets would get two donors' values, and the read-back check fails.
+        # Redraw only on a collision, so every collision-free draw (all completed runs) is unchanged.
+        rnd_routers = draw(routers, exclude=set(rnd_movers))
+    return rnd_movers, rnd_routers
 
 
 def arm_plan(arm, movers, routers, rnd_movers, rnd_routers, window, complement):

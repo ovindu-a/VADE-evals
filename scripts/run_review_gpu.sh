@@ -298,10 +298,12 @@ x27() {  # R20: Idefics3 two-wave windows; phase 3 at k = 10/12/14 on the two-wa
 x28() {  # R21: the shared-circuit chain on Idefics3 -- handoff curves both modalities, head install,
          # image<->text interchange (movers + late MLPs), late-MLP freeze
   idefics3_prep
-  # First text_entity_contrast run on Idefics3 anywhere: a tiny pass of every phase before the real one.
+  # First text_entity_contrast run on Idefics3 anywhere: a small pass of every phase before the real one.
+  # 16 pairs, not 4: at ~63% image accuracy only ~0.4 pairs per pair are eligible (base AND source
+  # answered correctly), and 4 pairs gave zero image rows, which stops the run before any phase.
   run x28_smoke_idefics3 $PY methods/text_entity_contrast.py --model_id $IM --entity flags --movers $IDF_MOVERS \
       --attributes language --layers 4 16 --phases accuracy curves heads freeze crossmodal \
-      --freeze readout:23-31 --freeze_values base mean other --crossmodal_mlp 23-31 --n_pairs 4 \
+      --freeze readout:23-31 --freeze_values base mean other --crossmodal_mlp 23-31 --n_pairs 16 \
       --out_dir $R/smoke/x28_idefics3
   run x28_chain_idefics3 $PY methods/text_entity_contrast.py --model_id $IM --entity flags --movers $IDF_MOVERS \
       --layers $IDF_LAYERS --phases accuracy curves heads freeze crossmodal \
