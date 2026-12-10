@@ -347,4 +347,7 @@ X15 picks carries nothing.
 8. **Console output.** The launcher prints `done in` only to the console, so each lane's console was teed to
    `/root/lane_console/b5_lane{1,1b,1c,2}.out` (outside the repo, not committed).
 9. **`crossmodal_reps.pt`** (349 MB, X28b; also in the first run) is gitignored (`*.pt`) and not committed.
-10. **Push.** The pod has no GitHub credentials; see the end of this report.
+10. **Push.** `git push -u origin review-gpu-batch5` failed on the pod (`fatal: could not read Username for
+    'https://github.com'`; no GitHub credentials), so the branch must be pushed and the PR opened from elsewhere.
+11. **Not committed** (outside step 8's list): the per-stage subprocess logs `logs/gemma-3-12b-it/`, `logs/pixtral-12b/`
+    and X23's `logs/Qwen2.5-VL-7B-Instruct/flags/ndm/*/..._last_token_mlp_hidden_pruned/ceiling_sweep_last_token_layers21-22-23-24.log`.
