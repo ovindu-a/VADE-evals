@@ -6,8 +6,8 @@
 #   bash scripts/run_review_gpu.sh session1               # P0 Qwen steps: x16 x17 x30 x18 x21 x22 (+ x20)
 #   bash scripts/run_review_gpu.sh session2               # P1/P2 Qwen steps: x31 x19 x23 x24 x25 x26 x29
 #   bash scripts/run_review_gpu.sh idefics3               # x27 x28 (Idefics3-8B-Llama3; prunes first if needed)
-#   bash scripts/run_review_gpu.sh lane1                  # batch 5: x28 (Idefics3 chain, own golds)
-#   bash scripts/run_review_gpu.sh lane2                  # batch 5: x23, then x32 (Pixtral / Gemma-3 gate)
+#   bash scripts/run_review_gpu.sh lane1                  # batch 5: x28 (Idefics3 chain), then x33 on Gemma-3
+#   bash scripts/run_review_gpu.sh lane2                  # batch 5: x23, x32 (Pixtral / Gemma-3 gate), x33 on Pixtral
 #   bash scripts/run_review_gpu.sh x16 x20                # any steps by name
 #
 # DRY=1 bash scripts/run_review_gpu.sh <steps>: validate every command (--dry_run where the script has
@@ -359,7 +359,27 @@ x32() {  # batch 5: the gate for a third language-model family (X15's first two 
           --attributes $ATTRS $(bs "$BS_PIPE") &&
       run "x32_prune_brands_$slug" $PY methods/own_accuracy_prune.py --model_id $m --entities brands \
           --attributes hq_country $(bs "$BS_PIPE"); } || echo "    !! x32: $m FAILED -- see its log; continuing"
+    if [ -z "${DRY:-}" ]; then   # accuracy into the repo, where x15_summary reads it (never overwritten)
+      mkdir -p "results/x15_cross_model_heads/$slug/accuracy"
+      cp -n "$VADE/models/$slug/stats/"*_accuracy.json "$VADE/models/$slug/stats/"*_prune_summary.json \
+         "results/x15_cross_model_heads/$slug/accuracy/" 2>/dev/null || true
+    fi
   done
+}
+
+x33() {  # batch 5: X15's head discovery (image_head_pipeline stages 1-3, block-matched null) on a model
+         # that passed x32. Usage: x33 <model_id> <n_layers> <n_heads>. Skipped (not failed) when x32 left
+         # no pruned flags tuples for it, so the lane goes on. Outputs as PAPER_RUNBOOK X15.
+  local m=$1 L=$2 H=$3 slug; slug=$(basename "$1")
+  if [ -z "${DRY:-}" ] && [ ! -f "$VADE/models/$slug/flags/tuples/language/test.jsonl" ]; then
+    echo "    !! x33: no pruned flags tuples for $slug (x32 failed or not run) -- skipped"; return 0
+  fi
+  run "x33_pipeline_$slug" $PY methods/image_head_pipeline.py --model_id $m --entity flags \
+      --attributes language capital --n_layers $L --n_heads $H --n_rows_ceiling 64 --n_rows 64 --scoring text \
+      --knockout_ks 1 2 3 4 6 8 12 16 24 32 48 64 96 --null_ks 1 2 3 4 6 8 12 16 24 32 48 64 96 --null_draws 3 \
+      --control_k 1 2 4 8 16 --out_root results/x15_cross_model_heads/$slug/pipeline \
+    || echo "    !! x33: $slug pipeline FAILED -- see its log; continuing"
+  run "x33_summary_$slug" $PY methods/x15_summary.py || echo "    !! x33: x15_summary FAILED; continuing"
 }
 
 [ $# -gt 0 ] || { echo "usage: $0 smoke|session1|session2|followup|lane1|lane2|idefics3|x16..x32 ..."; exit 1; }
@@ -369,8 +389,8 @@ for step in "$@"; do
     session2) x31; x19; x23; x24; x25; x26; x29 ;;
     followup) x31; x29; x19; x23 ;;         # batch 5: the session-2 steps that close claims (PAPER_RUNBOOK)
     idefics3) x27; x28 ;;
-    lane1) x28 ;;                           # batch 5 (PAPER_RUNBOOK §Batch 5)
-    lane2) x23; x32 ;;
+    lane1) x28; x33 google/gemma-3-12b-it 48 16 ;;              # batch 5 (PAPER_RUNBOOK §Batch 5)
+    lane2) x23; x32; x33 mistral-community/pixtral-12b 40 32 ;;
     smoke|x16|x17|x18|x19|x20|x21|x22|x23|x24|x25|x26|x27|x28|x29|x30|x31|x32|idefics3_prep) $step ;;
     *) echo "unknown step: $step"; exit 1 ;;
   esac
