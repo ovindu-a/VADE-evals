@@ -1,0 +1,231 @@
+
+=== logging to /root/VADE-evals/logs/gemma-3-12b-it/flags/ndm/language/L1_0.0_T0-0_LR0_MLR0_CLIP1_full_image_mlp_hidden_pruned/ceiling_sweep_full_image__last_token_layers0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-48_text.log ===
+Loading weights:   0%|          | 0/1065 [00:00<?, ?it/s]Loading weights:   0%|          | 1/1065 [00:01<30:51,  1.74s/it]Loading weights:   0%|          | 4/1065 [00:01<06:30,  2.72it/s]Loading weights:   1%|          | 10/1065 [00:01<02:09,  8.12it/s]Loading weights:   2%|1         | 16/1065 [00:02<01:13, 14.21it/s]Loading weights:   2%|1         | 21/1065 [00:02<00:57, 18.19it/s]Loading weights:   3%|2         | 29/1065 [00:02<00:38, 26.69it/s]Loading weights:   3%|3         | 34/1065 [00:02<00:36, 28.59it/s]Loading weights:   4%|3         | 42/1065 [00:02<00:28, 36.10it/s]Loading weights:   4%|4         | 47/1065 [00:02<00:28, 35.25it/s]Loading weights:   5%|5         | 55/1065 [00:02<00:24, 41.71it/s]Loading weights:   6%|5         | 60/1065 [00:03<00:25, 39.21it/s]Loading weights:   6%|6         | 68/1065 [00:03<00:22, 44.62it/s]Loading weights:   7%|6         | 73/1065 [00:03<00:23, 41.44it/s]Loading weights:   8%|7         | 81/1065 [00:03<00:21, 45.40it/s]Loading weights:   8%|8         | 86/1065 [00:03<00:23, 42.05it/s]Loading weights:   9%|8         | 94/1065 [00:03<00:20, 47.17it/s]Loading weights:   9%|9         | 99/1065 [00:03<00:22, 43.21it/s]Loading weights:  10%|9         | 104/1065 [00:04<00:23, 40.06it/s]Loading weights:  10%|#         | 109/1065 [00:04<00:56, 17.03it/s]Loading weights:  11%|#1        | 120/1065 [00:04<00:35, 26.78it/s]Loading weights:  12%|#1        | 125/1065 [00:05<00:33, 28.00it/s]Loading weights:  12%|#2        | 133/1065 [00:05<00:27, 34.37it/s]Loading weights:  13%|#2        | 138/1065 [00:05<00:27, 34.10it/s]Loading weights:  14%|#3        | 146/1065 [00:05<00:22, 40.32it/s]Loading weights:  14%|#4        | 151/1065 [00:05<00:23, 38.76it/s]Loading weights:  15%|#4        | 159/1065 [00:05<00:20, 43.83it/s]Loading weights:  15%|#5        | 164/1065 [00:05<00:22, 40.92it/s]Loading weights:  16%|#6        | 172/1065 [00:06<00:19, 45.82it/s]Loading weights:  17%|#6        | 177/1065 [00:06<00:21, 42.16it/s]Loading weights:  17%|#7        | 185/1065 [00:06<00:18, 47.33it/s]Loading weights:  18%|#7        | 190/1065 [00:06<00:19, 43.81it/s]Loading weights:  19%|#8        | 198/1065 [00:06<00:17, 48.65it/s]Loading weights:  19%|#9        | 203/1065 [00:06<00:19, 43.88it/s]Loading weights:  20%|#9        | 211/1065 [00:06<00:17, 48.19it/s]Loading weights:  20%|##        | 216/1065 [00:07<00:19, 44.00it/s]Loading weights:  21%|##1       | 224/1065 [00:07<00:17, 49.05it/s]Loading weights:  22%|##1       | 229/1065 [00:07<00:18, 44.61it/s]Loading weights:  22%|##2       | 237/1065 [00:07<00:16, 49.25it/s]Loading weights:  23%|##2       | 242/1065 [00:07<00:18, 44.78it/s]Loading weights:  23%|##3       | 250/1065 [00:07<00:17, 46.44it/s]Loading weights:  24%|##3       | 255/1065 [00:08<00:32, 24.78it/s]Loading weights:  24%|##4       | 259/1065 [00:08<00:33, 24.36it/s]Loading weights:  25%|##4       | 263/1065 [00:08<00:30, 26.71it/s]Loading weights:  25%|##5       | 267/1065 [00:08<00:29, 26.92it/s]Loading weights:  26%|##5       | 276/1065 [00:08<00:21, 37.03it/s]Loading weights:  26%|##6       | 281/1065 [00:08<00:21, 36.57it/s]Loading weights:  27%|##7       | 289/1065 [00:09<00:18, 43.01it/s]Loading weights:  28%|##7       | 294/1065 [00:09<00:19, 40.51it/s]Loading weights:  28%|##8       | 302/1065 [00:09<00:16, 46.46it/s]Loading weights:  29%|##8       | 307/1065 [00:09<00:17, 43.12it/s]Loading weights:  30%|##9       | 315/1065 [00:09<00:15, 48.71it/s]Loading weights:  30%|###       | 321/1065 [00:09<00:15, 46.75it/s]Loading weights:  31%|###       | 328/1065 [00:09<00:14, 49.20it/s]Loading weights:  31%|###1      | 334/1065 [00:10<00:15, 47.10it/s]Loading weights:  32%|###2      | 341/1065 [00:10<00:14, 49.21it/s]Loading weights:  32%|###2      | 346/1065 [00:10<00:16, 44.68it/s]Loading weights:  33%|###3      | 354/1065 [00:10<00:14, 49.56it/s]Loading weights:  34%|###3      | 360/1065 [00:10<00:14, 47.03it/s]Loading weights:  34%|###4      | 367/1065 [00:10<00:14, 49.31it/s]Loading weights:  35%|###4      | 372/1065 [00:10<00:15, 44.32it/s]Loading weights:  36%|###5      | 380/1065 [00:11<00:13, 49.10it/s]Loading weights:  36%|###6      | 385/1065 [00:11<00:15, 44.46it/s]Loading weights:  37%|###6      | 393/1065 [00:11<00:13, 49.33it/s]Loading weights:  37%|###7      | 399/1065 [00:11<00:14, 46.85it/s]Loading weights:  38%|###7      | 404/1065 [00:11<00:14, 44.47it/s]Loading weights:  38%|###8      | 409/1065 [00:12<00:36, 18.18it/s]Loading weights:  39%|###9      | 419/1065 [00:12<00:23, 26.95it/s]Loading weights:  40%|###9      | 424/1065 [00:12<00:22, 28.51it/s]Loading weights:  41%|####      | 432/1065 [00:12<00:18, 35.09it/s]Loading weights:  41%|####1     | 437/1065 [00:12<00:17, 35.10it/s]Loading weights:  42%|####1     | 445/1065 [00:12<00:14, 41.48it/s]Loading weights:  42%|####2     | 450/1065 [00:13<00:15, 39.18it/s]Loading weights:  43%|####3     | 458/1065 [00:13<00:13, 44.96it/s]Loading weights:  43%|####3     | 463/1065 [00:13<00:14, 41.78it/s]Loading weights:  44%|####4     | 471/1065 [00:13<00:12, 47.40it/s]Loading weights:  45%|####4     | 477/1065 [00:13<00:12, 45.26it/s]Loading weights:  45%|####5     | 484/1065 [00:13<00:12, 47.61it/s]Loading weights:  46%|####5     | 489/1065 [00:13<00:13, 43.08it/s]Loading weights:  47%|####6     | 497/1065 [00:14<00:11, 48.39it/s]Loading weights:  47%|####7     | 502/1065 [00:14<00:12, 44.10it/s]Loading weights:  48%|####7     | 510/1065 [00:14<00:11, 48.04it/s]Loading weights:  48%|####8     | 515/1065 [00:14<00:12, 44.02it/s]Loading weights:  49%|####9     | 523/1065 [00:14<00:11, 48.61it/s]Loading weights:  50%|####9     | 528/1065 [00:14<00:12, 44.22it/s]Loading weights:  50%|#####     | 536/1065 [00:14<00:10, 49.50it/s]Loading weights:  51%|#####     | 542/1065 [00:15<00:11, 46.72it/s]Loading weights:  52%|#####1    | 549/1065 [00:15<00:10, 49.05it/s]Loading weights:  52%|#####2    | 554/1065 [00:15<00:17, 29.43it/s]Loading weights:  52%|#####2    | 559/1065 [00:15<00:15, 32.36it/s]Loading weights:  53%|#####2    | 564/1065 [00:16<00:22, 21.96it/s]Loading weights:  54%|#####3    | 575/1065 [00:16<00:14, 32.98it/s]Loading weights:  54%|#####4    | 580/1065 [00:16<00:14, 33.34it/s]Loading weights:  55%|#####5    | 588/1065 [00:16<00:12, 39.51it/s]Loading weights:  56%|#####5    | 593/1065 [00:16<00:12, 38.35it/s]Loading weights:  56%|#####6    | 601/1065 [00:16<00:10, 42.80it/s]Loading weights:  57%|#####6    | 606/1065 [00:16<00:11, 40.70it/s]Loading weights:  58%|#####7    | 614/1065 [00:17<00:09, 46.15it/s]Loading weights:  58%|#####8    | 619/1065 [00:17<00:10, 42.84it/s]Loading weights:  61%|######1   | 654/1065 [00:17<00:03, 112.22it/s]Loading weights:  67%|######7   | 718/1065 [00:17<00:01, 240.75it/s]Loading weights:  73%|#######3  | 782/1065 [00:17<00:00, 343.23it/s]Loading weights:  80%|########  | 852/1065 [00:17<00:00, 437.57it/s]Loading weights:  86%|########6 | 919/1065 [00:17<00:00, 501.40it/s]Loading weights:  92%|#########2| 982/1065 [00:17<00:00, 534.60it/s]Loading weights:  98%|#########8| 1048/1065 [00:17<00:00, 568.84it/s]Loading weights: 100%|##########| 1065/1065 [00:17<00:00, 59.25it/s] 
+[ndm/ceiling_sweep] scoring: VADE text match (--text_match)
+[ndm/ceiling_sweep] sampled 64 cause rows (seed=0) spanning 24 distinct base entities of 25 available
+[ndm/ceiling_sweep] entity=flags attribute=language layers=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48] sites=['residual'] positions=['full_image', 'last_token'] cause_rows=64 iso_rows=64
+
+==============================================================================
+=== positions='full_image'
+==============================================================================
+  unhooked baseline on cause rows: matches_source=3.1% matches_base=79.7%  (matches_source here is the 'already correct by accident' floor -- subtract it mentally when reading cause_ceiling)
+/root/.local/workspace/python-packages/lib/python3.14/site-packages/pyvene/models/interventions.py:437: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  mask_sigmoid = torch.sigmoid(self.mask / torch.tensor(self.temperature))
+                residual layer  0: cause_ceiling= 96.9% base_kept=  1.6% other=  1.6% iso_floor=  0.0%
+                residual layer  1: cause_ceiling= 96.9% base_kept=  1.6% other=  1.6% iso_floor=  0.0%
+                residual layer  2: cause_ceiling= 98.4% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer  3: cause_ceiling= 98.4% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer  4: cause_ceiling= 98.4% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer  5: cause_ceiling= 98.4% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer  6: cause_ceiling=100.0% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer  7: cause_ceiling=100.0% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer  8: cause_ceiling=100.0% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer  9: cause_ceiling=100.0% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 10: cause_ceiling=100.0% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 11: cause_ceiling= 98.4% base_kept=  1.6% other=  0.0% iso_floor=  0.0%
+                residual layer 12: cause_ceiling= 98.4% base_kept=  1.6% other=  0.0% iso_floor=  0.0%
+                residual layer 13: cause_ceiling= 98.4% base_kept=  1.6% other=  0.0% iso_floor=  0.0%
+                residual layer 14: cause_ceiling= 96.9% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 15: cause_ceiling= 95.3% base_kept=  1.6% other=  3.1% iso_floor=  0.0%
+                residual layer 16: cause_ceiling= 95.3% base_kept=  1.6% other=  3.1% iso_floor=  0.0%
+                residual layer 17: cause_ceiling= 95.3% base_kept=  1.6% other=  3.1% iso_floor=  0.0%
+                residual layer 18: cause_ceiling= 93.8% base_kept=  1.6% other=  4.7% iso_floor=  0.0%
+                residual layer 19: cause_ceiling= 93.8% base_kept=  1.6% other=  4.7% iso_floor=  0.0%
+                residual layer 20: cause_ceiling= 96.9% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 21: cause_ceiling= 95.3% base_kept=  1.6% other=  3.1% iso_floor=  0.0%
+                residual layer 22: cause_ceiling= 96.9% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 23: cause_ceiling= 96.9% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 24: cause_ceiling= 96.9% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 25: cause_ceiling= 96.9% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 26: cause_ceiling= 96.9% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 27: cause_ceiling= 96.9% base_kept=  3.1% other=  0.0% iso_floor=  0.0%
+                residual layer 28: cause_ceiling= 12.5% base_kept= 78.1% other=  9.4% iso_floor= 76.6%
+                residual layer 29: cause_ceiling= 10.9% base_kept= 81.2% other=  7.8% iso_floor= 89.1%
+                residual layer 30: cause_ceiling=  9.4% base_kept= 81.2% other=  9.4% iso_floor= 90.6%
+                residual layer 31: cause_ceiling=  7.8% base_kept= 81.2% other= 10.9% iso_floor= 90.6%
+                residual layer 32: cause_ceiling=  6.2% base_kept= 85.9% other=  7.8% iso_floor= 90.6%
+                residual layer 33: cause_ceiling=  4.7% base_kept= 87.5% other=  7.8% iso_floor= 95.3%
+                residual layer 34: cause_ceiling=  6.2% base_kept= 85.9% other=  7.8% iso_floor= 98.4%
+                residual layer 35: cause_ceiling=  6.2% base_kept= 85.9% other=  7.8% iso_floor= 98.4%
+                residual layer 36: cause_ceiling=  6.2% base_kept= 85.9% other=  7.8% iso_floor= 98.4%
+                residual layer 37: cause_ceiling=  6.2% base_kept= 84.4% other=  9.4% iso_floor=100.0%
+                residual layer 38: cause_ceiling=  6.2% base_kept= 84.4% other=  9.4% iso_floor=100.0%
+                residual layer 39: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 40: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 41: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 42: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 43: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 44: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 45: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 46: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 47: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 48: cause_ceiling=  3.1% base_kept= 79.7% other= 17.2% iso_floor=100.0%
+
+=== ceiling sweep summary (cause_ceiling = upper bound on `cause` for ANY mask) ===
+                  site  layer   width  cause_ceiling  base_kept    other  iso_floor
+              residual      0    3840         96.9%      1.6%    1.6%      0.0%
+              residual      1    3840         96.9%      1.6%    1.6%      0.0%
+              residual      2    3840         98.4%      3.1%    0.0%      0.0%
+              residual      3    3840         98.4%      3.1%    0.0%      0.0%
+              residual      4    3840         98.4%      3.1%    0.0%      0.0%
+              residual      5    3840         98.4%      3.1%    0.0%      0.0%
+              residual      6    3840        100.0%      3.1%    0.0%      0.0%
+              residual      7    3840        100.0%      3.1%    0.0%      0.0%
+              residual      8    3840        100.0%      3.1%    0.0%      0.0%
+              residual      9    3840        100.0%      3.1%    0.0%      0.0%
+              residual     10    3840        100.0%      3.1%    0.0%      0.0%
+              residual     11    3840         98.4%      1.6%    0.0%      0.0%
+              residual     12    3840         98.4%      1.6%    0.0%      0.0%
+              residual     13    3840         98.4%      1.6%    0.0%      0.0%
+              residual     14    3840         96.9%      3.1%    0.0%      0.0%
+              residual     15    3840         95.3%      1.6%    3.1%      0.0%
+              residual     16    3840         95.3%      1.6%    3.1%      0.0%
+              residual     17    3840         95.3%      1.6%    3.1%      0.0%
+              residual     18    3840         93.8%      1.6%    4.7%      0.0%
+              residual     19    3840         93.8%      1.6%    4.7%      0.0%
+              residual     20    3840         96.9%      3.1%    0.0%      0.0%
+              residual     21    3840         95.3%      1.6%    3.1%      0.0%
+              residual     22    3840         96.9%      3.1%    0.0%      0.0%
+              residual     23    3840         96.9%      3.1%    0.0%      0.0%
+              residual     24    3840         96.9%      3.1%    0.0%      0.0%
+              residual     25    3840         96.9%      3.1%    0.0%      0.0%
+              residual     26    3840         96.9%      3.1%    0.0%      0.0%
+              residual     27    3840         96.9%      3.1%    0.0%      0.0%
+              residual     28    3840         12.5%     78.1%    9.4%     76.6%
+              residual     29    3840         10.9%     81.2%    7.8%     89.1%
+              residual     30    3840          9.4%     81.2%    9.4%     90.6%
+              residual     31    3840          7.8%     81.2%   10.9%     90.6%
+              residual     32    3840          6.2%     85.9%    7.8%     90.6%
+              residual     33    3840          4.7%     87.5%    7.8%     95.3%
+              residual     34    3840          6.2%     85.9%    7.8%     98.4%
+              residual     35    3840          6.2%     85.9%    7.8%     98.4%
+              residual     36    3840          6.2%     85.9%    7.8%     98.4%
+              residual     37    3840          6.2%     84.4%    9.4%    100.0%
+              residual     38    3840          6.2%     84.4%    9.4%    100.0%
+              residual     39    3840          3.1%     81.2%   15.6%    100.0%
+              residual     40    3840          3.1%     81.2%   15.6%    100.0%
+              residual     41    3840          3.1%     81.2%   15.6%    100.0%
+              residual     42    3840          3.1%     81.2%   15.6%    100.0%
+              residual     43    3840          3.1%     81.2%   15.6%    100.0%
+              residual     44    3840          3.1%     81.2%   15.6%    100.0%
+              residual     45    3840          3.1%     81.2%   15.6%    100.0%
+              residual     46    3840          3.1%     81.2%   15.6%    100.0%
+              residual     47    3840          3.1%     81.2%   15.6%    100.0%
+              residual     48    3840          3.1%     79.7%   17.2%    100.0%
+
+Most headroom: residual layer 6 (cause_ceiling=100.0%) -- train there.
+wrote /root/VADE-evals/logs/gemma-3-12b-it/flags/ndm/language/L1_0.0_T0-0_LR0_MLR0_CLIP1_full_image_mlp_hidden_pruned/ceiling_sweep_layers0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-48_text.json
+
+==============================================================================
+=== positions='last_token'
+==============================================================================
+  unhooked baseline on cause rows: matches_source=3.1% matches_base=79.7%  (matches_source here is the 'already correct by accident' floor -- subtract it mentally when reading cause_ceiling)
+                residual layer  0: cause_ceiling=  3.1% base_kept= 79.7% other= 17.2% iso_floor=100.0%
+                residual layer  1: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer  2: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer  3: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer  4: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer  5: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer  6: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer  7: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer  8: cause_ceiling=  3.1% base_kept= 79.7% other= 17.2% iso_floor=100.0%
+                residual layer  9: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 10: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 11: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 12: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 13: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 14: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 15: cause_ceiling=  3.1% base_kept= 79.7% other= 17.2% iso_floor=100.0%
+                residual layer 16: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 17: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 18: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 19: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 20: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor=100.0%
+                residual layer 21: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor=100.0%
+                residual layer 22: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor=100.0%
+                residual layer 23: cause_ceiling=  3.1% base_kept= 84.4% other= 12.5% iso_floor=100.0%
+                residual layer 24: cause_ceiling=  3.1% base_kept= 85.9% other= 10.9% iso_floor=100.0%
+                residual layer 25: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor=100.0%
+                residual layer 26: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor=100.0%
+                residual layer 27: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor=100.0%
+                residual layer 28: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor=100.0%
+                residual layer 29: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor=100.0%
+                residual layer 30: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor= 96.9%
+                residual layer 31: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor= 96.9%
+                residual layer 32: cause_ceiling=  3.1% base_kept= 81.2% other= 15.6% iso_floor= 89.1%
+                residual layer 33: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor= 89.1%
+                residual layer 34: cause_ceiling=  4.7% base_kept= 81.2% other= 14.1% iso_floor= 76.6%
+                residual layer 35: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor= 76.6%
+                residual layer 36: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor= 76.6%
+                residual layer 37: cause_ceiling=  4.7% base_kept= 81.2% other= 14.1% iso_floor= 70.3%
+                residual layer 38: cause_ceiling=  4.7% base_kept= 81.2% other= 14.1% iso_floor= 68.8%
+                residual layer 39: cause_ceiling=  9.4% base_kept= 76.6% other= 14.1% iso_floor= 50.0%
+                residual layer 40: cause_ceiling=  7.8% base_kept= 78.1% other= 14.1% iso_floor= 50.0%
+                residual layer 41: cause_ceiling=  7.8% base_kept= 78.1% other= 14.1% iso_floor= 50.0%
+                residual layer 42: cause_ceiling=  7.8% base_kept= 78.1% other= 14.1% iso_floor= 46.9%
+                residual layer 43: cause_ceiling=  4.7% base_kept= 81.2% other= 14.1% iso_floor= 37.5%
+                residual layer 44: cause_ceiling=  3.1% base_kept= 82.8% other= 14.1% iso_floor= 37.5%
+                residual layer 45: cause_ceiling= 12.5% base_kept= 73.4% other= 14.1% iso_floor= 37.5%
+                residual layer 46: cause_ceiling= 14.1% base_kept= 71.9% other= 14.1% iso_floor= 31.2%
+                residual layer 47: cause_ceiling= 25.0% base_kept= 64.1% other= 10.9% iso_floor= 21.9%
+                residual layer 48: cause_ceiling= 29.7% base_kept= 57.8% other= 12.5% iso_floor= 21.9%
+
+=== ceiling sweep summary (cause_ceiling = upper bound on `cause` for ANY mask) ===
+                  site  layer   width  cause_ceiling  base_kept    other  iso_floor
+              residual      0    3840          3.1%     79.7%   17.2%    100.0%
+              residual      1    3840          3.1%     81.2%   15.6%    100.0%
+              residual      2    3840          3.1%     81.2%   15.6%    100.0%
+              residual      3    3840          3.1%     81.2%   15.6%    100.0%
+              residual      4    3840          3.1%     81.2%   15.6%    100.0%
+              residual      5    3840          3.1%     81.2%   15.6%    100.0%
+              residual      6    3840          3.1%     81.2%   15.6%    100.0%
+              residual      7    3840          3.1%     81.2%   15.6%    100.0%
+              residual      8    3840          3.1%     79.7%   17.2%    100.0%
+              residual      9    3840          3.1%     81.2%   15.6%    100.0%
+              residual     10    3840          3.1%     81.2%   15.6%    100.0%
+              residual     11    3840          3.1%     81.2%   15.6%    100.0%
+              residual     12    3840          3.1%     81.2%   15.6%    100.0%
+              residual     13    3840          3.1%     81.2%   15.6%    100.0%
+              residual     14    3840          3.1%     81.2%   15.6%    100.0%
+              residual     15    3840          3.1%     79.7%   17.2%    100.0%
+              residual     16    3840          3.1%     81.2%   15.6%    100.0%
+              residual     17    3840          3.1%     81.2%   15.6%    100.0%
+              residual     18    3840          3.1%     81.2%   15.6%    100.0%
+              residual     19    3840          3.1%     81.2%   15.6%    100.0%
+              residual     20    3840          3.1%     81.2%   15.6%    100.0%
+              residual     21    3840          3.1%     82.8%   14.1%    100.0%
+              residual     22    3840          3.1%     82.8%   14.1%    100.0%
+              residual     23    3840          3.1%     84.4%   12.5%    100.0%
+              residual     24    3840          3.1%     85.9%   10.9%    100.0%
+              residual     25    3840          3.1%     82.8%   14.1%    100.0%
+              residual     26    3840          3.1%     82.8%   14.1%    100.0%
+              residual     27    3840          3.1%     82.8%   14.1%    100.0%
+              residual     28    3840          3.1%     82.8%   14.1%    100.0%
+              residual     29    3840          3.1%     82.8%   14.1%    100.0%
+              residual     30    3840          3.1%     82.8%   14.1%     96.9%
+              residual     31    3840          3.1%     82.8%   14.1%     96.9%
+              residual     32    3840          3.1%     81.2%   15.6%     89.1%
+              residual     33    3840          3.1%     82.8%   14.1%     89.1%
+              residual     34    3840          4.7%     81.2%   14.1%     76.6%
+              residual     35    3840          3.1%     82.8%   14.1%     76.6%
+              residual     36    3840          3.1%     82.8%   14.1%     76.6%
+              residual     37    3840          4.7%     81.2%   14.1%     70.3%
+              residual     38    3840          4.7%     81.2%   14.1%     68.8%
+              residual     39    3840          9.4%     76.6%   14.1%     50.0%
+              residual     40    3840          7.8%     78.1%   14.1%     50.0%
+              residual     41    3840          7.8%     78.1%   14.1%     50.0%
+              residual     42    3840          7.8%     78.1%   14.1%     46.9%
+              residual     43    3840          4.7%     81.2%   14.1%     37.5%
+              residual     44    3840          3.1%     82.8%   14.1%     37.5%
+              residual     45    3840         12.5%     73.4%   14.1%     37.5%
+              residual     46    3840         14.1%     71.9%   14.1%     31.2%
+              residual     47    3840         25.0%     64.1%   10.9%     21.9%
+              residual     48    3840         29.7%     57.8%   12.5%     21.9%
+
+Most headroom: residual layer 48 (cause_ceiling=29.7%) -- train there.
+wrote /root/VADE-evals/logs/gemma-3-12b-it/flags/ndm/language/L1_0.0_T0-0_LR0_MLR0_CLIP1_last_token_mlp_hidden_pruned/ceiling_sweep_layers0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-48_text.json
+
+=== cross-position summary (best cause_ceiling per spec) ===
+positions                    best site/layer              cause_ceiling  iso_floor
+full_image                   residual/6                         100.0%      0.0%
+last_token                   residual/48                         29.7%     21.9%

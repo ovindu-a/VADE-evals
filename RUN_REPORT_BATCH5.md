@@ -349,5 +349,6 @@ X15 picks carries nothing.
 9. **`crossmodal_reps.pt`** (349 MB, X28b; also in the first run) is gitignored (`*.pt`) and not committed.
 10. **Push.** `git push -u origin review-gpu-batch5` failed on the pod (`fatal: could not read Username for
     'https://github.com'`; no GitHub credentials), so the branch must be pushed and the PR opened from elsewhere.
-11. **Not committed** (outside step 8's list): the per-stage subprocess logs `logs/gemma-3-12b-it/`, `logs/pixtral-12b/`
-    and X23's `logs/Qwen2.5-VL-7B-Instruct/flags/ndm/*/..._last_token_mlp_hidden_pruned/ceiling_sweep_last_token_layers21-22-23-24.log`.
+11. **Per-stage logs** (`logs/gemma-3-12b-it/`, `logs/pixtral-12b/`, and X23's
+    `logs/Qwen2.5-VL-7B-Instruct/flags/ndm/*/..._last_token_mlp_hidden_pruned/ceiling_sweep_last_token_layers21-22-23-24.log`)
+    are committed separately, after the main results commit. Gitignored `*.pt` files are not committed.
