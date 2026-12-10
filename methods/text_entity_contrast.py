@@ -128,11 +128,25 @@ DEFAULT_FREEZE = ["readout:16-22", "readout:23-26", "readout:22-27", "entity:+0-
 
 def for_cond(rows, cond):
     """--condition_golds: a row may carry TEXT-condition golds under r["text"] (prefix /
-    base_tok / src_tok); this returns the rows as seen by `cond`. Rows without one are
-    returned unchanged, so every other run is untouched."""
-    if cond != "text" or not any("text" in r for r in rows):
+    base_tok / src_tok); this returns the rows as seen by `cond`, with the OTHER condition's
+    answer tokens as `src_alt` / `base_alt`. A cross-modal install answers in the DONOR's casing
+    (Idefics3: ' luxembourg' on images, ' Luxembourg' in text), and that still names the value, so
+    readout_metrics counts either as a hit (batch 5's first X28 scored it as `other`). An alt equal
+    to the row's other-role token is left out. Rows without r["text"] are returned unchanged, so
+    every other run is untouched."""
+    if not any("text" in r for r in rows):
         return rows
-    return [{**r, **r["text"]} if "text" in r else r for r in rows]
+
+    def view(r):
+        if "text" not in r:
+            return r
+        own = r["text"] if cond == "text" else r
+        alt = r if cond == "text" else r["text"]
+        g = lambda d, k: d.get(k)  # noqa: E731
+        return {**r, **(r["text"] if cond == "text" else {}),
+                "src_alt": [g(alt, "src_tok")] if g(alt, "src_tok") not in (None, g(own, "base_tok")) else [],
+                "base_alt": [g(alt, "base_tok")] if g(alt, "base_tok") not in (None, g(own, "src_tok")) else []}
+    return [view(r) for r in rows]
 
 
 def chunk_rows(rows, batch_size):

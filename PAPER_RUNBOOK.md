@@ -1149,6 +1149,12 @@ OWN divergence tokens. Rows need equal divergence-prefix length across condition
 at 63% image accuracy. New output dirs `smoke/x28_idefics3_owngolds` and `x28_chain_idefics3_owngolds/flags`; the
 failed smokes stay where they are.
 
+**Rerun `x28b` (2026-12-10).** The first chain (`x28_chain_idefics3_owngolds`) scored cross-modal installs
+in the RECIPIENT's casing, so a donor-cased answer (' Luxembourg' into an image run that answers ' luxembourg')
+read as `other`: MLP 23-31 `cross:self` kept base 100% on calling_code (digits) but 35-42% on capital/language.
+`for_cond` now gives each row the other condition's tokens as `src_alt` / `base_alt`, `readout_metrics` counts
+either as a hit and records `pick`. Output `x28_chain_idefics3_owngolds_v2/flags`; report from it.
+
 **Self-checks:** 1. image and text accuracy printed and comparable to X3's. 1b. `pair rows` > 100 after drops. 2. `install:movers<-cross:self` and
 `install:mlp23-31<-cross:self` keep the base answer.
 

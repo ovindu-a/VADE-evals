@@ -344,6 +344,16 @@ smoke() {  # every changed path at tiny size; outputs under $R/smoke (delete fre
       --positions_list seq:before idx:0 idx:63 --layers 0 --n_rows 4 --out_suffix _x25smoke
 }
 
+x28b() {  # X28 rerun with casing-agnostic cross-modal scoring (readout_metrics src_alt/base_alt, records
+          # carry `pick`). Batch 5's first chain scored a donor-cased answer (' Luxembourg' into an image run
+          # that answers ' luxembourg') as `other`. Same command otherwise; new dir, the first run is kept.
+  idefics3_prep
+  run x28b_chain_idefics3 $PY methods/text_entity_contrast.py --model_id $IM --entity flags --movers $IDF_MOVERS \
+      --own_golds --condition_golds --layers $IDF_LAYERS --phases accuracy curves heads freeze crossmodal \
+      --freeze readout:16-22 readout:23-31 entity:+0-+5 --freeze_values base mean other \
+      --crossmodal_mlp 23-31 --n_pairs 128 $(bs "$BS_TEC") --out_dir $R/x28_chain_idefics3_owngolds_v2/flags
+}
+
 x32() {  # batch 5: the gate for a third language-model family (X15's first two stages, off molab).
          # Per model: verify_sites (are the hooks on the right tensors) and own_accuracy_prune (does it
          # recognise our entities; writes pruned tuples under ../VADE/models/<slug>/, which every later
@@ -392,7 +402,7 @@ for step in "$@"; do
     lane1) x28 ;;                           # batch 5 (PAPER_RUNBOOK §Batch 5)
     gemma) x33 google/gemma-3-12b-it 48 16 ;;   # deferred from batch 5: X33 on Gemma-3 (needs x32's tuples)
     lane2) x23; x32; x33 mistral-community/pixtral-12b 40 32 ;;
-    smoke|x16|x17|x18|x19|x20|x21|x22|x23|x24|x25|x26|x27|x28|x29|x30|x31|x32|idefics3_prep) $step ;;
+    smoke|x16|x17|x18|x19|x20|x21|x22|x23|x24|x25|x26|x27|x28|x28b|x29|x30|x31|x32|idefics3_prep) $step ;;
     *) echo "unknown step: $step"; exit 1 ;;
   esac
 done

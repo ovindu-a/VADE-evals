@@ -380,15 +380,26 @@ def gather_cols(t, positions):
 
 
 def readout_metrics(logits, rows):
-    """logits [B, V] at the divergence column -> per-row dicts (see module docstring)."""
+    """logits [B, V] at the divergence column -> per-row dicts (see module docstring).
+
+    A row may list `src_alt` / `base_alt`: other tokens that also name that value (text_entity_contrast
+    --condition_golds: the other modality's casing, ' Luxembourg' vs ' luxembourg'). A pick counts as a
+    hit on either; `pick` (the argmax token) is then recorded too. Rows without them are scored, and
+    their records written, exactly as before; `ld` always uses src_tok / base_tok."""
     import torch
     src = torch.tensor([r["src_tok"] for r in rows], device=logits.device)
     base = torch.tensor([r["base_tok"] for r in rows], device=logits.device)
     pick = logits.argmax(-1)
     ar = torch.arange(len(rows), device=logits.device)
     ld = (logits[ar, src].float() - logits[ar, base].float()).tolist()
-    return [{"src_hit": bool(p == s), "base_hit": bool(p == b), "ld": d}
-            for p, s, b, d in zip(pick.tolist(), src.tolist(), base.tolist(), ld)]
+    out = []
+    for r, p, s, b, d in zip(rows, pick.tolist(), src.tolist(), base.tolist(), ld):
+        if "src_alt" in r or "base_alt" in r:
+            out.append({"src_hit": p == s or p in r.get("src_alt", ()),
+                        "base_hit": p == b or p in r.get("base_alt", ()), "ld": d, "pick": p})
+        else:
+            out.append({"src_hit": bool(p == s), "base_hit": bool(p == b), "ld": d})
+    return out
 
 
 def wilson(k, n, z=1.96):

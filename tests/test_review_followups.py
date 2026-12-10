@@ -298,7 +298,9 @@ def test_condition_rows_join_keeps_each_conditions_tokens():
     assert rows[0]["text"] == {"prefix": [], "base_tok": 11, "src_tok": 12}
     t = tec.for_cond(rows, "text")[0]
     assert (t["base_tok"], t["src_tok"]) == (11, 12) and t["base"] == "LU"
-    assert tec.for_cond(rows, "image") is rows
+    assert (t["src_alt"], t["base_alt"]) == ([2], [1])
+    i = tec.for_cond(rows, "image")[0]
+    assert (i["base_tok"], i["src_tok"], i["src_alt"], i["base_alt"]) == (1, 2, [12], [11])
     plain = [{"prefix": [], "base_tok": 1, "src_tok": 2}]
     assert tec.for_cond(plain, "text") is plain          # rows without text golds: untouched
 
@@ -308,3 +310,22 @@ def test_build_side_uses_text_condition_prefix():
     rows = [{"base": "X", "source": "Y", "attribute": "capital", "prefix": [5], "text": {"prefix": [6]}}]
     side = tec.build_side(m, "text", None, {"X": {"name": "x"}, "Y": {"name": "y"}}, rows, "base")
     assert side["ids"][0].tolist() == [7, 8, 9, 6]
+
+
+def test_readout_metrics_alt_tokens_count_as_hits():
+    from methods.circuit_common import readout_metrics
+    logits = torch.zeros(3, 20)
+    logits[0, 12] = 5; logits[1, 11] = 5; logits[2, 7] = 5
+    rows = [{"src_tok": 2, "base_tok": 1, "src_alt": [12], "base_alt": [11]}] * 3
+    m = readout_metrics(logits, rows)
+    assert [(x["src_hit"], x["base_hit"], x["pick"]) for x in m] == [(True, False, 12), (False, True, 11),
+                                                                     (False, False, 7)]
+    plain = readout_metrics(logits, [{"src_tok": 12, "base_tok": 1}])
+    assert plain == [{"src_hit": True, "base_hit": False, "ld": 5.0}]     # no alts: unchanged record
+
+
+def test_for_cond_alt_never_crosses_roles():
+    rows = [{"base": "A", "source": "B", "attribute": "x", "prefix": [], "base_tok": 1, "src_tok": 2,
+             "text": {"prefix": [], "base_tok": 2, "src_tok": 3}}]
+    i = tec.for_cond(rows, "image")[0]
+    assert i["base_alt"] == [] and i["src_alt"] == [3]   # text base_tok 2 is image's src_tok: not a base alt
