@@ -1,0 +1,247 @@
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 128002. This may result in unexpected behavior.
+[text_entity_contrast] flags: phases=['accuracy', 'curves', 'heads', 'freeze', 'crossmodal']; 128 pairs x 4 attributes
+  example text prompt: 'For the country named, capital means its capital city; currency means its three-letter currency code; language means one official language; calling means its international calling code, digits only without a plus sign. Give only the requested value. The country is France. Report the capital of this country.'
+  golds: the model's own clean answers, kept where image and text runs agree to the divergence token
+  crossmodal: 84 countries x 4 attributes per condition for the representation part; movers 16.9,16.11,16.18,22.20,24.1,24.3
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<06:52,  1.76it/s]Loading weights:   0%|          | 3/729 [00:01<04:33,  2.65it/s]Loading weights:   1%|          | 6/729 [00:01<02:05,  5.75it/s]Loading weights:   2%|▏         | 11/729 [00:01<01:00, 11.84it/s]Loading weights:   2%|▏         | 15/729 [00:01<00:46, 15.31it/s]Loading weights:   3%|▎         | 20/729 [00:01<00:33, 21.07it/s]Loading weights:   3%|▎         | 24/729 [00:01<00:30, 22.86it/s]Loading weights:   4%|▍         | 29/729 [00:01<00:25, 27.69it/s]Loading weights:   5%|▍         | 33/729 [00:02<00:25, 27.67it/s]Loading weights:   5%|▌         | 38/729 [00:02<00:21, 31.71it/s]Loading weights:   6%|▌         | 42/729 [00:02<00:22, 30.50it/s]Loading weights:   6%|▋         | 47/729 [00:02<00:20, 34.03it/s]Loading weights:   7%|▋         | 51/729 [00:02<00:21, 32.10it/s]Loading weights:   8%|▊         | 56/729 [00:02<00:19, 35.24it/s]Loading weights:   8%|▊         | 60/729 [00:02<00:20, 32.70it/s]Loading weights:   9%|▉         | 65/729 [00:02<00:18, 35.72it/s]Loading weights:   9%|▉         | 69/729 [00:03<00:19, 33.22it/s]Loading weights:  10%|█         | 74/729 [00:03<00:18, 36.16it/s]Loading weights:  11%|█         | 78/729 [00:03<00:19, 33.40it/s]Loading weights:  11%|█▏        | 83/729 [00:03<00:17, 36.29it/s]Loading weights:  12%|█▏        | 87/729 [00:03<00:19, 33.54it/s]Loading weights:  13%|█▎        | 92/729 [00:03<00:17, 36.39it/s]Loading weights:  13%|█▎        | 96/729 [00:03<00:18, 33.63it/s]Loading weights:  14%|█▍        | 101/729 [00:04<00:17, 36.22it/s]Loading weights:  14%|█▍        | 105/729 [00:04<00:18, 33.49it/s]Loading weights:  15%|█▌        | 110/729 [00:04<00:17, 36.27it/s]Loading weights:  16%|█▌        | 114/729 [00:04<00:18, 33.55it/s]Loading weights:  16%|█▋        | 119/729 [00:04<00:17, 35.78it/s]Loading weights:  17%|█▋        | 123/729 [00:04<00:18, 33.60it/s]Loading weights:  18%|█▊        | 128/729 [00:04<00:16, 36.37it/s]Loading weights:  18%|█▊        | 132/729 [00:04<00:17, 33.40it/s]Loading weights:  19%|█▉        | 137/729 [00:05<00:16, 36.23it/s]Loading weights:  19%|█▉        | 141/729 [00:05<00:17, 33.52it/s]Loading weights:  20%|██        | 146/729 [00:05<00:16, 36.27it/s]Loading weights:  21%|██        | 150/729 [00:05<00:17, 33.36it/s]Loading weights:  21%|██▏       | 155/729 [00:05<00:15, 36.25it/s]Loading weights:  22%|██▏       | 159/729 [00:05<00:17, 33.53it/s]Loading weights:  22%|██▏       | 164/729 [00:05<00:15, 36.38it/s]Loading weights:  23%|██▎       | 168/729 [00:05<00:16, 33.37it/s]Loading weights:  24%|██▎       | 173/729 [00:06<00:15, 36.19it/s]Loading weights:  24%|██▍       | 177/729 [00:06<00:16, 33.43it/s]Loading weights:  25%|██▍       | 182/729 [00:06<00:15, 36.15it/s]Loading weights:  26%|██▌       | 186/729 [00:06<00:16, 33.38it/s]Loading weights:  26%|██▌       | 191/729 [00:06<00:14, 36.21it/s]Loading weights:  27%|██▋       | 195/729 [00:06<00:16, 33.36it/s]Loading weights:  27%|██▋       | 200/729 [00:06<00:14, 36.07it/s]Loading weights:  28%|██▊       | 204/729 [00:07<00:15, 33.38it/s]Loading weights:  29%|██▊       | 209/729 [00:07<00:14, 36.23it/s]Loading weights:  29%|██▉       | 213/729 [00:07<00:15, 33.51it/s]Loading weights:  30%|██▉       | 218/729 [00:07<00:14, 36.27it/s]Loading weights:  30%|███       | 222/729 [00:07<00:15, 33.36it/s]Loading weights:  31%|███       | 226/729 [00:07<00:15, 33.51it/s]Loading weights:  32%|███▏      | 230/729 [00:07<00:14, 35.02it/s]Loading weights:  32%|███▏      | 234/729 [00:07<00:16, 30.72it/s]Loading weights:  33%|███▎      | 239/729 [00:08<00:14, 34.07it/s]Loading weights:  33%|███▎      | 243/729 [00:08<00:15, 31.67it/s]Loading weights:  34%|███▍      | 248/729 [00:08<00:13, 34.70it/s]Loading weights:  35%|███▍      | 252/729 [00:08<00:14, 32.21it/s]Loading weights:  35%|███▌      | 257/729 [00:08<00:13, 35.08it/s]Loading weights:  36%|███▌      | 261/729 [00:08<00:14, 32.70it/s]Loading weights:  36%|███▋      | 266/729 [00:08<00:13, 35.60it/s]Loading weights:  37%|███▋      | 270/729 [00:08<00:14, 32.70it/s]Loading weights:  38%|███▊      | 275/729 [00:09<00:12, 35.52it/s]Loading weights:  38%|███▊      | 279/729 [00:09<00:13, 32.90it/s]Loading weights:  39%|███▉      | 284/729 [00:09<00:12, 35.46it/s]Loading weights:  40%|███▉      | 288/729 [00:09<00:13, 32.92it/s]Loading weights:  46%|████▌     | 333/729 [00:09<00:03, 130.65it/s]Loading weights:  55%|█████▍    | 399/729 [00:09<00:01, 261.00it/s]Loading weights:  64%|██████▍   | 468/729 [00:09<00:00, 373.52it/s]Loading weights:  73%|███████▎  | 533/729 [00:09<00:00, 448.35it/s]Loading weights:  82%|████████▏ | 600/729 [00:10<00:00, 509.66it/s]Loading weights:  92%|█████████▏| 668/729 [00:10<00:00, 557.10it/s]Loading weights: 100%|██████████| 729/729 [00:10<00:00, 71.39it/s] 
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  accuracy[image] done
+  accuracy[text] done
+
+clean accuracy (VADE matcher)
+  attribute        image    text     gap
+  capital         73.8%  100.0%  +26.2%
+  currency        72.6%   92.9%  +20.2%
+  language        63.1%   88.1%  +25.0%
+  calling_code    66.7%   98.8%  +32.1%
+  227 pair rows (dropped: {'no_label': 0, 'same_label': 8, 'model_wrong': 267, 'no_divergence': 0, 'modality_mismatch': 10})
+  curves 1/5
+  curves 2/5
+  curves 3/5
+  curves 4/5
+  curves 5/5
+
+   L     image:entity   image:readout     text:entity    text:readout
+   0          100.0%            0.0%           93.8%            0.0% 
+   1           99.1%            0.0%           97.4%            0.0% 
+   2           98.7%            0.0%           99.6%            0.0% 
+   3           97.8%            0.0%           99.6%            0.0% 
+   4           96.5%            0.0%           99.6%            0.0% 
+   5           95.6%            0.0%           99.6%            0.0% 
+   6           96.5%            0.0%           99.6%            0.0% 
+   7           96.0%            0.0%           99.6%            0.0% 
+   8           95.2%            0.0%           99.6%            0.0% 
+   9           95.6%            0.0%           99.6%            0.0% 
+  10           94.7%            0.0%           99.6%            0.0% 
+  11           94.3%            0.0%           99.6%            0.0% 
+  12           95.2%            0.0%           99.6%            0.0% 
+  13           93.8%            0.0%           99.6%            0.0% 
+  14           91.6%            0.0%           99.6%            0.0% 
+  15           93.8%            0.0%           96.9%            0.0% 
+  16           94.3%            0.0%           96.9%            0.0% 
+  17           47.1%           13.7%           60.4%           11.9% 
+  18           27.3%           25.1%           15.4%           28.2% 
+  19           23.8%           30.0%           10.6%           30.8% 
+  20            6.6%           44.1%            5.7%           44.9% 
+  21            6.6%           44.9%            5.3%           47.1% 
+  22            7.0%           47.6%            5.3%           48.9% 
+  23            6.2%           52.0%            4.0%           52.4% 
+  24            6.2%           52.4%            3.5%           57.3% 
+  25            0.0%           87.2%            0.0%           98.2% 
+  26            0.0%           88.1%            0.0%           97.8% 
+  27            0.0%           91.2%            0.0%           98.7% 
+  28            0.0%           91.6%            0.0%           98.7% 
+  29            0.0%           90.7%            0.0%           99.1% 
+  30            0.0%           93.0%            0.0%           98.7% 
+  31            0.0%           97.4%            0.0%          100.0% 
+
+  entity patch layer L_e: {'image': 16, 'text': 16}
+  heads/rank 1/5
+  heads/rank 2/5
+  heads/rank 3/5
+  heads/rank 4/5
+  heads/rank 5/5
+
+HEADS [image] L_e=16, n=227 eligible
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                          227     0.0%         0%-2% 100.0%   0.0%   -16.35    0.00
+  source_clean                                   227   100.0%      98%-100%   0.0%   0.0%    16.69    1.00
+  entity_patch                                   227    94.3%       90%-97%   0.0%   5.7%    15.67    0.97
+  install:top5                                   227     3.5%         2%-7%  85.0%  11.5%   -10.15    0.19
+  install:top10                                  227     1.8%         1%-4%  89.9%   8.4%   -12.25    0.12
+  install:top20                                  227    23.8%       19%-30%  55.9%  20.3%    -2.63    0.42
+  install:image_movers                           227    12.3%        9%-17%  73.6%  14.1%    -6.52    0.30
+  install:text_top10                             227    12.8%        9%-18%  70.0%  17.2%    -6.19    0.31
+  install:random10                               227     0.0%         0%-2%  98.7%   1.3%   -16.33    0.00
+  top-20: 30.24, 30.25, 24.3, 31.1, 29.11, 31.2, 31.14, 31.5, 29.10, 30.27, 16.9, 30.26, 31.7, 31.0, 29.25, 26.3, 28.18, 24.1, 30.0, 28.29
+  image movers in this top-10: [(24, 3)]
+
+HEADS [text] L_e=16, n=227 eligible
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                          227     0.0%         0%-2% 100.0%   0.0%   -16.13    0.00
+  source_clean                                   227   100.0%      98%-100%   0.0%   0.0%    16.31    1.00
+  entity_patch                                   227    96.9%       94%-98%   0.9%   2.2%    14.98    0.96
+  install:top5                                   227     0.4%         0%-2%  95.2%   4.4%   -11.93    0.13
+  install:top10                                  227     6.2%        4%-10%  84.1%   9.7%    -7.78    0.26
+  install:top20                                  227    77.5%       72%-82%  12.8%   9.7%     4.63    0.64
+  install:image_movers                           227     3.1%         2%-6%  86.8%  10.1%    -8.18    0.25
+  install:image_top10                            227     0.0%         0%-2%  96.9%   3.1%   -12.96    0.10
+  install:random10                               227     0.0%         0%-2%  99.1%   0.9%   -15.80    0.01
+  top-20: 30.25, 30.24, 24.3, 29.11, 30.27, 30.26, 31.1, 16.9, 31.14, 31.2, 29.10, 29.25, 31.3, 31.7, 31.0, 28.18, 29.8, 26.3, 31.5, 17.23
+  image movers in this top-10: [(16, 9), (24, 3)]
+
+  image top-10 ∩ text top-10: [(24, 3), (29, 11), (30, 24), (30, 25), (30, 27), (31, 1), (31, 2), (31, 14)] (8/10)
+  freeze 1/5
+  freeze 2/5
+  freeze 3/5
+  freeze 4/5
+  freeze 5/5
+
+FREEZE [image] entity patch at L_e=16
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                          227     0.0%         0%-2% 100.0%   0.0%   -16.35    0.00
+  source_clean                                   227   100.0%      98%-100%   0.0%   0.0%    16.69    1.00
+  entity_patch                                   227    94.3%       90%-97%   0.0%   5.7%    15.67    0.97
+  freeze:readout:16-22@base                      227    57.7%       51%-64%  16.3%  26.0%     6.12    0.68
+  freeze:readout:16-22@mean                      227    77.1%       71%-82%   0.4%  22.5%    12.82    0.88
+  freeze:readout:16-22@other                     227    59.0%       53%-65%   0.0%  41.0%    10.69    0.82
+  freeze:readout:23-31@base                      227     4.0%         2%-7%  75.8%  20.3%    -8.20    0.25
+  freeze:readout:23-31@mean                      227    41.0%       35%-47%   0.4%  58.6%     5.44    0.66
+  freeze:readout:23-31@other                     227     7.0%        4%-11%   0.4%  92.5%     3.33    0.60
+  freeze:entity:16-21@base                       227    90.3%       86%-94%   0.0%   9.7%    13.57    0.91
+  freeze:entity:16-21@mean                       227    89.9%       85%-93%   0.0%  10.1%    15.27    0.96
+  freeze:entity:16-21@other                      227    85.0%       80%-89%   0.0%  15.0%    14.75    0.94
+
+FREEZE [text] entity patch at L_e=16
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                          227     0.0%         0%-2% 100.0%   0.0%   -16.13    0.00
+  source_clean                                   227   100.0%      98%-100%   0.0%   0.0%    16.31    1.00
+  entity_patch                                   227    96.9%       94%-98%   0.9%   2.2%    14.98    0.96
+  freeze:readout:16-22@base                      227    70.5%       64%-76%  21.6%   7.9%     4.06    0.62
+  freeze:readout:16-22@mean                      227    81.9%       76%-86%   1.3%  16.7%    11.85    0.86
+  freeze:readout:16-22@other                     227    71.8%       66%-77%   0.9%  27.3%    10.18    0.81
+  freeze:readout:23-31@base                      227     9.7%        6%-14%  65.6%  24.7%    -5.05    0.34
+  freeze:readout:23-31@mean                      227    34.4%       28%-41%   1.8%  63.9%     6.85    0.71
+  freeze:readout:23-31@other                     227     8.4%        5%-13%   2.2%  89.4%     5.07    0.65
+  freeze:entity:16-21@base                       227    93.0%       89%-96%   2.6%   4.4%    11.90    0.86
+  freeze:entity:16-21@mean                       227    95.6%       92%-98%   1.8%   2.6%    14.49    0.94
+  freeze:entity:16-21@other                      227    92.5%       88%-95%   3.1%   4.4%    14.09    0.93
+  wrote results/review_gpu/x28_chain_idefics3_owngolds_v2/flags/freeze_rows.jsonl (5448 records)
+  crossmodal/capture 1
+  crossmodal/capture 2
+  crossmodal/capture 3
+  crossmodal/capture 4
+  crossmodal/capture 5
+  crossmodal/capture 6
+  crossmodal/capture 7
+  crossmodal/capture 8
+
+CROSSMODAL representation: n=336 rows, chance top-1 1.2%
+  site                    top1 ctr  top1 ridge i>t  same-diff cos
+  resid@0                    0.0%            0.0%          0.000
+  resid@1                    2.4%            9.5%          0.047
+  resid@2                    4.5%            9.5%          0.045
+  resid@3                    6.2%           18.5%          0.076
+  resid@4                   44.0%           27.1%          0.224
+  resid@5                   31.8%           26.5%          0.166
+  resid@6                   19.9%           19.9%          0.127
+  resid@7                   17.9%           18.2%          0.103
+  resid@8                   13.4%           13.7%          0.076
+  resid@9                   11.3%           12.5%          0.064
+  resid@10                   8.6%           13.1%          0.053
+  resid@11                   6.5%            9.5%          0.051
+  resid@12                   3.9%            6.8%          0.044
+  resid@13                   2.7%            7.4%          0.037
+  resid@14                   5.7%            9.5%          0.058
+  resid@15                  59.2%           45.2%          0.307
+  resid@16                  62.2%           39.3%          0.316
+  resid@17                  81.8%           68.8%          0.600
+  resid@18                  84.2%           68.2%          0.674
+  resid@19                  84.8%           65.8%          0.679
+  resid@20                  85.4%           68.5%          0.732
+  resid@21                  82.7%           67.3%          0.752
+  resid@22                  83.3%           67.0%          0.755
+  resid@23                  86.6%           68.2%          0.761
+  resid@24                  85.7%           67.0%          0.760
+  resid@25                  87.2%           71.7%          0.784
+  resid@26                  86.6%           69.9%          0.783
+  resid@27                  86.3%           70.5%          0.774
+  resid@28                  86.3%           70.8%          0.761
+  resid@29                  86.0%           70.5%          0.748
+  resid@30                  86.6%           71.4%          0.729
+  resid@31                  86.0%           72.6%          0.708
+  entity@0                  38.1%           14.3%          0.033
+  entity@1                  48.8%           20.2%          0.050
+  entity@2                  54.8%           16.7%          0.058
+  entity@3                  65.5%           20.2%          0.093
+  entity@4                  63.1%           25.0%          0.110
+  entity@5                  64.3%           29.8%          0.136
+  entity@6                  71.4%           29.8%          0.161
+  entity@7                  72.6%           33.3%          0.178
+  entity@8                  72.6%           34.5%          0.195
+  entity@9                  72.6%           32.1%          0.179
+  entity@10                 69.0%           31.0%          0.174
+  entity@11                 72.6%           32.1%          0.184
+  entity@12                 73.8%           28.6%          0.183
+  entity@13                 72.6%           28.6%          0.194
+  entity@14                 76.2%           28.6%          0.199
+  entity@15                 73.8%           31.0%          0.204
+  entity@16                 71.4%           28.6%          0.208
+  entity@17                 83.3%           39.3%          0.319
+  entity@18                 82.1%           39.3%          0.324
+  entity@19                 82.1%           38.1%          0.331
+  entity@20                 82.1%           41.7%          0.382
+  entity@21                 86.9%           40.5%          0.406
+  entity@22                 88.1%           33.3%          0.406
+  entity@23                 86.9%           31.0%          0.424
+  entity@24                 85.7%           32.1%          0.426
+  entity@25                 85.7%           34.5%          0.437
+  entity@26                 85.7%           36.9%          0.421
+  entity@27                 85.7%           35.7%          0.393
+  entity@28                 85.7%           36.9%          0.369
+  entity@29                 86.9%           33.3%          0.343
+  entity@30                 86.9%           27.4%          0.309
+  entity@31                 86.9%           21.4%          0.262
+  movers (concat z)         87.8%           75.0%          0.735
+  movers (joint write)      86.0%           75.6%          0.783
+  head 16.9                 80.1%           64.3%          0.715
+  head 16.11                75.6%           47.9%          0.600
+  head 16.18                64.3%           50.9%          0.717
+  head 22.20                73.8%           17.0%          0.525
+  head 24.1                 83.9%           65.5%          0.800
+  head 24.3                 85.4%           70.5%          0.835
+  crossmodal/install 1/5
+  crossmodal/install 2/5
+  crossmodal/install 3/5
+  crossmodal/install 4/5
+  crossmodal/install 5/5
+
+CROSSMODAL install into the image condition (donor = cross/same condition), n=227 eligible
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                          227     0.0%         0%-2% 100.0%   0.0%   -16.35    0.00
+  source_clean                                   227   100.0%      98%-100%   0.0%   0.0%    16.69    1.00
+  install:movers<-same                           227    12.3%        9%-17%  72.2%  15.4%    -6.34    0.30
+  install:random10<-same                         227     0.0%         0%-2%  98.7%   1.3%   -16.36   -0.00
+  install:movers<-cross                          227    12.3%        9%-17%  72.7%  15.0%    -6.44    0.30
+  install:random10<-cross                        227     0.0%         0%-2%  99.6%   0.4%   -16.35    0.00
+  install:movers<-cross:normmatch                227    21.6%       17%-27%  61.2%  17.2%    -4.26    0.37
+  install:movers<-cross:self                     227     0.0%         0%-2%  97.8%   2.2%   -17.05   -0.02
+  install:mlp23-31<-same                         227    78.9%       73%-84%   4.4%  16.7%     8.31    0.75
+  install:mlp23-31<-cross                        227    73.1%       67%-78%   2.6%  24.2%     6.91    0.70
+  install:mlp23-31<-cross:self                   227     0.0%         0%-2%  94.7%   5.3%   -14.28    0.06
+
+CROSSMODAL install into the text condition (donor = cross/same condition), n=227 eligible
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                          227     0.0%         0%-2% 100.0%   0.0%   -16.13    0.00
+  source_clean                                   227   100.0%      98%-100%   0.0%   0.0%    16.31    1.00
+  install:movers<-cross                          227     5.3%         3%-9%  84.1%  10.6%    -7.48    0.27
+  install:random10<-cross                        227     0.0%         0%-2% 100.0%   0.0%   -16.13    0.00
+  install:movers<-cross:normmatch                227     4.4%         2%-8%  83.3%  12.3%    -8.96    0.22
+  install:movers<-cross:self                     227     0.0%         0%-2%  98.7%   1.3%   -15.96    0.01
+  install:movers<-same                           227     4.8%         3%-8%  85.0%  10.1%    -7.75    0.26
+  install:random10<-same                         227     0.0%         0%-2% 100.0%   0.0%   -16.12    0.00
+  install:mlp23-31<-cross                        227    73.1%       67%-78%  10.1%  16.7%     4.29    0.63
+  install:mlp23-31<-cross:self                   227     0.0%         0%-2%  99.1%   0.9%   -17.01   -0.03
+  install:mlp23-31<-same                         227    63.9%       57%-70%  10.6%  25.6%     4.61    0.64
+
+wrote results/review_gpu/x28_chain_idefics3_owngolds_v2/flags/summary.json
