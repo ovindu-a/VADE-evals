@@ -1243,8 +1243,8 @@ flags accuracy, preferring Pixtral (causal image attention, like Qwen) when with
 
 **Run:** `x33 <model> <n_layers> <n_heads>` -- X15's `image_head_pipeline` command (flags language + capital,
 n = 64, text scoring, block-matched null) on a model that passed X32, then `x15_summary.py`. Skipped when X32 left
-no pruned flags tuples for the model. Pixtral (40 x 32) runs at the end of lane 2; Gemma-3 (48 x 16) at the end of
-lane 1, after X28 (by then lane 2's X32 has written Gemma's tuples; if not, it is skipped and can be rerun alone).
+no pruned flags tuples for the model. Pixtral (40 x 32) runs at the end of lane 2. Gemma-3 (48 x 16) is deferred to a later batch
+(`gemma` step; ~3-4 h, needs X32's Gemma tuples); batch 5 runs only its X32 gate.
 
 **Self-checks:** X15's 3-5 (stage-1 scoring guard, phase 1c read-back, phase 3 k=0 = unhooked).
 
@@ -1255,7 +1255,7 @@ at k90, the top-8 heads; every warning. Compare with Qwen (21-23 of 28, k90 ~10)
 
 ### Batch 5 (2026-12-10): two lanes on one A100 80 GB
 
-`GPU=a100`; lane 1 = `lane1` (X28 with own golds on Idefics3, then X33 on Gemma-3); lane 2 = `lane2` (X23 on Qwen,
+`GPU=a100`; lane 1 = `lane1` (X28 with own golds on Idefics3); lane 2 = `lane2` (X23 on Qwen,
 X32, then X33 on Pixtral). X29,
 X19, X31 and X24-X26 are deferred: the held-out mover selection already answers most of X29, and the others are
 not needed for the claims as worded.

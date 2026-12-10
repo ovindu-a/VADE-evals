@@ -6,7 +6,7 @@
 #   bash scripts/run_review_gpu.sh session1               # P0 Qwen steps: x16 x17 x30 x18 x21 x22 (+ x20)
 #   bash scripts/run_review_gpu.sh session2               # P1/P2 Qwen steps: x31 x19 x23 x24 x25 x26 x29
 #   bash scripts/run_review_gpu.sh idefics3               # x27 x28 (Idefics3-8B-Llama3; prunes first if needed)
-#   bash scripts/run_review_gpu.sh lane1                  # batch 5: x28 (Idefics3 chain), then x33 on Gemma-3
+#   bash scripts/run_review_gpu.sh lane1                  # batch 5: x28 (Idefics3 chain)
 #   bash scripts/run_review_gpu.sh lane2                  # batch 5: x23, x32 (Pixtral / Gemma-3 gate), x33 on Pixtral
 #   bash scripts/run_review_gpu.sh x16 x20                # any steps by name
 #
@@ -382,14 +382,15 @@ x33() {  # batch 5: X15's head discovery (image_head_pipeline stages 1-3, block-
   run "x33_summary_$slug" $PY methods/x15_summary.py || echo "    !! x33: x15_summary FAILED; continuing"
 }
 
-[ $# -gt 0 ] || { echo "usage: $0 smoke|session1|session2|followup|lane1|lane2|idefics3|x16..x32 ..."; exit 1; }
+[ $# -gt 0 ] || { echo "usage: $0 smoke|session1|session2|followup|lane1|lane2|gemma|idefics3|x16..x32 ..."; exit 1; }
 for step in "$@"; do
   case $step in
     session1) x16; x17; x30; x18; x20; x21; x22 ;;
     session2) x31; x19; x23; x24; x25; x26; x29 ;;
     followup) x31; x29; x19; x23 ;;         # batch 5: the session-2 steps that close claims (PAPER_RUNBOOK)
     idefics3) x27; x28 ;;
-    lane1) x28; x33 google/gemma-3-12b-it 48 16 ;;              # batch 5 (PAPER_RUNBOOK §Batch 5)
+    lane1) x28 ;;                           # batch 5 (PAPER_RUNBOOK §Batch 5)
+    gemma) x33 google/gemma-3-12b-it 48 16 ;;   # deferred from batch 5: X33 on Gemma-3 (needs x32's tuples)
     lane2) x23; x32; x33 mistral-community/pixtral-12b 40 32 ;;
     smoke|x16|x17|x18|x19|x20|x21|x22|x23|x24|x25|x26|x27|x28|x29|x30|x31|x32|idefics3_prep) $step ;;
     *) echo "unknown step: $step"; exit 1 ;;
