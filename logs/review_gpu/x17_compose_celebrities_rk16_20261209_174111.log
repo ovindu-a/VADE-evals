@@ -1,0 +1,31 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[circuit_compose] celebrities: 384 rows (32 items x 12 attribute pairs)
+  movers  (10): 21.1, 21.5, 22.13, 22.15, 22.17, 22.19, 23.3, 23.4, 23.6, 23.17
+  routers (16): 18.21, 19.20, 19.21, 19.23, 19.27, 20.2, 20.17, 20.18, 21.0, 21.17, 21.19, 21.25, 22.8, 22.24, 22.25, 22.27
+  random movers / routers: 21.10, 21.11, 21.22, 22.2, 22.6, 22.9, 22.10, 22.11, 22.26, 23.9 / 18.1, 18.2, 18.3, 18.13, 19.0, 19.2, 19.13, 19.24, 20.4, 20.19, 20.21, 20.27, 21.12, 21.16, 21.24, 22.14
+  window: blocks 18-23 (168 heads), complement 142
+  ~96 forwards + 4 generate calls per batch of 64
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:01<19:45,  1.63s/it]Loading weights:   1%|          | 5/729 [00:01<03:21,  3.59it/s]Loading weights:   1%|▏         | 10/729 [00:01<01:28,  8.12it/s]Loading weights:   2%|▏         | 16/729 [00:02<00:49, 14.36it/s]Loading weights:   3%|▎         | 20/729 [00:02<00:43, 16.45it/s]Loading weights:   4%|▍         | 28/729 [00:02<00:27, 25.60it/s]Loading weights:   5%|▍         | 33/729 [00:02<00:26, 26.62it/s]Loading weights:   5%|▌         | 40/729 [00:02<00:20, 33.60it/s]Loading weights:   6%|▌         | 45/729 [00:02<00:21, 32.20it/s]Loading weights:   7%|▋         | 52/729 [00:02<00:17, 38.49it/s]Loading weights:   8%|▊         | 57/729 [00:03<00:18, 35.55it/s]Loading weights:   9%|▉         | 64/729 [00:03<00:16, 41.36it/s]Loading weights:   9%|▉         | 69/729 [00:03<00:17, 37.41it/s]Loading weights:  10%|█         | 76/729 [00:03<00:15, 42.68it/s]Loading weights:  11%|█         | 81/729 [00:03<00:16, 38.20it/s]Loading weights:  12%|█▏        | 88/729 [00:03<00:14, 43.53it/s]Loading weights:  13%|█▎        | 93/729 [00:03<00:16, 38.82it/s]Loading weights:  14%|█▎        | 100/729 [00:04<00:14, 43.89it/s]Loading weights:  14%|█▍        | 105/729 [00:04<00:15, 39.02it/s]Loading weights:  15%|█▌        | 112/729 [00:04<00:13, 44.29it/s]Loading weights:  16%|█▌        | 117/729 [00:04<00:15, 39.44it/s]Loading weights:  17%|█▋        | 124/729 [00:04<00:13, 44.38it/s]Loading weights:  18%|█▊        | 129/729 [00:04<00:15, 38.91it/s]Loading weights:  19%|█▊        | 136/729 [00:04<00:13, 43.66it/s]Loading weights:  19%|█▉        | 141/729 [00:05<00:15, 38.45it/s]Loading weights:  20%|██        | 148/729 [00:05<00:15, 36.65it/s]Loading weights:  21%|██        | 153/729 [00:05<00:14, 38.97it/s]Loading weights:  22%|██▏       | 160/729 [00:05<00:12, 45.54it/s]Loading weights:  23%|██▎       | 165/729 [00:05<00:14, 39.97it/s]Loading weights:  24%|██▎       | 172/729 [00:05<00:12, 44.82it/s]Loading weights:  24%|██▍       | 177/729 [00:05<00:14, 39.36it/s]Loading weights:  25%|██▌       | 184/729 [00:06<00:14, 37.24it/s]Loading weights:  26%|██▌       | 190/729 [00:06<00:13, 41.43it/s]Loading weights:  27%|██▋       | 196/729 [00:06<00:11, 45.14it/s]Loading weights:  28%|██▊       | 201/729 [00:06<00:13, 38.93it/s]Loading weights:  29%|██▊       | 208/729 [00:06<00:11, 43.92it/s]Loading weights:  29%|██▉       | 213/729 [00:06<00:13, 38.77it/s]Loading weights:  30%|███       | 220/729 [00:06<00:11, 43.76it/s]Loading weights:  31%|███       | 225/729 [00:07<00:13, 38.44it/s]Loading weights:  32%|███▏      | 232/729 [00:07<00:11, 43.58it/s]Loading weights:  33%|███▎      | 237/729 [00:07<00:12, 38.85it/s]Loading weights:  33%|███▎      | 243/729 [00:07<00:15, 30.62it/s]Loading weights:  35%|███▌      | 256/729 [00:07<00:10, 46.91it/s]Loading weights:  36%|███▌      | 262/729 [00:08<00:11, 40.75it/s]Loading weights:  37%|███▋      | 269/729 [00:08<00:11, 40.44it/s]Loading weights:  38%|███▊      | 276/729 [00:08<00:10, 44.84it/s]Loading weights:  39%|███▊      | 282/729 [00:08<00:12, 36.37it/s]Loading weights:  40%|████      | 292/729 [00:08<00:09, 46.48it/s]Loading weights:  41%|████      | 298/729 [00:08<00:10, 41.82it/s]Loading weights:  42%|████▏     | 304/729 [00:09<00:11, 38.60it/s]Loading weights:  43%|████▎     | 310/729 [00:09<00:09, 42.44it/s]Loading weights:  43%|████▎     | 316/729 [00:09<00:09, 45.68it/s]Loading weights:  44%|████▍     | 322/729 [00:09<00:09, 40.77it/s]Loading weights:  45%|████▍     | 328/729 [00:09<00:08, 44.83it/s]Loading weights:  46%|████▌     | 333/729 [00:09<00:09, 39.65it/s]Loading weights:  51%|█████     | 371/729 [00:09<00:03, 115.58it/s]Loading weights:  58%|█████▊    | 421/729 [00:09<00:01, 206.17it/s]Loading weights:  64%|██████▍   | 469/729 [00:10<00:00, 274.99it/s]Loading weights:  71%|███████   | 517/729 [00:10<00:00, 328.69it/s]Loading weights:  78%|███████▊  | 565/729 [00:10<00:00, 370.01it/s]Loading weights:  84%|████████▍ | 613/729 [00:10<00:00, 400.61it/s]Loading weights:  91%|█████████ | 660/729 [00:10<00:00, 419.66it/s]Loading weights:  97%|█████████▋| 709/729 [00:10<00:00, 437.26it/s]Loading weights: 100%|██████████| 729/729 [00:10<00:00, 68.46it/s] 
+    [check] movers: read-back worst |installed - read| = 0.00e+00
+    [check] routers: read-back worst |installed - read| = 0.00e+00
+    [check] compose: read-back worst |installed - read| = 0.00e+00
+    [check] compose_random: read-back worst |installed - read| = 0.00e+00
+    [check] target_window: read-back worst |installed - read| = 0.00e+00
+    [check] self-install of 168 heads vs clean: max |dlogit| = 0.00e+00
+  64/384
+  128/384
+  192/384
+  256/384
+  320/384
+  384/384
+
+ELIGIBLE rows with four distinct golds: n=114 (all four reference runs give their own answer)
+  arm                       C.X      B.X      C.A      B.A    other
+  clean                 100.0%     0.0%     0.0%     0.0%     0.0%    (circuit predicts C.X)
+  movers                 38.6%    47.4%     0.0%     0.0%    14.0%    (circuit predicts B.X)
+  routers                11.4%     0.0%    87.7%     0.0%     0.9%    (circuit predicts C.A)
+  compose                16.7%     0.0%    36.8%    25.4%    21.1%    (circuit predicts B.A)
+  compose_random        100.0%     0.0%     0.0%     0.0%     0.0%    (circuit predicts C.X)
+  target_window           0.0%     0.0%     0.0%    81.6%    18.4%    (circuit predicts B.A)
+
+wrote results/review_gpu/x17_compose/celebrities_rk16/summary.json
