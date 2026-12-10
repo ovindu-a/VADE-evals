@@ -1,0 +1,2667 @@
+{
+  "blocks_captured": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "per_block_mass": {
+    "27": {
+      "delta_resid": 1690.1596910953522,
+      "delta_dla": 1.6891295750974678
+    },
+    "28": {
+      "delta_resid": 1906.0655770301819,
+      "delta_dla": 0.8357457901438465
+    },
+    "29": {
+      "delta_resid": 1368.6991205215454,
+      "delta_dla": 0.2183725187787786
+    },
+    "30": {
+      "delta_resid": 1382.6153502464294,
+      "delta_dla": 0.0915739327774645
+    },
+    "31": {
+      "delta_resid": 2416.477877140045,
+      "delta_dla": 1.1834593638013757
+    },
+    "32": {
+      "delta_resid": 1225.9138972759247,
+      "delta_dla": 0.09587184423435247
+    },
+    "33": {
+      "delta_resid": 3059.162538290024,
+      "delta_dla": 1.5946457651989476
+    },
+    "34": {
+      "delta_resid": 1151.066333770752,
+      "delta_dla": 0.08934933603995887
+    },
+    "35": {
+      "delta_resid": 2509.0488233566284,
+      "delta_dla": 0.2429244901286438
+    },
+    "36": {
+      "delta_resid": 6485.207748889923,
+      "delta_dla": 3.8688958395505324
+    },
+    "37": {
+      "delta_resid": 1230.9970281124115,
+      "delta_dla": 0.035096540766971884
+    },
+    "38": {
+      "delta_resid": 7753.150342464447,
+      "delta_dla": 10.005486633926921
+    },
+    "39": {
+      "delta_resid": 4153.615109443665,
+      "delta_dla": 0.322088444729161
+    },
+    "40": {
+      "delta_resid": 2647.386663913727,
+      "delta_dla": 0.12994105073630635
+    },
+    "41": {
+      "delta_resid": 6607.809619903564,
+      "delta_dla": 2.830564841933665
+    },
+    "42": {
+      "delta_resid": 20855.05661535263,
+      "delta_dla": 14.815565603115829
+    },
+    "43": {
+      "delta_resid": 4626.530893325806,
+      "delta_dla": 0.6803109241518541
+    },
+    "44": {
+      "delta_resid": 28985.005579948425,
+      "delta_dla": 31.10111856360163
+    },
+    "45": {
+      "delta_resid": 25590.496390342712,
+      "delta_dla": 17.87707059456443
+    },
+    "46": {
+      "delta_resid": 22083.323886871338,
+      "delta_dla": 12.307907376089133
+    },
+    "47": {
+      "delta_resid": 12849.116876602173,
+      "delta_dla": 3.590502491686493
+    }
+  },
+  "unhooked": {
+    "n": 64,
+    "n_first": 23,
+    "cause": 0.0,
+    "base_kept": 0.96875,
+    "other": 0.03125,
+    "first_src": 0.0,
+    "first_base": 1.0,
+    "n_div": 64,
+    "div_src": 0.0,
+    "div_base": 1.0
+  },
+  "image_patch_only": {
+    "n": 64,
+    "n_first": 23,
+    "cause": 0.96875,
+    "base_kept": 0.0,
+    "other": 0.03125,
+    "first_src": 0.6086956521739131,
+    "first_base": 0.34782608695652173,
+    "n_div": 64,
+    "div_src": 0.78125,
+    "div_base": 0.125
+  },
+  "windows": [
+    {
+      "blocks": [
+        27
+      ],
+      "label": "27",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.953125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        28
+      ],
+      "label": "28",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        29
+      ],
+      "label": "29",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        30
+      ],
+      "label": "30",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        31
+      ],
+      "label": "31",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        32
+      ],
+      "label": "32",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        33
+      ],
+      "label": "33",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        34
+      ],
+      "label": "34",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        35
+      ],
+      "label": "35",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        36
+      ],
+      "label": "36",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.71875,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        37
+      ],
+      "label": "37",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        38
+      ],
+      "label": "38",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.953125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6956521739130435,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.796875,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        39
+      ],
+      "label": "39",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.953125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        40
+      ],
+      "label": "40",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        41
+      ],
+      "label": "41",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        42
+      ],
+      "label": "42",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.782608695652174,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.828125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        43
+      ],
+      "label": "43",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.796875,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        44
+      ],
+      "label": "44",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.08695652173913043,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.03125,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.08695652173913043,
+        "first_donor": 0.08695652173913043
+      }
+    },
+    {
+      "blocks": [
+        45
+      ],
+      "label": "45",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6956521739130435,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.8125,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        46
+      ],
+      "label": "46",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.13043478260869565,
+        "first_base": 0.8695652173913043,
+        "n_div": 64,
+        "div_src": 0.046875,
+        "div_base": 0.90625
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.4782608695652174,
+        "first_base": 0.43478260869565216,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.15625
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.17391304347826086,
+        "first_donor": 0.17391304347826086
+      }
+    },
+    {
+      "blocks": [
+        47
+      ],
+      "label": "47",
+      "n_heads": 16,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.9375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.984375,
+        "base_kept": 0.0,
+        "other": 0.015625,
+        "first_src": 0.6956521739130435,
+        "first_base": 0.17391304347826086,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.0625
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        27,
+        28
+      ],
+      "label": "27-28",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.953125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        28,
+        29
+      ],
+      "label": "28-29",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        29,
+        30
+      ],
+      "label": "29-30",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        30,
+        31
+      ],
+      "label": "30-31",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        31,
+        32
+      ],
+      "label": "31-32",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        32,
+        33
+      ],
+      "label": "32-33",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        33,
+        34
+      ],
+      "label": "33-34",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.796875,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        34,
+        35
+      ],
+      "label": "34-35",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        35,
+        36
+      ],
+      "label": "35-36",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.734375,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        36,
+        37
+      ],
+      "label": "36-37",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.71875,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        37,
+        38
+      ],
+      "label": "37-38",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        38,
+        39
+      ],
+      "label": "38-39",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.953125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        39,
+        40
+      ],
+      "label": "39-40",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        40,
+        41
+      ],
+      "label": "40-41",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        41,
+        42
+      ],
+      "label": "41-42",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.782608695652174,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.828125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        42,
+        43
+      ],
+      "label": "42-43",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.782608695652174,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.8125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        43,
+        44
+      ],
+      "label": "43-44",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.08695652173913043,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.03125,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.4782608695652174,
+        "first_base": 0.43478260869565216,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.15625
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.08695652173913043,
+        "first_donor": 0.08695652173913043
+      }
+    },
+    {
+      "blocks": [
+        44,
+        45
+      ],
+      "label": "44-45",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.17391304347826086,
+        "first_base": 0.782608695652174,
+        "n_div": 64,
+        "div_src": 0.0625,
+        "div_base": 0.921875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5217391304347826,
+        "first_base": 0.43478260869565216,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.15625
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.17391304347826086,
+        "first_donor": 0.17391304347826086
+      }
+    },
+    {
+      "blocks": [
+        45,
+        46
+      ],
+      "label": "45-46",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.17391304347826086,
+        "first_base": 0.8260869565217391,
+        "n_div": 64,
+        "div_src": 0.0625,
+        "div_base": 0.9375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.4782608695652174,
+        "first_base": 0.43478260869565216,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.15625
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.17391304347826086,
+        "first_donor": 0.17391304347826086
+      }
+    },
+    {
+      "blocks": [
+        46,
+        47
+      ],
+      "label": "46-47",
+      "n_heads": 32,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.90625
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.796875,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.08695652173913043,
+        "first_donor": 0.08695652173913043
+      }
+    },
+    {
+      "blocks": [
+        27,
+        28,
+        29
+      ],
+      "label": "27-29",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.953125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        28,
+        29,
+        30
+      ],
+      "label": "28-30",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        29,
+        30,
+        31
+      ],
+      "label": "29-31",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        30,
+        31,
+        32
+      ],
+      "label": "30-32",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 1.0
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        31,
+        32,
+        33
+      ],
+      "label": "31-33",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5217391304347826,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.71875,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        32,
+        33,
+        34
+      ],
+      "label": "32-34",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        33,
+        34,
+        35
+      ],
+      "label": "33-35",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        34,
+        35,
+        36
+      ],
+      "label": "34-36",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5217391304347826,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.71875,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        35,
+        36,
+        37
+      ],
+      "label": "35-37",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.734375,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        36,
+        37,
+        38
+      ],
+      "label": "36-38",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.08695652173913043,
+        "first_base": 0.9130434782608695,
+        "n_div": 64,
+        "div_src": 0.03125,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        37,
+        38,
+        39
+      ],
+      "label": "37-39",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.9375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.796875,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        38,
+        39,
+        40
+      ],
+      "label": "38-40",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.043478260869565216,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.015625,
+        "div_base": 0.984375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.043478260869565216,
+        "first_donor": 0.043478260869565216
+      }
+    },
+    {
+      "blocks": [
+        39,
+        40,
+        41
+      ],
+      "label": "39-41",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.0,
+        "first_base": 0.9565217391304348,
+        "n_div": 64,
+        "div_src": 0.0,
+        "div_base": 0.96875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5652173913043478,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.125
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        40,
+        41,
+        42
+      ],
+      "label": "40-42",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.08695652173913043,
+        "first_base": 0.7391304347826086,
+        "n_div": 64,
+        "div_src": 0.03125,
+        "div_base": 0.828125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6521739130434783,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.78125,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        41,
+        42,
+        43
+      ],
+      "label": "41-43",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.08695652173913043,
+        "first_base": 0.7391304347826086,
+        "n_div": 64,
+        "div_src": 0.03125,
+        "div_base": 0.828125
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.6956521739130435,
+        "first_base": 0.30434782608695654,
+        "n_div": 64,
+        "div_src": 0.796875,
+        "div_base": 0.109375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.0,
+        "first_donor": 0.0
+      }
+    },
+    {
+      "blocks": [
+        42,
+        43,
+        44
+      ],
+      "label": "42-44",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.17391304347826086,
+        "first_base": 0.7391304347826086,
+        "n_div": 64,
+        "div_src": 0.0625,
+        "div_base": 0.859375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.5217391304347826,
+        "first_base": 0.391304347826087,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.140625
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.13043478260869565,
+        "first_donor": 0.13043478260869565
+      }
+    },
+    {
+      "blocks": [
+        43,
+        44,
+        45
+      ],
+      "label": "43-45",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.17391304347826086,
+        "first_base": 0.782608695652174,
+        "n_div": 64,
+        "div_src": 0.0625,
+        "div_base": 0.921875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.43478260869565216,
+        "first_base": 0.4782608695652174,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.171875
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.17391304347826086,
+        "first_donor": 0.17391304347826086
+      }
+    },
+    {
+      "blocks": [
+        44,
+        45,
+        46
+      ],
+      "label": "44-46",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.2608695652173913,
+        "first_base": 0.6956521739130435,
+        "n_div": 64,
+        "div_src": 0.09375,
+        "div_base": 0.890625
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.391304347826087,
+        "first_base": 0.5217391304347826,
+        "n_div": 64,
+        "div_src": 0.765625,
+        "div_base": 0.1875
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.34782608695652173,
+        "first_donor": 0.34782608695652173
+      }
+    },
+    {
+      "blocks": [
+        45,
+        46,
+        47
+      ],
+      "label": "45-47",
+      "n_heads": 48,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.0,
+        "base_kept": 0.96875,
+        "other": 0.03125,
+        "first_src": 0.13043478260869565,
+        "first_base": 0.8695652173913043,
+        "n_div": 64,
+        "div_src": 0.046875,
+        "div_base": 0.9375
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.96875,
+        "base_kept": 0.0,
+        "other": 0.03125,
+        "first_src": 0.4782608695652174,
+        "first_base": 0.391304347826087,
+        "n_div": 64,
+        "div_src": 0.75,
+        "div_base": 0.140625
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.0,
+        "donor": 0.046875,
+        "base_kept": 0.96875,
+        "first_own": 0.13043478260869565,
+        "first_donor": 0.13043478260869565
+      }
+    },
+    {
+      "blocks": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "label": "27-47",
+      "n_heads": 336,
+      "suff": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.15625,
+        "base_kept": 0.796875,
+        "other": 0.046875,
+        "first_src": 0.6086956521739131,
+        "first_base": 0.34782608695652173,
+        "n_div": 64,
+        "div_src": 0.21875,
+        "div_base": 0.6875
+      },
+      "nec": {
+        "n": 64,
+        "n_first": 23,
+        "cause": 0.796875,
+        "base_kept": 0.15625,
+        "other": 0.046875,
+        "first_src": 0.0,
+        "first_base": 1.0,
+        "n_div": 64,
+        "div_src": 0.640625,
+        "div_base": 0.359375
+      },
+      "shuffled": {
+        "n": 64,
+        "n_first": 23,
+        "own": 0.015625,
+        "donor": 0.234375,
+        "base_kept": 0.78125,
+        "first_own": 0.391304347826087,
+        "first_donor": 0.6956521739130435
+      }
+    }
+  ],
+  "full_reference_identity_ok": true,
+  "entity": "flags",
+  "attribute": "capital",
+  "patch_layer": 27,
+  "scoring": "text",
+  "max_new_tokens": 8,
+  "positions": "full_image",
+  "n_rows": 64,
+  "seed": 0,
+  "split": "test",
+  "n_layers": 48,
+  "n_heads": 16
+}

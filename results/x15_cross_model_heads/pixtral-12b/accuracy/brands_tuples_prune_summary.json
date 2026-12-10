@@ -1,0 +1,25 @@
+{
+  "model_id": "pixtral-12b",
+  "entity": "brands",
+  "pruned_by": "own_accuracy_prune.py",
+  "attributes": {
+    "hq_country": {
+      "train": {
+        "original_n": 25666,
+        "kept_n": 17782,
+        "dropped_wrong": 7884,
+        "dropped_missing_baseline": 0,
+        "cause_kept": 12060,
+        "iso_kept": 5722
+      },
+      "test": {
+        "original_n": 8335,
+        "kept_n": 5304,
+        "dropped_wrong": 3031,
+        "dropped_missing_baseline": 0,
+        "cause_kept": 2380,
+        "iso_kept": 2924
+      }
+    }
+  }
+}

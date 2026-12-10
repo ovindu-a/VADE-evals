@@ -1,0 +1,324 @@
+{
+  "model": "gemma-3-12b-it",
+  "attributes": {
+    "flags/capital": {
+      "scoring": "text",
+      "skipped": null,
+      "source_read": 1.0,
+      "n_layers": 48,
+      "patch_layer": 27,
+      "read_end": 48,
+      "handoff_blocks": "27-47",
+      "handoff_depth": "0.56-1.00",
+      "window": "44-46",
+      "window_fallback": null,
+      "warnings": [
+        "last-token residual swap moves the answer off base at most 27% (floor 3%) -- no clear destination for the read"
+      ],
+      "role_checks": {
+        "name_rank": null,
+        "crossmodal": null,
+        "mean_ablation": null
+      },
+      "window_first_src": 0.2608695652173913,
+      "image_first_src": 0.6086956521739131,
+      "n_first": 23,
+      "heads_per_block": 16,
+      "heads": {
+        "image_swap_cause": 0.96875,
+        "all_traced_heads_cause": 0.0,
+        "n_traced_heads": 48,
+        "frac": 0.9,
+        "k90": null,
+        "k90_heads": null,
+        "top8_heads": [
+          "44.10",
+          "45.1",
+          "46.4",
+          "44.11",
+          "45.3",
+          "45.0",
+          "45.2",
+          "44.2"
+        ],
+        "null_at_k90": null,
+        "curve": [
+          {
+            "k": 1,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 2,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 3,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 4,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 6,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 8,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 12,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 16,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 24,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 32,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 48,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          }
+        ],
+        "n_rows": 64,
+        "blocks": [
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    "flags/language": {
+      "scoring": "text",
+      "skipped": null,
+      "source_read": 0.96875,
+      "n_layers": 48,
+      "patch_layer": 17,
+      "read_end": 48,
+      "handoff_blocks": "17-47",
+      "handoff_depth": "0.35-1.00",
+      "window": "44-46",
+      "window_fallback": null,
+      "warnings": [
+        "last-token residual swap moves the answer off base at most 42% (floor 20%) -- no clear destination for the read"
+      ],
+      "role_checks": {
+        "name_rank": null,
+        "crossmodal": null,
+        "mean_ablation": null
+      },
+      "window_first_src": 0.2962962962962963,
+      "image_first_src": 0.8518518518518519,
+      "n_first": 27,
+      "heads_per_block": 16,
+      "heads": {
+        "image_swap_cause": 0.953125,
+        "all_traced_heads_cause": 0.03125,
+        "n_traced_heads": 48,
+        "frac": 0.9,
+        "k90": null,
+        "k90_heads": null,
+        "top8_heads": [
+          "44.10",
+          "45.1",
+          "44.11",
+          "46.4",
+          "45.3",
+          "45.0",
+          "46.5",
+          "44.2"
+        ],
+        "null_at_k90": null,
+        "curve": [
+          {
+            "k": 1,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 2,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 3,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 4,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 6,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 8,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 12,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 16,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 24,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 32,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          },
+          {
+            "k": 48,
+            "top": 0.03125,
+            "frac_of_image": 0.03278688524590164,
+            "null_mean": 0.03125,
+            "null_max": 0.03125,
+            "null_draws": 3
+          }
+        ],
+        "n_rows": 64,
+        "blocks": [
+          44,
+          45,
+          46
+        ]
+      }
+    }
+  },
+  "accuracy": {
+    "flags": {
+      "calling_code": {
+        "n": 504,
+        "correct": 476,
+        "accuracy": 0.9444444444444444
+      },
+      "capital": {
+        "n": 504,
+        "correct": 487,
+        "accuracy": 0.9662698412698413
+      },
+      "currency": {
+        "n": 504,
+        "correct": 466,
+        "accuracy": 0.9246031746031746
+      },
+      "language": {
+        "n": 504,
+        "correct": 441,
+        "accuracy": 0.875
+      }
+    },
+    "brands": {
+      "founded_year": {
+        "n": 640,
+        "correct": 469,
+        "accuracy": 0.7328125
+      },
+      "hq_country": {
+        "n": 640,
+        "correct": 481,
+        "accuracy": 0.7515625
+      },
+      "industry": {
+        "n": 635,
+        "correct": 568,
+        "accuracy": 0.8944881889763779
+      }
+    }
+  }
+}

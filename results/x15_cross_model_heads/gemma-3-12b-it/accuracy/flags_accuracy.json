@@ -1,0 +1,146 @@
+{
+  "model_id": "google/gemma-3-12b-it",
+  "entity": "flags",
+  "by": {
+    "calling_code": {
+      "n": 504,
+      "correct": 476,
+      "accuracy": 0.9444444444444444
+    },
+    "calling_code/calling_code_prefill_v1": {
+      "n": 84,
+      "correct": 81,
+      "accuracy": 0.9642857142857143
+    },
+    "calling_code/calling_code_prefill_v2": {
+      "n": 84,
+      "correct": 80,
+      "accuracy": 0.9523809523809523
+    },
+    "calling_code/calling_code_prefill_v3": {
+      "n": 84,
+      "correct": 78,
+      "accuracy": 0.9285714285714286
+    },
+    "calling_code/calling_code_prefill_v4": {
+      "n": 84,
+      "correct": 77,
+      "accuracy": 0.9166666666666666
+    },
+    "calling_code/calling_code_prefill_v5": {
+      "n": 84,
+      "correct": 80,
+      "accuracy": 0.9523809523809523
+    },
+    "calling_code/calling_code_prefill_v6": {
+      "n": 84,
+      "correct": 80,
+      "accuracy": 0.9523809523809523
+    },
+    "capital": {
+      "n": 504,
+      "correct": 487,
+      "accuracy": 0.9662698412698413
+    },
+    "capital/capital_prefill_v1": {
+      "n": 84,
+      "correct": 81,
+      "accuracy": 0.9642857142857143
+    },
+    "capital/capital_prefill_v2": {
+      "n": 84,
+      "correct": 81,
+      "accuracy": 0.9642857142857143
+    },
+    "capital/capital_prefill_v3": {
+      "n": 84,
+      "correct": 82,
+      "accuracy": 0.9761904761904762
+    },
+    "capital/capital_prefill_v4": {
+      "n": 84,
+      "correct": 81,
+      "accuracy": 0.9642857142857143
+    },
+    "capital/capital_prefill_v5": {
+      "n": 84,
+      "correct": 81,
+      "accuracy": 0.9642857142857143
+    },
+    "capital/capital_prefill_v6": {
+      "n": 84,
+      "correct": 81,
+      "accuracy": 0.9642857142857143
+    },
+    "currency": {
+      "n": 504,
+      "correct": 466,
+      "accuracy": 0.9246031746031746
+    },
+    "currency/currency_prefill_v1": {
+      "n": 84,
+      "correct": 78,
+      "accuracy": 0.9285714285714286
+    },
+    "currency/currency_prefill_v2": {
+      "n": 84,
+      "correct": 77,
+      "accuracy": 0.9166666666666666
+    },
+    "currency/currency_prefill_v3": {
+      "n": 84,
+      "correct": 78,
+      "accuracy": 0.9285714285714286
+    },
+    "currency/currency_prefill_v4": {
+      "n": 84,
+      "correct": 76,
+      "accuracy": 0.9047619047619048
+    },
+    "currency/currency_prefill_v5": {
+      "n": 84,
+      "correct": 79,
+      "accuracy": 0.9404761904761905
+    },
+    "currency/currency_prefill_v6": {
+      "n": 84,
+      "correct": 78,
+      "accuracy": 0.9285714285714286
+    },
+    "language": {
+      "n": 504,
+      "correct": 441,
+      "accuracy": 0.875
+    },
+    "language/language_prefill_v1": {
+      "n": 84,
+      "correct": 73,
+      "accuracy": 0.8690476190476191
+    },
+    "language/language_prefill_v2": {
+      "n": 84,
+      "correct": 77,
+      "accuracy": 0.9166666666666666
+    },
+    "language/language_prefill_v3": {
+      "n": 84,
+      "correct": 71,
+      "accuracy": 0.8452380952380952
+    },
+    "language/language_prefill_v4": {
+      "n": 84,
+      "correct": 72,
+      "accuracy": 0.8571428571428571
+    },
+    "language/language_prefill_v5": {
+      "n": 84,
+      "correct": 77,
+      "accuracy": 0.9166666666666666
+    },
+    "language/language_prefill_v6": {
+      "n": 84,
+      "correct": 71,
+      "accuracy": 0.8452380952380952
+    }
+  }
+}

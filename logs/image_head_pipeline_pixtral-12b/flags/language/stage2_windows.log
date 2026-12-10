@@ -1,0 +1,199 @@
+
+===== 2026-12-10 12:55:25 $ /opt/conda/bin/python methods/head_window_sweep.py --entity flags --attribute language --model_id mistral-community/pixtral-12b --vade_root /root/VADE --text_match --max_new_tokens 8 --patch_layer 18 --positions full_image --range 18 33 --max_len 3 --extra_windows 18-31 --n_rows 64 --seed 0 --batch_size 16 --out results/x15_cross_model_heads/pixtral-12b/pipeline/flags/language/windows_patch18_text.json
+nnsight is not detected. Please install via 'pip install nnsight' for nnsight backend.
+
+=== logging to /root/VADE-evals/logs/pixtral-12b/flags/ndm/language/L1_0.0_T0-0_LR0_MLR0_CLIP1_full_image_attn_head_output_pruned/head_window_sweep_patch18_text.log ===
+
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+Fetching 6 files: 100%|##########| 6/6 [00:00<00:00, 2254.40it/s]
+
+Loading weights:   0%|          | 0/585 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/585 [00:01<11:10,  1.15s/it]
+Loading weights:   0%|          | 2/585 [00:02<11:19,  1.17s/it]
+Loading weights:   1%|          | 4/585 [00:02<05:02,  1.92it/s]
+Loading weights:   1%|1         | 6/585 [00:02<02:58,  3.25it/s]
+Loading weights:   2%|1         | 10/585 [00:02<01:31,  6.29it/s]
+Loading weights:   2%|2         | 14/585 [00:03<00:57,  9.86it/s]
+Loading weights:   3%|2         | 16/585 [00:03<00:53, 10.64it/s]
+Loading weights:   4%|3         | 22/585 [00:03<00:34, 16.23it/s]
+Loading weights:   4%|4         | 25/585 [00:03<00:39, 14.30it/s]
+Loading weights:   5%|5         | 30/585 [00:03<00:31, 17.48it/s]
+Loading weights:   6%|5         | 33/585 [00:04<00:34, 15.83it/s]
+Loading weights:   6%|6         | 38/585 [00:04<00:25, 21.25it/s]
+Loading weights:   7%|7         | 41/585 [00:04<00:29, 18.65it/s]
+Loading weights:   8%|7         | 44/585 [00:04<00:28, 18.72it/s]
+Loading weights:   8%|8         | 49/585 [00:04<00:24, 21.48it/s]
+Loading weights:   9%|8         | 52/585 [00:04<00:29, 17.99it/s]
+Loading weights:  10%|9         | 56/585 [00:05<00:25, 20.87it/s]
+Loading weights:  10%|#         | 59/585 [00:05<00:34, 15.23it/s]
+Loading weights:  11%|#1        | 65/585 [00:05<00:23, 21.71it/s]
+Loading weights:  12%|#1        | 68/585 [00:05<00:32, 15.82it/s]
+Loading weights:  12%|#2        | 73/585 [00:06<00:24, 20.84it/s]
+Loading weights:  13%|#3        | 77/585 [00:06<00:30, 16.90it/s]
+Loading weights:  14%|#4        | 82/585 [00:06<00:23, 21.69it/s]
+Loading weights:  15%|#4        | 86/585 [00:06<00:24, 20.10it/s]
+Loading weights:  15%|#5        | 89/585 [00:06<00:25, 19.53it/s]
+Loading weights:  16%|#5        | 93/585 [00:07<00:25, 19.10it/s]
+Loading weights:  16%|#6        | 96/585 [00:07<00:28, 17.01it/s]
+Loading weights:  17%|#7        | 101/585 [00:07<00:21, 22.34it/s]
+Loading weights:  18%|#7        | 104/585 [00:07<00:25, 18.65it/s]
+Loading weights:  18%|#8        | 107/585 [00:07<00:25, 18.89it/s]
+Loading weights:  19%|#9        | 112/585 [00:08<00:21, 22.25it/s]
+Loading weights:  20%|#9        | 115/585 [00:08<00:28, 16.69it/s]
+Loading weights:  21%|##        | 120/585 [00:08<00:23, 19.47it/s]
+Loading weights:  21%|##1       | 123/585 [00:08<00:26, 17.28it/s]
+Loading weights:  22%|##1       | 127/585 [00:08<00:22, 20.30it/s]
+Loading weights:  22%|##2       | 131/585 [00:09<00:22, 19.75it/s]
+Loading weights:  23%|##2       | 134/585 [00:09<00:22, 19.62it/s]
+Loading weights:  24%|##3       | 139/585 [00:09<00:19, 22.34it/s]
+Loading weights:  24%|##4       | 142/585 [00:09<00:26, 16.75it/s]
+Loading weights:  25%|##5       | 148/585 [00:09<00:20, 21.01it/s]
+Loading weights:  26%|##5       | 151/585 [00:10<00:25, 17.11it/s]
+Loading weights:  27%|##6       | 157/585 [00:10<00:19, 21.77it/s]
+Loading weights:  27%|##7       | 160/585 [00:10<00:24, 17.49it/s]
+Loading weights:  28%|##8       | 166/585 [00:10<00:18, 22.12it/s]
+Loading weights:  29%|##8       | 169/585 [00:11<00:23, 17.71it/s]
+Loading weights:  30%|##9       | 175/585 [00:11<00:18, 21.79it/s]
+Loading weights:  30%|###       | 178/585 [00:11<00:22, 17.87it/s]
+Loading weights:  31%|###       | 181/585 [00:11<00:20, 19.65it/s]
+Loading weights:  32%|###1      | 185/585 [00:11<00:20, 19.53it/s]
+Loading weights:  32%|###2      | 188/585 [00:12<00:20, 19.40it/s]
+Loading weights:  33%|###2      | 193/585 [00:12<00:17, 22.12it/s]
+Loading weights:  34%|###3      | 196/585 [00:12<00:22, 17.31it/s]
+Loading weights:  35%|###4      | 202/585 [00:12<00:17, 21.66it/s]
+Loading weights:  35%|###5      | 205/585 [00:12<00:20, 18.36it/s]
+Loading weights:  36%|###5      | 209/585 [00:13<00:17, 21.24it/s]
+Loading weights:  36%|###6      | 212/585 [00:13<00:20, 18.30it/s]
+Loading weights:  37%|###6      | 215/585 [00:13<00:19, 18.71it/s]
+Loading weights:  38%|###7      | 220/585 [00:13<00:17, 21.05it/s]
+Loading weights:  38%|###8      | 223/585 [00:13<00:22, 15.99it/s]
+Loading weights:  39%|###8      | 226/585 [00:14<00:21, 16.58it/s]
+Loading weights:  39%|###9      | 230/585 [00:14<00:18, 19.36it/s]
+Loading weights:  40%|###9      | 233/585 [00:14<00:17, 19.66it/s]
+Loading weights:  41%|####      | 238/585 [00:14<00:15, 22.42it/s]
+Loading weights:  41%|####1     | 241/585 [00:14<00:20, 17.14it/s]
+Loading weights:  42%|####1     | 244/585 [00:15<00:19, 17.17it/s]
+Loading weights:  42%|####2     | 248/585 [00:15<00:17, 19.78it/s]
+Loading weights:  43%|####2     | 251/585 [00:15<00:17, 19.13it/s]
+Loading weights:  44%|####3     | 255/585 [00:15<00:16, 20.30it/s]
+Loading weights:  44%|####4     | 258/585 [00:15<00:19, 16.78it/s]
+Loading weights:  45%|####5     | 264/585 [00:16<00:15, 20.16it/s]
+Loading weights:  46%|####5     | 267/585 [00:16<00:18, 17.25it/s]
+Loading weights:  46%|####6     | 272/585 [00:16<00:14, 21.68it/s]
+Loading weights:  47%|####7     | 275/585 [00:16<00:16, 18.81it/s]
+Loading weights:  48%|####7     | 278/585 [00:16<00:15, 19.23it/s]
+Loading weights:  48%|####8     | 282/585 [00:16<00:14, 20.62it/s]
+Loading weights:  49%|####8     | 285/585 [00:17<00:17, 17.55it/s]
+Loading weights:  50%|####9     | 290/585 [00:17<00:13, 22.62it/s]
+Loading weights:  50%|#####     | 293/585 [00:17<00:14, 19.54it/s]
+Loading weights:  51%|#####     | 296/585 [00:17<00:14, 19.37it/s]
+Loading weights:  51%|#####1    | 299/585 [00:17<00:13, 20.90it/s]
+Loading weights:  52%|#####1    | 302/585 [00:18<00:19, 14.59it/s]
+Loading weights:  53%|#####2    | 308/585 [00:18<00:12, 21.43it/s]
+Loading weights:  53%|#####3    | 311/585 [00:18<00:16, 16.16it/s]
+Loading weights:  54%|#####4    | 317/585 [00:18<00:12, 21.97it/s]
+Loading weights:  55%|#####4    | 320/585 [00:18<00:13, 19.97it/s]
+Loading weights:  55%|#####5    | 323/585 [00:19<00:17, 14.71it/s]
+Loading weights:  56%|#####5    | 326/585 [00:19<00:15, 16.49it/s]
+Loading weights:  56%|#####6    | 329/585 [00:19<00:16, 15.95it/s]
+Loading weights:  57%|#####6    | 331/585 [00:19<00:16, 15.80it/s]
+Loading weights:  57%|#####7    | 336/585 [00:19<00:11, 21.81it/s]
+Loading weights:  58%|#####7    | 339/585 [00:20<00:15, 15.99it/s]
+Loading weights:  59%|#####8    | 343/585 [00:20<00:12, 20.00it/s]
+Loading weights:  59%|#####9    | 346/585 [00:20<00:11, 21.63it/s]
+Loading weights:  60%|#####9    | 349/585 [00:20<00:13, 17.04it/s]
+Loading weights:  61%|######    | 355/585 [00:20<00:10, 21.61it/s]
+Loading weights:  61%|######1   | 358/585 [00:21<00:12, 17.62it/s]
+Loading weights:  63%|######2   | 367/585 [00:21<00:07, 29.06it/s]
+Loading weights:  67%|######7   | 393/585 [00:21<00:02, 69.70it/s]
+Loading weights:  73%|#######3  | 428/585 [00:21<00:01, 127.19it/s]
+Loading weights:  78%|#######8  | 459/585 [00:21<00:00, 168.37it/s]
+Loading weights:  84%|########3 | 489/585 [00:21<00:00, 199.57it/s]
+Loading weights:  88%|########8 | 517/585 [00:21<00:00, 219.47it/s]
+Loading weights:  94%|#########3| 547/585 [00:21<00:00, 238.98it/s]
+Loading weights: 100%|#########9| 583/585 [00:21<00:00, 265.87it/s]
+Loading weights: 100%|##########| 585/585 [00:21<00:00, 26.64it/s] 
+[head_window_sweep] entity=flags attribute=language patch_layer=18 positions=full_image rows=64 (24 distinct bases) windows=48
+capturing per-head outputs at blocks 18-39 (clean + image-patched) ...
+/root/.local/workspace/python-packages/lib/python3.14/site-packages/pyvene/models/interventions.py:437: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  mask_sigmoid = torch.sigmoid(self.mask / torch.tensor(self.temperature))
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  scoring: VADE text match. first_* = position 0 vs the model's own base/source answers, over the 64/64 rows where those differ there; div_* = at the first differing token (64/64 rows)
+  unhooked:          cause=  0.0% first_src=  0.0%
+  image patch only:  cause= 98.4% first_src= 98.4% base_kept=  0.0%   <-- the effect every window is read against
+  window      18 ( 32 heads)  suff: cause=  3.1% first_src=  3.1% base_kept= 71.9% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  4.8% (first tok)
+  window      19 ( 32 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 65.6% | nec: cause= 87.5% first_src= 87.5% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      20 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 68.8% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      21 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      22 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 68.8% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      23 ( 32 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 68.8% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      24 ( 32 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 65.6% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  4.8% (first tok)
+  window      25 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 70.3% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      26 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 73.4% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      27 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      28 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 70.3% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      29 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 68.8% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      30 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      31 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  3.2% (first tok)
+  window      32 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window      33 ( 32 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 67.2% | nec: cause= 96.9% first_src= 96.9% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   18-19 ( 64 heads)  suff: cause= 21.9% first_src= 21.9% base_kept= 60.9% | nec: cause= 68.8% first_src= 68.8% | shuffled: own=  0.0% donor= 29.0% (first tok)
+  window   19-20 ( 64 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 65.6% | nec: cause= 85.9% first_src= 85.9% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   20-21 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 68.8% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   21-22 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 68.8% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   22-23 ( 64 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 68.8% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   23-24 ( 64 heads)  suff: cause=  3.1% first_src=  3.1% base_kept= 64.1% | nec: cause=100.0% first_src=100.0% | shuffled: own=  1.6% donor=  9.7% (first tok)
+  window   24-25 ( 64 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 64.1% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  4.8% (first tok)
+  window   25-26 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   26-27 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 75.0% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   27-28 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   28-29 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 70.3% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   29-30 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 70.3% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   30-31 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 70.3% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  3.2% (first tok)
+  window   31-32 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  3.2% (first tok)
+  window   32-33 ( 64 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 67.2% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   18-20 ( 96 heads)  suff: cause= 23.4% first_src= 23.4% base_kept= 60.9% | nec: cause= 68.8% first_src= 68.8% | shuffled: own=  0.0% donor= 25.8% (first tok)
+  window   19-21 ( 96 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 65.6% | nec: cause= 84.4% first_src= 84.4% | shuffled: own=  3.1% donor=  0.0% (first tok)
+  window   20-22 ( 96 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 68.8% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   21-23 ( 96 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 68.8% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   22-24 ( 96 heads)  suff: cause=  4.7% first_src=  4.7% base_kept= 65.6% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  1.6% donor=  8.1% (first tok)
+  window   23-25 ( 96 heads)  suff: cause=  4.7% first_src=  4.7% base_kept= 64.1% | nec: cause=100.0% first_src=100.0% | shuffled: own=  1.6% donor=  9.7% (first tok)
+  window   24-26 ( 96 heads)  suff: cause=  1.6% first_src=  1.6% base_kept= 65.6% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  4.8% (first tok)
+  window   25-27 ( 96 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 75.0% | nec: cause=100.0% first_src=100.0% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   26-28 ( 96 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 75.0% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   27-29 ( 96 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   28-30 ( 96 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 71.9% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  0.0% (first tok)
+  window   29-31 ( 96 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 73.4% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  3.2% (first tok)
+  window   30-32 ( 96 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 70.3% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  3.2% (first tok)
+  window   31-33 ( 96 heads)  suff: cause=  0.0% first_src=  0.0% base_kept= 67.2% | nec: cause= 98.4% first_src= 98.4% | shuffled: own=  0.0% donor=  3.2% (first tok)
+  window   18-33 (512 heads)  suff: cause= 90.6% first_src= 90.6% base_kept=  4.7% | nec: cause=  7.8% first_src=  7.8% | shuffled: own=  3.1% donor= 95.2% (first tok)
+  window   18-31 (448 heads)  suff: cause= 90.6% first_src= 90.6% base_kept=  6.2% | nec: cause=  7.8% first_src=  7.8% | shuffled: own=  3.1% donor= 95.2% (first tok)
+  window   18-39 (704 heads)  suff: cause= 98.4% first_src= 98.4% base_kept=  0.0% | nec: cause=  0.0% first_src=  0.0% | shuffled: own=  4.7% donor= 98.4% (first tok)
+
+full-coverage identity (window 18-39 suff vs image patch only): cause 98.4% vs 98.4%, first_src 98.4% vs 98.4% -> OK
+
+per-block |delta_resid| mass at the last token (where the image-patched writes changed):
+  block 18: delta_resid=   6.6701  |delta_dla|=   0.0831
+  block 19: delta_resid=   9.3639  |delta_dla|=   0.1072
+  block 20: delta_resid=   4.9945  |delta_dla|=   0.0288
+  block 21: delta_resid=   4.8011  |delta_dla|=   0.0337
+  block 22: delta_resid=   6.9799  |delta_dla|=   0.0431
+  block 23: delta_resid=   9.7353  |delta_dla|=   0.1138
+  block 24: delta_resid=   9.9301  |delta_dla|=   0.1540
+  block 25: delta_resid=   4.9258  |delta_dla|=   0.0247
+  block 26: delta_resid=   5.8322  |delta_dla|=   0.0428
+  block 27: delta_resid=   5.0204  |delta_dla|=   0.0272
+  block 28: delta_resid=   7.6043  |delta_dla|=   0.0493
+  block 29: delta_resid=   9.9625  |delta_dla|=   0.0755
+  block 30: delta_resid=   7.2501  |delta_dla|=   0.1015
+  block 31: delta_resid=  16.4484  |delta_dla|=   0.8962
+  block 32: delta_resid=  13.0089  |delta_dla|=   0.1007
+  block 33: delta_resid=  16.3770  |delta_dla|=   0.1506
+  block 34: delta_resid=  18.0527  |delta_dla|=   0.1502
+  block 35: delta_resid=  16.1837  |delta_dla|=   0.1767
+  block 36: delta_resid=  26.3362  |delta_dla|=   0.2866
+  block 37: delta_resid=  54.1088  |delta_dla|=   0.8106
+  block 38: delta_resid=  56.3587  |delta_dla|=   3.7805
+  block 39: delta_resid=  42.1913  |delta_dla|=   0.5126
+
+wrote results/x15_cross_model_heads/pixtral-12b/pipeline/flags/language/windows_patch18_text.json

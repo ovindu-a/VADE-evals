@@ -1,0 +1,255 @@
+
+===== 2026-12-10 16:16:03 $ /opt/conda/bin/python methods/head_trace.py --entity flags --attribute capital --model_id google/gemma-3-12b-it --vade_root /root/VADE --text_match --max_new_tokens 8 --patch_layer 27 --positions full_image --blocks 44 45 46 --n_rows 64 --seed 0 --batch_size 16 --knockout_ks 1 2 3 4 6 8 12 16 24 32 48 --control_k 1 2 4 8 16 --n_random 8 --out results/x15_cross_model_heads/gemma-3-12b-it/pipeline/flags/capital/head_trace_patch27_blocks44-46_text.json --null_ks 1 2 3 4 6 8 12 16 24 32 48 64 96 --null_draws 3
+nnsight is not detected. Please install via 'pip install nnsight' for nnsight backend.
+
+=== logging to /root/VADE-evals/logs/gemma-3-12b-it/flags/ndm/capital/L1_0.0_T0-0_LR0_MLR0_CLIP1_full_image_attn_head_output_pruned/head_trace_patch27_blocks44-46_text.log ===
+
+Loading weights:   0%|          | 0/1065 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1065 [00:01<18:30,  1.04s/it]
+Loading weights:   0%|          | 4/1065 [00:01<04:11,  4.21it/s]
+Loading weights:   1%|          | 9/1065 [00:01<01:39, 10.61it/s]
+Loading weights:   2%|1         | 17/1065 [00:01<00:52, 19.92it/s]
+Loading weights:   2%|2         | 26/1065 [00:01<00:33, 31.25it/s]
+Loading weights:   3%|3         | 32/1065 [00:01<00:34, 29.77it/s]
+Loading weights:   4%|3         | 42/1065 [00:01<00:25, 40.69it/s]
+Loading weights:   5%|4         | 48/1065 [00:02<00:24, 41.16it/s]
+Loading weights:   5%|5         | 55/1065 [00:02<00:22, 44.56it/s]
+Loading weights:   6%|5         | 61/1065 [00:02<00:22, 44.00it/s]
+Loading weights:   6%|6         | 68/1065 [00:02<00:21, 47.06it/s]
+Loading weights:   7%|6         | 74/1065 [00:02<00:21, 45.78it/s]
+Loading weights:   8%|7         | 81/1065 [00:02<00:20, 48.11it/s]
+Loading weights:   8%|8         | 87/1065 [00:02<00:21, 46.49it/s]
+Loading weights:   9%|8         | 93/1065 [00:03<00:20, 46.76it/s]
+Loading weights:   9%|9         | 98/1065 [00:03<00:22, 43.15it/s]
+Loading weights:  10%|9         | 106/1065 [00:03<00:19, 48.52it/s]
+Loading weights:  10%|#         | 111/1065 [00:03<00:21, 44.54it/s]
+Loading weights:  11%|#1        | 120/1065 [00:03<00:21, 44.90it/s]
+Loading weights:  12%|#2        | 128/1065 [00:03<00:17, 52.50it/s]
+Loading weights:  13%|#2        | 134/1065 [00:03<00:20, 46.41it/s]
+Loading weights:  13%|#3        | 143/1065 [00:03<00:17, 53.98it/s]
+Loading weights:  14%|#3        | 149/1065 [00:04<00:21, 43.13it/s]
+Loading weights:  15%|#4        | 159/1065 [00:04<00:17, 52.11it/s]
+Loading weights:  15%|#5        | 165/1065 [00:04<00:18, 49.47it/s]
+Loading weights:  16%|#6        | 172/1065 [00:04<00:17, 50.84it/s]
+Loading weights:  17%|#6        | 178/1065 [00:04<00:18, 47.55it/s]
+Loading weights:  17%|#7        | 185/1065 [00:04<00:17, 50.76it/s]
+Loading weights:  18%|#7        | 191/1065 [00:05<00:18, 47.36it/s]
+Loading weights:  19%|#8        | 198/1065 [00:05<00:17, 50.66it/s]
+Loading weights:  19%|#9        | 204/1065 [00:05<00:17, 48.30it/s]
+Loading weights:  20%|#9        | 211/1065 [00:05<00:16, 50.30it/s]
+Loading weights:  20%|##        | 217/1065 [00:05<00:17, 47.92it/s]
+Loading weights:  21%|##1       | 224/1065 [00:05<00:16, 50.03it/s]
+Loading weights:  22%|##1       | 230/1065 [00:05<00:18, 45.89it/s]
+Loading weights:  22%|##2       | 237/1065 [00:05<00:16, 50.60it/s]
+Loading weights:  23%|##2       | 243/1065 [00:06<00:17, 48.15it/s]
+Loading weights:  23%|##3       | 250/1065 [00:06<00:16, 50.37it/s]
+Loading weights:  24%|##4       | 256/1065 [00:06<00:17, 47.11it/s]
+Loading weights:  25%|##4       | 263/1065 [00:06<00:15, 50.64it/s]
+Loading weights:  25%|##5       | 269/1065 [00:06<00:16, 47.20it/s]
+Loading weights:  26%|##5       | 276/1065 [00:06<00:15, 50.68it/s]
+Loading weights:  26%|##6       | 282/1065 [00:06<00:16, 48.30it/s]
+Loading weights:  27%|##7       | 289/1065 [00:07<00:15, 50.47it/s]
+Loading weights:  28%|##7       | 295/1065 [00:07<00:16, 47.99it/s]
+Loading weights:  28%|##8       | 302/1065 [00:07<00:17, 43.25it/s]
+Loading weights:  29%|##9       | 311/1065 [00:07<00:14, 51.46it/s]
+Loading weights:  30%|##9       | 317/1065 [00:07<00:17, 41.90it/s]
+Loading weights:  31%|###       | 328/1065 [00:07<00:13, 53.05it/s]
+Loading weights:  31%|###1      | 334/1065 [00:07<00:15, 47.46it/s]
+Loading weights:  32%|###2      | 342/1065 [00:08<00:15, 47.60it/s]
+Loading weights:  33%|###2      | 351/1065 [00:08<00:13, 54.60it/s]
+Loading weights:  34%|###3      | 357/1065 [00:08<00:16, 43.94it/s]
+Loading weights:  34%|###4      | 367/1065 [00:08<00:13, 52.54it/s]
+Loading weights:  35%|###5      | 373/1065 [00:08<00:13, 49.96it/s]
+Loading weights:  36%|###5      | 380/1065 [00:08<00:13, 51.27it/s]
+Loading weights:  36%|###6      | 386/1065 [00:09<00:13, 48.90it/s]
+Loading weights:  37%|###6      | 393/1065 [00:09<00:13, 50.66it/s]
+Loading weights:  37%|###7      | 399/1065 [00:09<00:14, 47.30it/s]
+Loading weights:  38%|###8      | 406/1065 [00:09<00:13, 50.64it/s]
+Loading weights:  39%|###8      | 412/1065 [00:09<00:14, 45.49it/s]
+Loading weights:  39%|###9      | 420/1065 [00:09<00:13, 46.34it/s]
+Loading weights:  40%|####      | 429/1065 [00:09<00:11, 53.87it/s]
+Loading weights:  41%|####      | 435/1065 [00:10<00:14, 43.36it/s]
+Loading weights:  42%|####1     | 445/1065 [00:10<00:11, 52.37it/s]
+Loading weights:  42%|####2     | 451/1065 [00:10<00:12, 49.57it/s]
+Loading weights:  43%|####3     | 458/1065 [00:10<00:11, 51.27it/s]
+Loading weights:  44%|####3     | 464/1065 [00:10<00:12, 48.84it/s]
+Loading weights:  44%|####4     | 471/1065 [00:10<00:11, 50.84it/s]
+Loading weights:  45%|####4     | 477/1065 [00:10<00:12, 48.35it/s]
+Loading weights:  45%|####5     | 484/1065 [00:10<00:11, 50.52it/s]
+Loading weights:  46%|####6     | 490/1065 [00:11<00:11, 47.98it/s]
+Loading weights:  47%|####6     | 497/1065 [00:11<00:11, 49.77it/s]
+Loading weights:  47%|####7     | 503/1065 [00:11<00:11, 47.72it/s]
+Loading weights:  48%|####7     | 510/1065 [00:11<00:11, 50.09it/s]
+Loading weights:  48%|####8     | 516/1065 [00:11<00:11, 47.90it/s]
+Loading weights:  49%|####9     | 523/1065 [00:11<00:10, 49.97it/s]
+Loading weights:  50%|####9     | 529/1065 [00:11<00:11, 47.88it/s]
+Loading weights:  50%|#####     | 536/1065 [00:12<00:10, 50.26it/s]
+Loading weights:  51%|#####     | 542/1065 [00:12<00:11, 44.26it/s]
+Loading weights:  52%|#####1    | 549/1065 [00:12<00:10, 48.67it/s]
+Loading weights:  52%|#####2    | 555/1065 [00:12<00:10, 47.07it/s]
+Loading weights:  53%|#####2    | 562/1065 [00:12<00:10, 49.06it/s]
+Loading weights:  53%|#####3    | 568/1065 [00:12<00:11, 44.35it/s]
+Loading weights:  54%|#####4    | 576/1065 [00:12<00:10, 45.68it/s]
+Loading weights:  55%|#####4    | 585/1065 [00:13<00:08, 53.61it/s]
+Loading weights:  55%|#####5    | 591/1065 [00:13<00:10, 43.14it/s]
+Loading weights:  56%|#####6    | 601/1065 [00:13<00:08, 52.31it/s]
+Loading weights:  57%|#####6    | 607/1065 [00:13<00:09, 49.47it/s]
+Loading weights:  58%|#####7    | 614/1065 [00:13<00:08, 51.04it/s]
+Loading weights:  58%|#####8    | 620/1065 [00:13<00:09, 48.76it/s]
+Loading weights:  62%|######1   | 657/1065 [00:13<00:03, 123.42it/s]
+Loading weights:  70%|######9   | 741/1065 [00:14<00:01, 301.99it/s]
+Loading weights:  77%|#######7  | 823/1065 [00:14<00:00, 437.35it/s]
+Loading weights:  85%|########4 | 902/1065 [00:14<00:00, 533.39it/s]
+Loading weights:  93%|#########2| 988/1065 [00:14<00:00, 618.68it/s]
+Loading weights: 100%|##########| 1065/1065 [00:14<00:00, 73.91it/s]
+[ndm/head_trace] scoring: VADE text match (--text_match)
+[ndm/head_trace] entity=flags attribute=capital patch_layer=27 positions=full_image blocks=44-46 heads=16x256 rows=64 (23 distinct bases)
+
+==============================================================================
+=== phase 1: differential head trace (2 forwards per batch, no generation)
+==============================================================================
+/root/.local/workspace/python-packages/lib/python3.14/site-packages/pyvene/models/interventions.py:437: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  mask_sigmoid = torch.sigmoid(self.mask / torch.tensor(self.temperature))
+  batch 1/4 traced
+  batch 2/4 traced
+  batch 3/4 traced
+  batch 4/4 traced
+
+top 20 heads by |delta_resid| (how much this head's write to the last token changed when the image was swapped):
+  block.head  delta_resid    delta_z   delta_dla
+44.10            9372.8232    49.7582    -17.9893
+45.1             7779.7388    25.5950     -7.1836
+46.4             6008.2711    24.4452     -7.2007
+44.11            5731.4166    33.0357     11.4235
+45.3             5004.9102    17.9685     -3.4808
+45.0             4806.7930    17.9142      4.7335
+45.2             3506.8823    13.9362      2.3751
+44.2             3219.9456    21.4330      0.0113
+46.1             3087.2896    12.7464     -0.1179
+44.1             2826.2034    14.9911     -0.4914
+46.5             2802.1857    13.0538      3.6969
+46.3             2548.4426    13.6275     -0.0306
+44.4             2415.0609    12.2929     -0.3936
+46.9             1920.2434     8.7980      0.2361
+44.5             1832.6813    10.5809      0.3077
+44.0             1363.6569     8.2795      0.2915
+45.10            1055.4033     5.7943      0.0165
+46.12            1032.5728     6.5635     -0.1537
+46.2              949.1781     5.7298     -0.0960
+45.13             915.3743     3.8463      0.0013
+  top-1   heads sit in blocks: 44x1
+  top-2   heads sit in blocks: 44x1, 45x1
+  top-3   heads sit in blocks: 44x1, 45x1, 46x1
+  top-4   heads sit in blocks: 44x2, 45x1, 46x1
+  top-6   heads sit in blocks: 44x2, 45x3, 46x1
+  top-8   heads sit in blocks: 44x3, 45x4, 46x1
+  top-12  heads sit in blocks: 44x4, 45x4, 46x4
+  top-16  heads sit in blocks: 44x7, 45x4, 46x5
+  top-24  heads sit in blocks: 44x7, 45x7, 46x10
+  top-32  heads sit in blocks: 44x10, 45x9, 46x13
+  top-48  heads sit in blocks: 44x16, 45x16, 46x16
+  (a top-k drawn only from the LAST block(s) localizes the final WRITE, not the image->text read -- installing it is close to writing the answer into the residual one block before the unembedding. Re-run with --blocks restricted to the early window to test the read itself.)
+
+per-block total |delta_resid| (where the read happens):
+  block 44: 28985.0056
+  block 45: 25590.4964
+  block 46: 22083.3239
+
+==============================================================================
+=== phase 1c: read-back identity (batch 1, 3 forwards, no generation)
+==============================================================================
+  residual entering block 44 at the read column, image-patched vs clean: 24.577%
+    -> expected to be nonzero: blocks 27..43 run before this window and are not traced. Read it as how much of the image edit has already reached the read column by block 44.
+
+  o_proj INPUT reads back what was installed: worst 0.00e+00 (block 46)
+    block    clean run   installed run   (o_proj OUTPUT vs W_O @ its captured INPUT)
+       44       0.23%          0.24%
+       45       0.23%          0.24%
+       46       0.23%          0.23%
+
+  final pre-norm residual at the read column, installed-heads run vs:
+    the image-patched run: 34.484%   <-- the identity; must be ~0
+    the CLEAN run:         16.229%   <-- ~0 means the patch changed NOTHING
+  -> diverges, and --blocks is missing downstream block(s) [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 47], which explains it: their attention at the read column still sees the CLEAN image. Re-run with --blocks 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47.
+
+==============================================================================
+=== phase 1b: connectivity + block-everything
+==============================================================================
+  patch telemetry (did the hook fire, and did it write anything?):
+    block 44: prefill_calls=4 decode_skips=28 seq_len=287 max|delta|=14.6875
+    block 45: prefill_calls=4 decode_skips=28 seq_len=287 max|delta|=7.7188
+    block 46: prefill_calls=4 decode_skips=28 seq_len=287 max|delta|=8.2500
+  -> connected: reached on 12 prefill call(s), changed the tensor at all 3 blocks
+
+  image patch + ALL 48 heads ZEROED: cause= 96.9% base_kept=  0.0%
+  (compare against the image-patch-only row in phase 2. Zeroing every traced head at the last token severs every path by which the patched image can reach that position after block 44, so cause here SHOULD fall to the unhooked floor. If it does not, either --blocks is too narrow or the read does not go through the last token's attention -- and that would be the finding.)
+
+==============================================================================
+=== phase 2: cumulative knockout under the image patch (path patching)
+==============================================================================
+  unhooked:                       cause=  0.0% base_kept= 96.9%
+  image patch only (k=0):         cause= 96.9% base_kept=  0.0%   <-- the effect being traced
+  restore top-1   heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-2   heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-3   heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-4   heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-6   heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-8   heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-12  heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-16  heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-24  heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-32  heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore top-48  heads:            cause= 96.9% base_kept=  0.0%  (recovered  0.0% of the effect)
+  restore 8 RANDOM heads (null):   cause= 96.9% base_kept=  0.0%
+
+  top-8 vs random-8 gap: +0.0% of cause. A gap near zero means the phase-1 ranking is NOT carrying information and the curve above says nothing about which heads matter.
+
+==============================================================================
+=== phase 3: sufficiency -- patch ONLY these heads, no image patch
+==============================================================================
+  The mirror of phase 2. Instead of removing a head's contribution from a fully patched run, this INSTALLS it into an otherwise clean one: the image is NOT swapped, and the selected heads are forced to the values they took when it was. Necessity (phase 2) is the question redundancy breaks; sufficiency is not, so a small set reproducing the effect here is localization even if the knockout curve is flat.
+
+  nothing patched (k=0):          cause=  0.0% base_kept= 96.9%   <-- must match the unhooked row above
+  ALL 48 traced heads:           cause=  0.0% base_kept= 96.9%   <-- a PARTIAL ceiling: downstream block(s) [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 47] are not traced, so their attention still reads the clean image
+  patch top-1   heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-2   heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-3   heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-4   heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-6   heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-8   heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-12  heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-16  heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-24  heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-32  heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch top-48  heads:              cause=  0.0% base_kept= 96.9%  ( 0.0% of this arm's ceiling)
+  patch 8 RANDOM heads (null):     cause=  0.0% base_kept= 96.9%   <-- same heads as phase 2's null
+
+  top-8 vs random-8: 0.0% vs 0.0% of cause.
+
+  block-matched random heads (3 draws per k):
+  k=1   random_block cause mean=  0.0% max=  0.0%   (top-1: 0.0%)
+  k=2   random_block cause mean=  0.0% max=  0.0%   (top-2: 0.0%)
+  k=3   random_block cause mean=  0.0% max=  0.0%   (top-3: 0.0%)
+  k=4   random_block cause mean=  0.0% max=  0.0%   (top-4: 0.0%)
+  k=6   random_block cause mean=  0.0% max=  0.0%   (top-6: 0.0%)
+  k=8   random_block cause mean=  0.0% max=  0.0%   (top-8: 0.0%)
+  k=12  random_block cause mean=  0.0% max=  0.0%   (top-12: 0.0%)
+  k=16  random_block cause mean=  0.0% max=  0.0%   (top-16: 0.0%)
+  k=24  random_block cause mean=  0.0% max=  0.0%   (top-24: 0.0%)
+  k=32  random_block cause mean=  0.0% max=  0.0%   (top-32: 0.0%)
+  k=48  random_block cause mean=  0.0% max=  0.0%   (top-48: 0.0%)
+
+==============================================================================
+=== phase 4: shuffled-donor control (is the content row-specific?)
+==============================================================================
+  Each row is given the head outputs ANOTHER row's source flag produced, and scored against its own source gold (`own`), the donor's source gold (`donor`), and its base gold (`kept`). If these heads carry the source's identity, `own` must collapse and `donor` must rise. `own` staying high would mean the effect never depended on which image was patched in.
+       top-1 shuffled:  own=  0.0% donor=  4.7% kept= 96.9%   (unshuffled cause was 0.0%)
+       top-2 shuffled:  own=  0.0% donor=  4.7% kept= 96.9%   (unshuffled cause was 0.0%)
+       top-4 shuffled:  own=  0.0% donor=  4.7% kept= 96.9%   (unshuffled cause was 0.0%)
+       top-8 shuffled:  own=  0.0% donor=  4.7% kept= 96.9%   (unshuffled cause was 0.0%)
+      top-16 shuffled:  own=  0.0% donor=  4.7% kept= 96.9%   (unshuffled cause was 0.0%)
+      ALL 48 shuffled:  own=  0.0% donor=  4.7% kept= 96.9%   (unshuffled cause was 0.0%)
+
+  -> partial: no arm reached the confirmation bar. Best donor rate was 4.7% at top-1 (own=0.0%). These heads carry source-specific content -- the answer stopped being the row's own -- but do not reconstruct the donor's answer, so report it as 'carries identity', not 'sufficient'.
+
+wrote results/x15_cross_model_heads/gemma-3-12b-it/pipeline/flags/capital/head_trace_patch27_blocks44-46_text.json

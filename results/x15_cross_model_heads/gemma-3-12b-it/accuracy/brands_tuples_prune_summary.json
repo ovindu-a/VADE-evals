@@ -1,0 +1,25 @@
+{
+  "model_id": "gemma-3-12b-it",
+  "entity": "brands",
+  "pruned_by": "own_accuracy_prune.py",
+  "attributes": {
+    "hq_country": {
+      "train": {
+        "original_n": 25666,
+        "kept_n": 20535,
+        "dropped_wrong": 5131,
+        "dropped_missing_baseline": 0,
+        "cause_kept": 13343,
+        "iso_kept": 7192
+      },
+      "test": {
+        "original_n": 8335,
+        "kept_n": 6379,
+        "dropped_wrong": 1956,
+        "dropped_missing_baseline": 0,
+        "cause_kept": 2504,
+        "iso_kept": 3875
+      }
+    }
+  }
+}

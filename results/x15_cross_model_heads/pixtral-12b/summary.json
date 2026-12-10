@@ -1,0 +1,430 @@
+{
+  "model": "pixtral-12b",
+  "attributes": {
+    "flags/capital": {
+      "scoring": "text",
+      "skipped": null,
+      "source_read": 0.984375,
+      "n_layers": 40,
+      "patch_layer": 19,
+      "read_end": 33,
+      "handoff_blocks": "19-32",
+      "handoff_depth": "0.47-0.82",
+      "window": "19-32",
+      "window_fallback": null,
+      "warnings": [],
+      "role_checks": {
+        "name_rank": null,
+        "crossmodal": null,
+        "mean_ablation": null
+      },
+      "window_first_src": 0.609375,
+      "image_first_src": 0.953125,
+      "n_first": 64,
+      "heads_per_block": 32,
+      "heads": {
+        "image_swap_cause": 0.96875,
+        "all_traced_heads_cause": 0.609375,
+        "n_traced_heads": 448,
+        "frac": 0.9,
+        "k90": null,
+        "k90_heads": null,
+        "top8_heads": [
+          "32.29",
+          "31.11",
+          "23.25",
+          "24.9",
+          "31.10",
+          "32.14",
+          "24.11",
+          "22.4"
+        ],
+        "null_at_k90": null,
+        "curve": [
+          {
+            "k": 1,
+            "top": 0.0,
+            "frac_of_image": 0.0,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 2,
+            "top": 0.015625,
+            "frac_of_image": 0.016129032258064516,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 3,
+            "top": 0.0625,
+            "frac_of_image": 0.06451612903225806,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 4,
+            "top": 0.28125,
+            "frac_of_image": 0.2903225806451613,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 6,
+            "top": 0.234375,
+            "frac_of_image": 0.24193548387096775,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 8,
+            "top": 0.1875,
+            "frac_of_image": 0.1935483870967742,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 12,
+            "top": 0.4375,
+            "frac_of_image": 0.45161290322580644,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 16,
+            "top": 0.5,
+            "frac_of_image": 0.5161290322580645,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 24,
+            "top": 0.546875,
+            "frac_of_image": 0.5645161290322581,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 32,
+            "top": 0.609375,
+            "frac_of_image": 0.6290322580645161,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 48,
+            "top": 0.59375,
+            "frac_of_image": 0.6129032258064516,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 64,
+            "top": 0.59375,
+            "frac_of_image": 0.6129032258064516,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 96,
+            "top": 0.609375,
+            "frac_of_image": 0.6290322580645161,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 448,
+            "top": 0.609375,
+            "frac_of_image": 0.6290322580645161,
+            "null_mean": null,
+            "null_max": null,
+            "null_draws": 0
+          }
+        ],
+        "n_rows": 64,
+        "blocks": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    "flags/language": {
+      "scoring": "text",
+      "skipped": null,
+      "source_read": 1.0,
+      "n_layers": 40,
+      "patch_layer": 18,
+      "read_end": 32,
+      "handoff_blocks": "18-31",
+      "handoff_depth": "0.45-0.80",
+      "window": "18-31",
+      "window_fallback": null,
+      "warnings": [
+        "only 68.8% of unhooked answers match base_label (the model is wrong about many BASE items, which pruning allows): base_kept and the last-token curve are capped there, so read them relative to that floor"
+      ],
+      "role_checks": {
+        "name_rank": null,
+        "crossmodal": null,
+        "mean_ablation": null
+      },
+      "window_first_src": 0.90625,
+      "image_first_src": 0.984375,
+      "n_first": 64,
+      "heads_per_block": 32,
+      "heads": {
+        "image_swap_cause": 0.984375,
+        "all_traced_heads_cause": 0.90625,
+        "n_traced_heads": 448,
+        "frac": 0.9,
+        "k90": 32,
+        "k90_heads": [
+          "18.20",
+          "31.11",
+          "23.25",
+          "19.22",
+          "19.21",
+          "24.9",
+          "28.13",
+          "22.4",
+          "30.23",
+          "29.4",
+          "26.18",
+          "31.18",
+          "31.10",
+          "31.13",
+          "23.26",
+          "28.27",
+          "26.17",
+          "31.28",
+          "22.24",
+          "27.6",
+          "29.13",
+          "31.19",
+          "27.1",
+          "29.6",
+          "29.29",
+          "24.28",
+          "31.30",
+          "30.19",
+          "24.24",
+          "22.3",
+          "19.31",
+          "23.24"
+        ],
+        "top8_heads": [
+          "18.20",
+          "31.11",
+          "23.25",
+          "19.22",
+          "19.21",
+          "24.9",
+          "28.13",
+          "22.4"
+        ],
+        "null_at_k90": {
+          "mean": 0.0,
+          "max": 0.0,
+          "draws": 3
+        },
+        "curve": [
+          {
+            "k": 1,
+            "top": 0.046875,
+            "frac_of_image": 0.047619047619047616,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 2,
+            "top": 0.09375,
+            "frac_of_image": 0.09523809523809523,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 3,
+            "top": 0.203125,
+            "frac_of_image": 0.20634920634920634,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 4,
+            "top": 0.171875,
+            "frac_of_image": 0.1746031746031746,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 6,
+            "top": 0.78125,
+            "frac_of_image": 0.7936507936507936,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 8,
+            "top": 0.84375,
+            "frac_of_image": 0.8571428571428571,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 12,
+            "top": 0.875,
+            "frac_of_image": 0.8888888888888888,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 16,
+            "top": 0.859375,
+            "frac_of_image": 0.873015873015873,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 24,
+            "top": 0.875,
+            "frac_of_image": 0.8888888888888888,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 32,
+            "top": 0.90625,
+            "frac_of_image": 0.9206349206349206,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 48,
+            "top": 0.890625,
+            "frac_of_image": 0.9047619047619048,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 64,
+            "top": 0.90625,
+            "frac_of_image": 0.9206349206349206,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 96,
+            "top": 0.890625,
+            "frac_of_image": 0.9047619047619048,
+            "null_mean": 0.0,
+            "null_max": 0.0,
+            "null_draws": 3
+          },
+          {
+            "k": 448,
+            "top": 0.90625,
+            "frac_of_image": 0.9206349206349206,
+            "null_mean": null,
+            "null_max": null,
+            "null_draws": 0
+          }
+        ],
+        "n_rows": 64,
+        "blocks": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "k90_frac_of_model_heads": 0.025
+      }
+    }
+  },
+  "accuracy": {
+    "flags": {
+      "calling_code": {
+        "n": 504,
+        "correct": 351,
+        "accuracy": 0.6964285714285714
+      },
+      "capital": {
+        "n": 504,
+        "correct": 369,
+        "accuracy": 0.7321428571428571
+      },
+      "currency": {
+        "n": 504,
+        "correct": 363,
+        "accuracy": 0.7202380952380952
+      },
+      "language": {
+        "n": 504,
+        "correct": 369,
+        "accuracy": 0.7321428571428571
+      }
+    },
+    "brands": {
+      "founded_year": {
+        "n": 640,
+        "correct": 342,
+        "accuracy": 0.534375
+      },
+      "hq_country": {
+        "n": 640,
+        "correct": 467,
+        "accuracy": 0.7296875
+      },
+      "industry": {
+        "n": 635,
+        "correct": 463,
+        "accuracy": 0.7291338582677165
+      }
+    }
+  }
+}

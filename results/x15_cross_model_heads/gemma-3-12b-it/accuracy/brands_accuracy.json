@@ -1,0 +1,96 @@
+{
+  "model_id": "google/gemma-3-12b-it",
+  "entity": "brands",
+  "by": {
+    "founded_year": {
+      "n": 640,
+      "correct": 469,
+      "accuracy": 0.7328125
+    },
+    "founded_year/founded_year_prefill_v1": {
+      "n": 128,
+      "correct": 93,
+      "accuracy": 0.7265625
+    },
+    "founded_year/founded_year_prefill_v2": {
+      "n": 128,
+      "correct": 95,
+      "accuracy": 0.7421875
+    },
+    "founded_year/founded_year_prefill_v3": {
+      "n": 128,
+      "correct": 93,
+      "accuracy": 0.7265625
+    },
+    "founded_year/founded_year_prefill_v4": {
+      "n": 128,
+      "correct": 93,
+      "accuracy": 0.7265625
+    },
+    "founded_year/founded_year_prefill_v5": {
+      "n": 128,
+      "correct": 95,
+      "accuracy": 0.7421875
+    },
+    "hq_country": {
+      "n": 640,
+      "correct": 481,
+      "accuracy": 0.7515625
+    },
+    "hq_country/hq_country_prefill_v1": {
+      "n": 128,
+      "correct": 122,
+      "accuracy": 0.953125
+    },
+    "hq_country/hq_country_prefill_v2": {
+      "n": 128,
+      "correct": 122,
+      "accuracy": 0.953125
+    },
+    "hq_country/hq_country_prefill_v3": {
+      "n": 128,
+      "correct": 58,
+      "accuracy": 0.453125
+    },
+    "hq_country/hq_country_prefill_v4": {
+      "n": 128,
+      "correct": 121,
+      "accuracy": 0.9453125
+    },
+    "hq_country/hq_country_prefill_v5": {
+      "n": 128,
+      "correct": 58,
+      "accuracy": 0.453125
+    },
+    "industry": {
+      "n": 635,
+      "correct": 568,
+      "accuracy": 0.8944881889763779
+    },
+    "industry/industry_prefill_v1": {
+      "n": 127,
+      "correct": 113,
+      "accuracy": 0.889763779527559
+    },
+    "industry/industry_prefill_v2": {
+      "n": 127,
+      "correct": 114,
+      "accuracy": 0.8976377952755905
+    },
+    "industry/industry_prefill_v3": {
+      "n": 127,
+      "correct": 112,
+      "accuracy": 0.8818897637795275
+    },
+    "industry/industry_prefill_v4": {
+      "n": 127,
+      "correct": 114,
+      "accuracy": 0.8976377952755905
+    },
+    "industry/industry_prefill_v5": {
+      "n": 127,
+      "correct": 115,
+      "accuracy": 0.905511811023622
+    }
+  }
+}
