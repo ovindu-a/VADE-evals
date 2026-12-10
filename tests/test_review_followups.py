@@ -277,3 +277,34 @@ def test_router_heads_dla_rank(tmp_path):
     assert cc.router_heads(str(p), 2) == [(19, 1), (20, 2)]                       # default unchanged
     assert cc.router_heads(str(p), 2, rank_by="delta_dla") == [(20, 2), (21, 3)]  # |dla| order
     assert cc.router_heads(str(p), 1, exclude=[(20, 2)], rank_by="delta_dla") == [(21, 3)]
+
+
+# ---------------------------------------------------------------------------
+# X28 fix: per-condition own golds (Idefics3 answers images lowercase, text capitalised)
+# ---------------------------------------------------------------------------
+
+def test_condition_rows_join_keeps_each_conditions_tokens():
+    img = [{"row_index": 0, "base": "LU", "source": "FR", "attribute": "language", "prefix": [], "base_tok": 1,
+            "src_tok": 2, "base_label": "Luxembourgish", "source_label": "French"},
+           {"row_index": 1, "base": "DE", "source": "FR", "attribute": "language", "prefix": [9], "base_tok": 3,
+            "src_tok": 4, "base_label": "German", "source_label": "French"},
+           {"row_index": 2, "base": "IT", "source": "FR", "attribute": "language", "prefix": [], "base_tok": 5,
+            "src_tok": 6, "base_label": "Italian", "source_label": "French"}]
+    txt = [{"base": "LU", "source": "FR", "attribute": "language", "prefix": [], "base_tok": 11, "src_tok": 12},
+           {"base": "DE", "source": "FR", "attribute": "language", "prefix": [], "base_tok": 13, "src_tok": 14}]
+    rows, dropped = tec.condition_rows(img, txt)
+    assert dropped == 2                                   # DE: prefix lengths differ; IT: no text row
+    assert [r["row_index"] for r in rows] == [0] and rows[0]["base_tok"] == 1
+    assert rows[0]["text"] == {"prefix": [], "base_tok": 11, "src_tok": 12}
+    t = tec.for_cond(rows, "text")[0]
+    assert (t["base_tok"], t["src_tok"]) == (11, 12) and t["base"] == "LU"
+    assert tec.for_cond(rows, "image") is rows
+    plain = [{"prefix": [], "base_tok": 1, "src_tok": 2}]
+    assert tec.for_cond(plain, "text") is plain          # rows without text golds: untouched
+
+
+def test_build_side_uses_text_condition_prefix():
+    m = SimpleNamespace(text_prompt=lambda name, a: (torch.tensor([7, 8, 9]), [1]), pad_id=0, image_id=2)
+    rows = [{"base": "X", "source": "Y", "attribute": "capital", "prefix": [5], "text": {"prefix": [6]}}]
+    side = tec.build_side(m, "text", None, {"X": {"name": "x"}, "Y": {"name": "y"}}, rows, "base")
+    assert side["ids"][0].tolist() == [7, 8, 9, 6]

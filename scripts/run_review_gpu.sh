@@ -6,6 +6,8 @@
 #   bash scripts/run_review_gpu.sh session1               # P0 Qwen steps: x16 x17 x30 x18 x21 x22 (+ x20)
 #   bash scripts/run_review_gpu.sh session2               # P1/P2 Qwen steps: x31 x19 x23 x24 x25 x26 x29
 #   bash scripts/run_review_gpu.sh idefics3               # x27 x28 (Idefics3-8B-Llama3; prunes first if needed)
+#   bash scripts/run_review_gpu.sh lane1                  # batch 5: x28 (Idefics3 chain, own golds)
+#   bash scripts/run_review_gpu.sh lane2                  # batch 5: x23, then x32 (Pixtral / Gemma-3 gate)
 #   bash scripts/run_review_gpu.sh x16 x20                # any steps by name
 #
 # DRY=1 bash scripts/run_review_gpu.sh <steps>: validate every command (--dry_run where the script has
@@ -298,17 +300,20 @@ x27() {  # R20: Idefics3 two-wave windows; phase 3 at k = 10/12/14 on the two-wa
 x28() {  # R21: the shared-circuit chain on Idefics3 -- handoff curves both modalities, head install,
          # image<->text interchange (movers + late MLPs), late-MLP freeze
   idefics3_prep
-  # First text_entity_contrast run on Idefics3 anywhere: a small pass of every phase before the real one.
-  # 16 pairs, not 4: at ~63% image accuracy only ~0.4 pairs per pair are eligible (base AND source
-  # answered correctly), and 4 pairs gave zero image rows, which stops the run before any phase.
+  # Golds: Idefics3 answers flags IMAGE prompts in lowercase (' luxembourg.') and TEXT prompts capitalised,
+  # so the stored-label token golds made every image row ineligible (the 2026-12-09 smoke: 0 image rows,
+  # `entity-site curve never transfers`). --own_golds scores against the model's own answers and
+  # --condition_golds lets each condition keep its own answer tokens. New output dirs: the failed smokes
+  # under smoke/x28_idefics3* are kept as they are.
+  local G=(--own_golds --condition_golds)
   run x28_smoke_idefics3 $PY methods/text_entity_contrast.py --model_id $IM --entity flags --movers $IDF_MOVERS \
-      --attributes language --layers 4 16 --phases accuracy curves heads freeze crossmodal \
+      "${G[@]}" --attributes language --layers 4 16 --phases accuracy curves heads freeze crossmodal \
       --freeze readout:23-31 --freeze_values base mean other --crossmodal_mlp 23-31 --n_pairs 16 \
-      --out_dir $R/smoke/x28_idefics3
+      --out_dir $R/smoke/x28_idefics3_owngolds
   run x28_chain_idefics3 $PY methods/text_entity_contrast.py --model_id $IM --entity flags --movers $IDF_MOVERS \
-      --layers $IDF_LAYERS --phases accuracy curves heads freeze crossmodal \
+      "${G[@]}" --layers $IDF_LAYERS --phases accuracy curves heads freeze crossmodal \
       --freeze readout:16-22 readout:23-31 entity:+0-+5 --freeze_values base mean other \
-      --crossmodal_mlp 23-31 --n_pairs 64 $(bs "$BS_TEC") --out_dir $R/x28_chain_idefics3/flags
+      --crossmodal_mlp 23-31 --n_pairs 128 $(bs "$BS_TEC") --out_dir $R/x28_chain_idefics3_owngolds/flags
 }
 
 # ================================================================ smoke
@@ -339,13 +344,34 @@ smoke() {  # every changed path at tiny size; outputs under $R/smoke (delete fre
       --positions_list seq:before idx:0 idx:63 --layers 0 --n_rows 4 --out_suffix _x25smoke
 }
 
-[ $# -gt 0 ] || { echo "usage: $0 smoke|session1|session2|idefics3|x16..x31 ..."; exit 1; }
+x32() {  # batch 5: the gate for a third language-model family (X15's first two stages, off molab).
+         # Per model: verify_sites (are the hooks on the right tensors) and own_accuracy_prune (does it
+         # recognise our entities; writes pruned tuples under ../VADE/models/<slug>/, which every later
+         # step needs). Pixtral first (not gated); Gemma-3 needs HF_TOKEN from an account that accepted
+         # its licence. A failure is reported and the lane moves on to the next model.
+  local m L
+  for m in mistral-community/pixtral-12b:20 google/gemma-3-12b-it:24; do
+    L=${m##*:}; m=${m%:*}
+    local slug; slug=$(basename "$m")
+    { run "x32_verify_$slug" $PY methods/ndm/verify_sites.py --model_id $m --entity flags --attribute language \
+          --layer $L --positions full_image &&
+      run "x32_prune_flags_$slug" $PY methods/own_accuracy_prune.py --model_id $m --entities flags \
+          --attributes $ATTRS $(bs "$BS_PIPE") &&
+      run "x32_prune_brands_$slug" $PY methods/own_accuracy_prune.py --model_id $m --entities brands \
+          --attributes hq_country $(bs "$BS_PIPE"); } || echo "    !! x32: $m FAILED -- see its log; continuing"
+  done
+}
+
+[ $# -gt 0 ] || { echo "usage: $0 smoke|session1|session2|followup|lane1|lane2|idefics3|x16..x32 ..."; exit 1; }
 for step in "$@"; do
   case $step in
     session1) x16; x17; x30; x18; x20; x21; x22 ;;
     session2) x31; x19; x23; x24; x25; x26; x29 ;;
+    followup) x31; x29; x19; x23 ;;         # batch 5: the session-2 steps that close claims (PAPER_RUNBOOK)
     idefics3) x27; x28 ;;
-    smoke|x16|x17|x18|x19|x20|x21|x22|x23|x24|x25|x26|x27|x28|x29|x30|x31|idefics3_prep) $step ;;
+    lane1) x28 ;;                           # batch 5 (PAPER_RUNBOOK §Batch 5)
+    lane2) x23; x32 ;;
+    smoke|x16|x17|x18|x19|x20|x21|x22|x23|x24|x25|x26|x27|x28|x29|x30|x31|x32|idefics3_prep) $step ;;
     *) echo "unknown step: $step"; exit 1 ;;
   esac
 done

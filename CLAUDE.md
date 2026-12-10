@@ -942,6 +942,10 @@ New options, all defaulting to the old behaviour (tests: `tests/test_review_foll
   `--question_donor text` (R15b, X31): the question donor Q is the text prompt naming C (left-packed,
   captured at its own last column), so routers are interchanged image<-text. Both omitted from
   summary.json's config at their defaults. Launcher steps x30 (session1) / x31 (session2).
+- `text_entity_contrast --own_golds --condition_golds` (X28 fix): flags with the model's own answers as golds,
+  and each condition (image / text) scored at its OWN divergence tokens (`condition_rows` stores the text golds
+  under `r["text"]`; `for_cond(rows, cond)` swaps them in for every readout and prefix append). For Idefics3,
+  which answers images in lowercase and text capitalised. Both default off; summary.json omits them then.
 - `route_knockout` part suffix `#movers` / `#B.H,...` (R13): `EdgeKnockout(heads=...)` cuts only those
   heads' edges. The head list rides inside the part's group string (`split_group`), so parts stay
   3-tuples and every earlier spec parses identically.

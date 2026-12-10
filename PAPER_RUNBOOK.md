@@ -1140,10 +1140,19 @@ readout:16-22 readout:23-31 entity:+0-+5 --freeze_values base mean other --cross
 23-31 = circuit_windows' late-MLP span for Idefics3. Image entity site = every image column (the object-only
 site is Qwen geometry and is refused on other models).
 
-**Self-checks:** 1. image and text accuracy printed and comparable to X3's. 2. `install:movers<-cross:self` and
+**Golds (fix of 2026-12-10, after batch 4's smoke failed twice with 0 image rows).** Idefics3 answers flags
+image prompts in lowercase (`' luxembourg.'`) and text prompts capitalised, so stored-label token golds made
+every image row ineligible. The step now passes `--own_golds --condition_golds`: golds are the model's own clean
+answers (VADE's matcher must accept both base and source in BOTH conditions), and each condition is read at its
+OWN divergence tokens. Rows need equal divergence-prefix length across conditions (installs cross conditions).
+`rows_dropped.modality_mismatch` in summary.json counts the rest. 128 pairs (was 64), since ~40% of pairs survive
+at 63% image accuracy. New output dirs `smoke/x28_idefics3_owngolds` and `x28_chain_idefics3_owngolds/flags`; the
+failed smokes stay where they are.
+
+**Self-checks:** 1. image and text accuracy printed and comparable to X3's. 1b. `pair rows` > 100 after drops. 2. `install:movers<-cross:self` and
 `install:mlp23-31<-cross:self` keep the base answer.
 
-**Outputs:** `results/review_gpu/x28_chain_idefics3/flags/`.
+**Outputs:** `results/review_gpu/x28_chain_idefics3_owngolds/flags/`.
 
 **Report back:** curves (entity / readout per condition, L_e), heads (top-10 per condition, overlap, the
 image-movers-into-text install), freeze tables, crossmodal (representation top-1 by layer; mover and MLP
@@ -1210,6 +1219,31 @@ counted. 3. `compose_random` near 0.
 **Report back:** `routers` C.A and `compose` B.A, eligible-distinct rows, next to the image-donor numbers
 (flags: `results/circuit_compose/flags`; brands/celebrities: X13); the fraction of rows ineligible because
 the text donor itself answered wrongly.
+
+### X32. Gate for a third language-model family: Pixtral-12B and Gemma-3-12B (batch 5)
+
+**Question.** Do Pixtral-12B (Mistral-Nemo LM) and Gemma-3-12B (Gemma LM) recognise our entities well enough to
+run the circuit on, and do the hooks land on the right tensors? X15's first two stages, moved off molab (whose
+sandbox was reclaimed twice at ~2 h on Gemma-3-12B, so X15 never returned results).
+
+**Run:** `x32` -- per model, `verify_sites --positions full_image --layer L/2` (Pixtral 20 of 40, Gemma 24 of 48),
+then `own_accuracy_prune` on flags (all four attributes) and brands (hq_country). Pixtral first; a failing model is
+reported and skipped. Gemma needs `HF_TOKEN` from an account that accepted the Gemma-3 licence.
+
+**Self-checks:** 1. `verify_sites`: every site "all checks passed". 2. the `[flags] accuracy:` line is printed.
+
+**Outputs:** pruned tuples and accuracy under `../VADE/models/<slug>/` (not committed from this repo), logs
+`logs/review_gpu/x32_*`.
+
+**Report back:** verify_sites result per model; clean accuracy per attribute, and rows kept after pruning, for
+both models next to Qwen's and Idefics3's. Decision rule: run the full chain next on the model with the higher
+flags accuracy, preferring Pixtral (causal image attention, like Qwen) when within ~10 points.
+
+### Batch 5 (2026-12-10): two lanes on one A100 80 GB
+
+`GPU=a100`; lane 1 = `lane1` (X28 with own golds, Idefics3); lane 2 = `lane2` (X23 on Qwen, then X32). X29,
+X19, X31 and X24-X26 are deferred: the held-out mover selection already answers most of X29, and the others are
+not needed for the claims as worded.
 
 ## 4. Report
 

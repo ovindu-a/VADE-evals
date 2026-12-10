@@ -126,6 +126,15 @@ DEFAULT_FREEZE = ["readout:16-22", "readout:23-26", "readout:22-27", "entity:+0-
 # Batches
 # ---------------------------------------------------------------------------
 
+def for_cond(rows, cond):
+    """--condition_golds: a row may carry TEXT-condition golds under r["text"] (prefix /
+    base_tok / src_tok); this returns the rows as seen by `cond`. Rows without one are
+    returned unchanged, so every other run is untouched."""
+    if cond != "text" or not any("text" in r for r in rows):
+        return rows
+    return [{**r, **r["text"]} if "text" in r else r for r in rows]
+
+
 def chunk_rows(rows, batch_size):
     """Group by (prefix length, attribute): equal appended length, and a batch's
     leave-one-out mean then averages over countries asked the SAME question."""
@@ -162,6 +171,7 @@ def build_side(m, cond, entity_dir, items, rows, who, text_site="last", image_in
     names of EQUAL token length per row -- main() filters the pairs to guarantee it."""
     import torch
     from methods.circuit_common import cat_extra, left_pack
+    rows = for_cond(rows, cond)
     k = len(rows[0]["prefix"])
     seqs, extras, ent_offs = [], [], []
     for r in rows:
@@ -353,17 +363,40 @@ def modality_agree(rows, text_answers, image_answers):
     return keep, len(rows) - len(keep)
 
 
+def condition_rows(img_rows, txt_rows):
+    """--condition_golds: join image-answer rows and text-answer rows on (base, source,
+    attribute). Each condition keeps its OWN answer tokens (Idefics3 answers images in
+    lowercase, text capitalised), stored as the image fields plus r["text"]. Both answers
+    already passed VADE's matcher (own_rows), so they name the same value; the prefix
+    lengths must match, since the readout columns are installed across conditions.
+    -> (rows, number of image rows dropped)."""
+    txt = {(r["base"], r["source"], r["attribute"]): r for r in txt_rows}
+    keep = []
+    for r in img_rows:
+        t = txt.get((r["base"], r["source"], r["attribute"]))
+        if t is None or len(t["prefix"]) != len(r["prefix"]):
+            continue
+        keep.append({**r, "row_index": len(keep),
+                     "text": {"prefix": t["prefix"], "base_tok": t["base_tok"], "src_tok": t["src_tok"]}})
+    return keep, len(img_rows) - len(keep)
+
+
 def own_pair_rows(m, args, entity_dir, items, pairs):
-    """Non-flags rows (module docstring): own-answer golds, agreeing across conditions."""
+    """Own-answer golds (module docstring), agreeing across conditions -- token for token by
+    default, or per condition with --condition_golds."""
     from methods.circuit_common import controlled_prompts
     from methods.route_knockout import own_answers, own_rows
     keys = sorted({x for p in pairs for x in p})
     img = own_answers(m, entity_dir, items, keys, args.attributes, controlled_prompts(args.attributes),
                       args.max_new_tokens, args.batch_size)
     txt = own_text_answers(m, items, keys, args.attributes, args.max_new_tokens, args.batch_size)
-    rows, dropped = own_rows(items, pairs, args.attributes, img,
-                             lambda t: m.tokenizer.decode(t, skip_special_tokens=True))
-    rows, dropped["modality_mismatch"] = modality_agree(rows, txt, img)
+    decode = lambda t: m.tokenizer.decode(t, skip_special_tokens=True)  # noqa: E731
+    rows, dropped = own_rows(items, pairs, args.attributes, img, decode)
+    if getattr(args, "condition_golds", False):
+        txt_rows, _ = own_rows(items, pairs, args.attributes, txt, decode)
+        rows, dropped["modality_mismatch"] = condition_rows(rows, txt_rows)
+    else:
+        rows, dropped["modality_mismatch"] = modality_agree(rows, txt, img)
     return rows, dropped
 
 
@@ -373,7 +406,7 @@ def run_curves(m, args, batch_sides, rows):
     recs = []
 
     def emit(cond, arm, logits):
-        for r, met in zip(rows, readout_metrics(logits, rows)):
+        for r, met in zip(rows, readout_metrics(logits, for_cond(rows, cond))):
             recs.append({"row_index": r["row_index"], "attribute": r["attribute"], "cond": cond, "arm": arm, **met})
 
     for cond in CONDITIONS:
@@ -645,7 +678,7 @@ def phase_crossmodal(m, args, entity_dir, items, chunks, sides, readout_metrics)
                     arms.append(("install:movers<-cross:self",
                                  head_install(m, base, movers, dev(cap[d_cond]["base"][0]))))
             for arm, logits in arms:
-                for r, met in zip(chunk, readout_metrics(logits.cpu(), chunk)):
+                for r, met in zip(chunk, readout_metrics(logits.cpu(), for_cond(chunk, r_cond))):
                     recs.append({"row_index": r["row_index"], "attribute": r["attribute"], "cond": r_cond,
                                  "arm": arm, **met})
         if mlp_blocks:
@@ -668,7 +701,7 @@ def phase_crossmodal(m, args, entity_dir, items, chunks, sides, readout_metrics)
                 for arm, vals in arms:
                     logits = m.forward(base["ids"], base["mask"], base["extra"],
                                        hooks=mlp_freeze_hooks(m, base, "readout", mlp_blocks, vals)).logits[:, -1]
-                    for r, met in zip(chunk, readout_metrics(logits.cpu(), chunk)):
+                    for r, met in zip(chunk, readout_metrics(logits.cpu(), for_cond(chunk, r_cond))):
                         recs.append({"row_index": r["row_index"], "attribute": r["attribute"], "cond": r_cond,
                                      "arm": arm, **met})
         print(f"  crossmodal/install {i + 1}/{len(chunks)}", flush=True)
@@ -705,6 +738,13 @@ def main():
                     help="Text entity columns: the name's LAST token (Geva/Meng's subject position, "
                          "default) or EVERY name token -- the closer analogue of patching all image "
                          "tokens, at the cost of keeping only pairs whose names tokenize to equal length.")
+    ap.add_argument("--own_golds", action="store_true",
+                    help="flags: golds = the model's own clean answers (as every other entity already uses), "
+                         "not the stored labels. Needed for Idefics3, which answers flags in lowercase.")
+    ap.add_argument("--condition_golds", action="store_true",
+                    help="With own golds: each condition keeps its OWN answer tokens (rows need both answers "
+                         "VADE-correct and equal divergence-prefix length) instead of requiring image and text "
+                         "answers to match token for token. Idefics3: lowercase image vs capitalised text.")
     ap.add_argument("--head_ks", type=int, nargs="+", default=[5, 10, 20])
     ap.add_argument("--movers", default=None, help="Default (flags only): common10.")
     ap.add_argument("--mover_subsets", action="store_true",
@@ -743,6 +783,8 @@ def main():
         ap.error(f"{args.entity} attributes are {entity_attributes(args.entity)}")
     args.out_dir = args.out_dir or os.path.join(REPO_ROOT, "results", "text_entity_contrast", args.entity)
 
+    if args.condition_golds and not uses_own_golds(args.entity, args.own_golds):
+        ap.error("--condition_golds needs own-answer golds: add --own_golds for flags")
     entity_dir, items, gt_sha = load_entity(args.vade_root, args.entity)
     image_index = image_entity_index(entity_dir, args.image_entity_site)
     pairs = sample_pairs(items, args.n_pairs, args.seed)
@@ -754,7 +796,7 @@ def main():
     print(f"  example text prompt: {text_question(*example, args.text_order)!r}")
     if image_index is not None:
         print(f"  image entity site: {args.image_entity_site} = {len(image_index[1])} of {image_index[0]} image tokens")
-    if uses_own_golds(args.entity):
+    if uses_own_golds(args.entity, args.own_golds):
         print("  golds: the model's own clean answers, kept where image and text runs agree to the divergence token")
     if "crossmodal" in args.phases:
         print(f"  crossmodal: {len(items)} countries x {len(args.attributes)} attributes per condition for the "
@@ -770,7 +812,8 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
     # mover_subsets is left out of the config when off, so default runs write the same summary.json as before.
     # So are the R9/R14/R15 options at their defaults.
-    added = {"image_entity_site": "image", "text_order": "default", "crossmodal_mlp": None}
+    added = {"image_entity_site": "image", "text_order": "default", "crossmodal_mlp": None,
+             "own_golds": False, "condition_golds": False}
     report = {"config": {k: v for k, v in vars(args).items()
                          if k != "dry_run" and not (k == "mover_subsets" and not v)
                          and not (k == "entity" and v == "flags") and not (k in added and v == added[k])},
@@ -781,7 +824,7 @@ def main():
         report["accuracy"] = phase_accuracy(m, args, entity_dir, items)
         write_json(os.path.join(args.out_dir, "summary.json"), report)
 
-    if uses_own_golds(args.entity):
+    if uses_own_golds(args.entity, args.own_golds):
         rows, dropped = own_pair_rows(m, args, entity_dir, items, pairs)
         print(f"  {len(rows)} pair rows (dropped: {dropped})")
         report["rows_dropped"] = dropped
@@ -883,14 +926,14 @@ def main():
                 base, _ = sd[cond]
                 zp, lc, lp, ls = entry[cond]
                 for arm, logits in (("clean", lc), ("source_clean", ls), ("entity_patch", lp)):
-                    for r, met in zip(chunk, readout_metrics(logits, chunk)):
+                    for r, met in zip(chunk, readout_metrics(logits, for_cond(chunk, cond))):
                         head_recs.append({"row_index": r["row_index"], "attribute": r["attribute"], "cond": cond,
                                           "arm": arm, **met})
                 for name, heads in head_sets[cond].items():
                     if not heads:
                         continue
                     logits = head_install(m, base, heads, {b: v.to(m.model.device) for b, v in zp.items()})
-                    for r, met in zip(chunk, readout_metrics(logits.cpu(), chunk)):
+                    for r, met in zip(chunk, readout_metrics(logits.cpu(), for_cond(chunk, cond))):
                         head_recs.append({"row_index": r["row_index"], "attribute": r["attribute"], "cond": cond,
                                           "arm": f"install:{name}", **met})
         report["heads"] = {}
@@ -931,7 +974,7 @@ def main():
                 emit = lambda arm, lg, keep=None: frz_recs.extend(  # noqa: E731
                     {"row_index": r["row_index"], "attribute": r["attribute"], "cond": cond, "arm": arm, **met,
                      **({"other": chunk[perm[j]]["base"]} if arm.endswith("@other") else {})}
-                    for j, (r, met) in enumerate(zip(chunk, readout_metrics(lg, chunk)))
+                    for j, (r, met) in enumerate(zip(chunk, readout_metrics(lg, for_cond(chunk, cond))))
                     if keep is None or keep[j])
                 emit("clean", m.forward(base["ids"], base["mask"], base["extra"]).logits[:, -1])
                 emit("source_clean", m.forward(src["ids"], src["mask"], src["extra"]).logits[:, -1])
