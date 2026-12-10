@@ -1,0 +1,129 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[readout_jacobian] celebrities phase=all site=mlp_hidden: every neuron of blocks [23, 24, 25, 26]
+  mlp_hidden: d = 18944 per block; the sketch is ~24 rows per attribute, so a rank cap of 16 is 0.08% of the space (chance for every cross/reach number below). readout_fit.pt ~ 0.0 GB.
+  attributes: ['nationality', 'occupation']; fit on 6 train items x templates ['v1', 'v2', 'v3', 'v4'] x 1 probes = 48 sketch rows
+  -> results/review_gpu/smoke/x18
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<07:30,  1.62it/s]Loading weights:   0%|          | 2/729 [00:01<08:06,  1.50it/s]Loading weights:   1%|          | 5/729 [00:01<02:47,  4.31it/s]Loading weights:   1%|▏         | 10/729 [00:01<01:12,  9.89it/s]Loading weights:   2%|▏         | 16/729 [00:01<00:45, 15.62it/s]Loading weights:   3%|▎         | 22/729 [00:01<00:32, 22.02it/s]Loading weights:   4%|▍         | 29/729 [00:02<00:25, 26.94it/s]Loading weights:   5%|▍         | 34/729 [00:02<00:22, 31.03it/s]Loading weights:   5%|▌         | 39/729 [00:02<00:19, 34.74it/s]Loading weights:   6%|▌         | 44/729 [00:02<00:20, 32.70it/s]Loading weights:   7%|▋         | 52/729 [00:02<00:16, 41.00it/s]Loading weights:   8%|▊         | 57/729 [00:02<00:18, 36.69it/s]Loading weights:   9%|▉         | 64/729 [00:02<00:15, 42.03it/s]Loading weights:   9%|▉         | 69/729 [00:03<00:17, 37.24it/s]Loading weights:  10%|█         | 75/729 [00:03<00:18, 34.43it/s]Loading weights:  11%|█         | 82/729 [00:03<00:15, 41.12it/s]Loading weights:  12%|█▏        | 88/729 [00:03<00:19, 32.29it/s]Loading weights:  14%|█▎        | 100/729 [00:03<00:13, 46.26it/s]Loading weights:  15%|█▍        | 106/729 [00:03<00:15, 41.25it/s]Loading weights:  15%|█▌        | 112/729 [00:04<00:13, 44.48it/s]Loading weights:  16%|█▌        | 118/729 [00:04<00:15, 39.72it/s]Loading weights:  17%|█▋        | 123/729 [00:04<00:14, 40.42it/s]Loading weights:  18%|█▊        | 128/729 [00:04<00:17, 35.31it/s]Loading weights:  19%|█▊        | 136/729 [00:04<00:13, 42.42it/s]Loading weights:  19%|█▉        | 141/729 [00:04<00:15, 37.65it/s]Loading weights:  20%|██        | 148/729 [00:05<00:13, 42.30it/s]Loading weights:  21%|██        | 153/729 [00:05<00:15, 36.72it/s]Loading weights:  22%|██▏       | 160/729 [00:05<00:13, 41.80it/s]Loading weights:  23%|██▎       | 165/729 [00:05<00:15, 37.13it/s]Loading weights:  24%|██▎       | 172/729 [00:05<00:13, 42.17it/s]Loading weights:  24%|██▍       | 177/729 [00:05<00:15, 36.45it/s]Loading weights:  25%|██▌       | 184/729 [00:05<00:13, 41.00it/s]Loading weights:  26%|██▌       | 189/729 [00:06<00:15, 35.72it/s]Loading weights:  27%|██▋       | 196/729 [00:06<00:13, 40.78it/s]Loading weights:  28%|██▊       | 201/729 [00:06<00:14, 36.76it/s]Loading weights:  29%|██▊       | 208/729 [00:06<00:15, 33.97it/s]Loading weights:  29%|██▉       | 214/729 [00:06<00:13, 38.40it/s]Loading weights:  30%|███       | 220/729 [00:06<00:11, 42.43it/s]Loading weights:  31%|███       | 225/729 [00:07<00:13, 37.85it/s]Loading weights:  32%|███▏      | 232/729 [00:07<00:13, 35.65it/s]Loading weights:  33%|███▎      | 238/729 [00:07<00:12, 40.10it/s]Loading weights:  33%|███▎      | 244/729 [00:07<00:11, 43.97it/s]Loading weights:  34%|███▍      | 249/729 [00:07<00:12, 37.33it/s]Loading weights:  35%|███▌      | 256/729 [00:07<00:11, 42.52it/s]Loading weights:  36%|███▌      | 261/729 [00:07<00:12, 36.71it/s]Loading weights:  37%|███▋      | 268/729 [00:08<00:10, 42.39it/s]Loading weights:  37%|███▋      | 273/729 [00:08<00:12, 36.67it/s]Loading weights:  38%|███▊      | 280/729 [00:08<00:12, 36.67it/s]Loading weights:  39%|███▉      | 286/729 [00:08<00:10, 40.56it/s]Loading weights:  40%|████      | 292/729 [00:08<00:09, 44.45it/s]Loading weights:  41%|████      | 297/729 [00:08<00:11, 38.00it/s]Loading weights:  42%|████▏     | 304/729 [00:09<00:09, 42.78it/s]Loading weights:  42%|████▏     | 309/729 [00:09<00:11, 37.96it/s]Loading weights:  43%|████▎     | 316/729 [00:09<00:09, 41.50it/s]Loading weights:  44%|████▍     | 321/729 [00:09<00:10, 37.10it/s]Loading weights:  45%|████▍     | 328/729 [00:09<00:09, 42.78it/s]Loading weights:  46%|████▌     | 333/729 [00:09<00:10, 36.45it/s]Loading weights:  51%|█████     | 369/729 [00:09<00:03, 104.47it/s]Loading weights:  57%|█████▋    | 417/729 [00:10<00:01, 190.81it/s]Loading weights:  64%|██████▍   | 465/729 [00:10<00:01, 260.93it/s]Loading weights:  70%|███████   | 513/729 [00:10<00:00, 317.88it/s]Loading weights:  77%|███████▋  | 563/729 [00:10<00:00, 363.46it/s]Loading weights:  84%|████████▎ | 610/729 [00:10<00:00, 391.51it/s]Loading weights:  90%|█████████ | 657/729 [00:10<00:00, 411.04it/s]Loading weights:  96%|█████████▋| 702/729 [00:10<00:00, 422.06it/s]Loading weights: 100%|██████████| 729/729 [00:10<00:00, 67.89it/s] 
+    own answers 16/48
+    own answers 32/48
+    own answers 48/48
+  own nationality/nationality_prefill_v1: 6/6 items with a readout, 4 values, forced-prefix depth {0: 2, 2: 4}
+  own nationality/nationality_prefill_v2: 6/6 items with a readout, 4 values, forced-prefix depth {0: 2, 2: 4}
+  own nationality/nationality_prefill_v3: 6/6 items with a readout, 4 values, forced-prefix depth {0: 2, 2: 4}
+  own nationality/nationality_prefill_v4: 6/6 items with a readout, 5 values, forced-prefix depth {0: 3, 2: 3}
+  own occupation/occupation_prefill_v1: 6/6 items with a readout, 3 values, forced-prefix depth {0: 1, 1: 5}
+  own occupation/occupation_prefill_v2: 6/6 items with a readout, 4 values, forced-prefix depth {0: 2, 1: 4}
+  own occupation/occupation_prefill_v3: 6/6 items with a readout, 3 values, forced-prefix depth {0: 1, 1: 5}
+  own occupation/occupation_prefill_v4: 6/6 items with a readout, 3 values, forced-prefix depth {0: 1, 1: 5}
+  48 probe rows over 6 items; batch 8
+    8/48
+    16/48
+    24/48
+    32/48
+    40/48
+    48/48
+  clean divergence-point-token accuracy among candidates: nationality 95.8%, occupation 95.8%
+  wrote results/review_gpu/smoke/x18/readout_fit.pt
+
+=== block 23 (d=18944) ranks per fold: [{'nationality': 4, 'occupation': 3}, {'nationality': 3, 'occupation': 4}]  [held-out items (2-fold mean)]
+  own-subspace energy held-out vs in-sample (a large gap = the subspace is fitting noise): nationality 0.319/0.904, occupation 0.716/0.906
+  cross-energy r->s = share of r's readout inside s's subspace (chance in brackets):
+      nationality            -- 0.005[0.000]
+       occupation  0.004[0.000]           --
+  shared subspace (k=3) energy: nationality 0.271, occupation 0.565
+  reach[readout] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.319   0.004   sel  78.87
+       occupation    0.005   0.716   sel 142.03
+  reach[isolated] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.315   0.001   sel 390.17
+       occupation    0.003   0.710   sel 238.41
+  reach[random] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.000   0.000   sel   0.28
+       occupation    0.000   0.000   sel   2.03
+
+=== block 24 (d=18944) ranks per fold: [{'nationality': 4, 'occupation': 3}, {'nationality': 2, 'occupation': 4}]  [held-out items (2-fold mean)]
+  own-subspace energy held-out vs in-sample (a large gap = the subspace is fitting noise): nationality 0.340/0.924, occupation 0.789/0.932
+  cross-energy r->s = share of r's readout inside s's subspace (chance in brackets):
+      nationality            -- 0.005[0.000]
+       occupation  0.004[0.000]           --
+  shared subspace (k=3) energy: nationality 0.212, occupation 0.622
+  reach[readout] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.340   0.004   sel  96.82
+       occupation    0.005   0.789   sel 155.33
+  reach[isolated] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.338   0.001   sel 339.24
+       occupation    0.004   0.785   sel 184.23
+  reach[random] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.000   0.000   sel   1.91
+       occupation    0.000   0.000   sel   1.66
+
+=== block 25 (d=18944) ranks per fold: [{'nationality': 4, 'occupation': 3}, {'nationality': 2, 'occupation': 3}]  [held-out items (2-fold mean)]
+  own-subspace energy held-out vs in-sample (a large gap = the subspace is fitting noise): nationality 0.379/0.901, occupation 0.822/0.920
+  cross-energy r->s = share of r's readout inside s's subspace (chance in brackets):
+      nationality            -- 0.005[0.000]
+       occupation  0.004[0.000]           --
+  shared subspace (k=3) energy: nationality 0.143, occupation 0.636
+  reach[readout] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.379   0.004   sel 102.90
+       occupation    0.005   0.822   sel 165.50
+  reach[isolated] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.376   0.001   sel 725.87
+       occupation    0.004   0.816   sel 208.99
+  reach[random] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.000   0.000   sel   0.59
+       occupation    0.000   0.000   sel   1.26
+
+=== block 26 (d=18944) ranks per fold: [{'nationality': 3, 'occupation': 3}, {'nationality': 2, 'occupation': 3}]  [held-out items (2-fold mean)]
+  own-subspace energy held-out vs in-sample (a large gap = the subspace is fitting noise): nationality 0.434/0.923, occupation 0.859/0.936
+  cross-energy r->s = share of r's readout inside s's subspace (chance in brackets):
+      nationality            -- 0.020[0.000]
+       occupation  0.019[0.000]           --
+  shared subspace (k=3) energy: nationality 0.301, occupation 0.651
+  reach[readout] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.434   0.019   sel  23.37
+       occupation    0.020   0.859   sel  42.17
+  reach[isolated] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.414   0.004   sel 100.29
+       occupation    0.013   0.833   sel  62.51
+  reach[random] (row = edited target, col = readout touched) / selectivity:
+      nationality    0.000   0.000   sel   1.36
+       occupation    0.000   0.000   sel   1.31
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:00<07:27,  1.63it/s]Loading weights:   0%|          | 2/729 [00:01<07:48,  1.55it/s]Loading weights:   1%|          | 5/729 [00:01<02:42,  4.46it/s]Loading weights:   1%|          | 9/729 [00:01<01:18,  9.13it/s]Loading weights:   2%|▏         | 16/729 [00:01<00:38, 18.30it/s]Loading weights:   3%|▎         | 20/729 [00:01<00:35, 19.81it/s]Loading weights:   4%|▍         | 28/729 [00:01<00:23, 29.68it/s]Loading weights:   5%|▍         | 33/729 [00:02<00:23, 29.64it/s]Loading weights:   5%|▌         | 40/729 [00:02<00:18, 36.42it/s]Loading weights:   6%|▌         | 45/729 [00:02<00:20, 34.08it/s]Loading weights:   7%|▋         | 52/729 [00:02<00:16, 40.08it/s]Loading weights:   8%|▊         | 57/729 [00:02<00:18, 35.81it/s]Loading weights:   9%|▉         | 64/729 [00:02<00:16, 41.38it/s]Loading weights:   9%|▉         | 69/729 [00:03<00:17, 37.02it/s]Loading weights:  10%|█         | 76/729 [00:03<00:15, 42.73it/s]Loading weights:  11%|█         | 81/729 [00:03<00:16, 38.43it/s]Loading weights:  12%|█▏        | 87/729 [00:03<00:15, 41.78it/s]Loading weights:  13%|█▎        | 92/729 [00:03<00:16, 38.04it/s]Loading weights:  14%|█▎        | 100/729 [00:03<00:13, 45.69it/s]Loading weights:  14%|█▍        | 105/729 [00:03<00:15, 40.55it/s]Loading weights:  15%|█▌        | 112/729 [00:03<00:13, 45.77it/s]Loading weights:  16%|█▌        | 117/729 [00:04<00:15, 40.63it/s]Loading weights:  17%|█▋        | 124/729 [00:04<00:16, 36.86it/s]Loading weights:  18%|█▊        | 130/729 [00:04<00:14, 40.84it/s]Loading weights:  19%|█▊        | 135/729 [00:04<00:14, 42.21it/s]Loading weights:  19%|█▉        | 140/729 [00:04<00:15, 37.54it/s]Loading weights:  20%|██        | 148/729 [00:04<00:13, 44.43it/s]Loading weights:  21%|██        | 153/729 [00:05<00:14, 38.95it/s]Loading weights:  22%|██▏       | 160/729 [00:05<00:12, 43.78it/s]Loading weights:  23%|██▎       | 165/729 [00:05<00:15, 37.16it/s]Loading weights:  24%|██▎       | 172/729 [00:05<00:13, 41.22it/s]Loading weights:  24%|██▍       | 177/729 [00:05<00:14, 37.03it/s]Loading weights:  25%|██▌       | 184/729 [00:05<00:15, 36.00it/s]Loading weights:  26%|██▌       | 190/729 [00:05<00:13, 40.49it/s]Loading weights:  27%|██▋       | 195/729 [00:06<00:12, 41.87it/s]Loading weights:  27%|██▋       | 200/729 [00:06<00:14, 36.11it/s]Loading weights:  29%|██▊       | 208/729 [00:06<00:12, 43.38it/s]Loading weights:  29%|██▉       | 213/729 [00:06<00:13, 38.29it/s]Loading weights:  30%|███       | 220/729 [00:06<00:11, 43.09it/s]Loading weights:  31%|███       | 225/729 [00:06<00:13, 36.77it/s]Loading weights:  32%|███▏      | 232/729 [00:07<00:11, 42.10it/s]Loading weights:  33%|███▎      | 237/729 [00:07<00:13, 37.53it/s]Loading weights:  33%|███▎      | 244/729 [00:07<00:11, 43.06it/s]Loading weights:  34%|███▍      | 249/729 [00:07<00:12, 38.34it/s]Loading weights:  35%|███▌      | 256/729 [00:07<00:10, 43.47it/s]Loading weights:  36%|███▌      | 261/729 [00:07<00:12, 38.95it/s]Loading weights:  37%|███▋      | 268/729 [00:07<00:10, 44.47it/s]Loading weights:  37%|███▋      | 273/729 [00:08<00:11, 39.80it/s]Loading weights:  38%|███▊      | 280/729 [00:08<00:09, 45.08it/s]Loading weights:  39%|███▉      | 285/729 [00:08<00:11, 38.26it/s]Loading weights:  40%|████      | 293/729 [00:08<00:10, 40.10it/s]Loading weights:  41%|████      | 298/729 [00:08<00:10, 40.75it/s]Loading weights:  42%|████▏     | 303/729 [00:08<00:10, 42.57it/s]Loading weights:  42%|████▏     | 308/729 [00:08<00:10, 38.60it/s]Loading weights:  43%|████▎     | 316/729 [00:09<00:12, 33.77it/s]Loading weights:  45%|████▍     | 328/729 [00:09<00:08, 48.22it/s]Loading weights:  46%|████▌     | 334/729 [00:09<00:09, 43.73it/s]Loading weights:  52%|█████▏    | 378/729 [00:09<00:02, 122.55it/s]Loading weights:  59%|█████▊    | 427/729 [00:09<00:01, 203.32it/s]Loading weights:  65%|██████▌   | 477/729 [00:09<00:00, 272.26it/s]Loading weights:  72%|███████▏  | 527/729 [00:09<00:00, 323.35it/s]Loading weights:  79%|███████▉  | 577/729 [00:10<00:00, 366.76it/s]Loading weights:  86%|████████▌ | 625/729 [00:10<00:00, 397.38it/s]Loading weights:  93%|█████████▎| 676/729 [00:10<00:00, 428.75it/s]Loading weights:  99%|█████████▉| 722/729 [00:10<00:00, 436.23it/s]Loading weights: 100%|██████████| 729/729 [00:10<00:00, 70.27it/s] 
+  [nationality] transform gate: M=0 == clean (exact); M=I == full on 100% of rows
+  [nationality] 16 rows
+  [nationality] 18 rows
+  [nationality] 34 rows
+  [nationality] 36 rows
+  [nationality] 52 rows
+  [nationality] 54 rows
+  [nationality] 64 rows
+  [occupation] transform gate: M=0 == clean (exact); M=I == full on 100% of rows
+  [occupation] 16 rows
+  [occupation] 18 rows
+  [occupation] 34 rows
+  [occupation] 36 rows
+  [occupation] 42 rows
+  [occupation] 57 rows
+
+=== target nationality ===
+      arm   cause     iso   final   iso by queried
+    clean    0.0%   77.8%   38.9%   birth_year 67%, native_language 67%, occupation 100%
+     full   55.6%   21.9%   38.7%   birth_year 0%, native_language 6%, occupation 60%
+  readout    0.0%   75.9%   38.0%   birth_year 61%, native_language 67%, occupation 100%
+ isolated    0.0%   77.8%   38.9%   birth_year 67%, native_language 67%, occupation 100%
+   random    0.0%   77.8%   38.9%   birth_year 67%, native_language 67%, occupation 100%
+
+=== target occupation ===
+      arm   cause     iso   final   iso by queried
+    clean    0.0%   66.7%   33.3%   birth_year 0%, nationality 100%, native_language 100%
+     full   20.0%    0.0%   10.0%   birth_year 0%, nationality 0%, native_language 0%
+  readout    0.0%   66.7%   33.3%   birth_year 0%, nationality 100%, native_language 100%
+ isolated    0.0%   66.7%   33.3%   birth_year 0%, nationality 100%, native_language 100%
+   random    0.0%   66.7%   33.3%   birth_year 0%, nationality 100%, native_language 100%
+
+Score each arm with VADE's own scorer (the number of record):
+  python ../VADE/eval/score.py --entity celebrities --attribute all --predictions results/review_gpu/smoke/x18/clean.jsonl
+  python ../VADE/eval/score.py --entity celebrities --attribute all --predictions results/review_gpu/smoke/x18/full.jsonl
+  python ../VADE/eval/score.py --entity celebrities --attribute all --predictions results/review_gpu/smoke/x18/readout.jsonl
+  python ../VADE/eval/score.py --entity celebrities --attribute all --predictions results/review_gpu/smoke/x18/isolated.jsonl
+  python ../VADE/eval/score.py --entity celebrities --attribute all --predictions results/review_gpu/smoke/x18/random.jsonl

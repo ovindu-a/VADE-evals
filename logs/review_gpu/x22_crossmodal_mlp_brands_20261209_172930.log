@@ -1,0 +1,122 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[text_entity_contrast] brands: phases=['crossmodal']; 128 pairs x 3 attributes
+  example text prompt: 'For the brand named, country means the country where its company is headquartered, in its short common form; year means the year its company was founded, digits only; industry means its sector, exactly one of: Automotive, Technology, Electronics, Media & Entertainment, Gaming, Financial Services, Retail, Food & Beverage, Fashion, Energy, Healthcare & Pharmaceuticals, Travel & Hospitality. Give only the requested value. The brand is 20th Century Studios. Report the country of this brand.'
+  golds: the model's own clean answers, kept where image and text runs agree to the divergence token
+  crossmodal: 128 countries x 3 attributes per condition for the representation part; movers 21.1,21.5,22.13,22.15,22.17,22.19,23.3,23.4,23.6,23.17
+Loading weights:   0%|          | 0/729 [00:00<?, ?it/s]Loading weights:   0%|          | 1/729 [00:01<15:13,  1.25s/it]Loading weights:   1%|          | 5/729 [00:01<02:40,  4.52it/s]Loading weights:   1%|▏         | 10/729 [00:01<01:11, 10.00it/s]Loading weights:   2%|▏         | 17/729 [00:01<00:42, 16.87it/s]Loading weights:   3%|▎         | 23/729 [00:01<00:29, 23.70it/s]Loading weights:   4%|▍         | 28/729 [00:01<00:24, 28.50it/s]Loading weights:   5%|▍         | 33/729 [00:02<00:23, 29.20it/s]Loading weights:   5%|▌         | 40/729 [00:02<00:19, 34.98it/s]Loading weights:   6%|▌         | 45/729 [00:02<00:20, 33.19it/s]Loading weights:   7%|▋         | 52/729 [00:02<00:17, 39.79it/s]Loading weights:   8%|▊         | 57/729 [00:02<00:18, 35.49it/s]Loading weights:   9%|▉         | 64/729 [00:02<00:21, 31.32it/s]Loading weights:  10%|█         | 76/729 [00:03<00:14, 46.06it/s]Loading weights:  11%|█         | 82/729 [00:03<00:15, 42.06it/s]Loading weights:  12%|█▏        | 88/729 [00:03<00:14, 45.50it/s]Loading weights:  13%|█▎        | 94/729 [00:03<00:15, 41.54it/s]Loading weights:  14%|█▍        | 101/729 [00:03<00:15, 40.83it/s]Loading weights:  15%|█▍        | 106/729 [00:03<00:14, 42.72it/s]Loading weights:  16%|█▌        | 113/729 [00:04<00:17, 34.97it/s]Loading weights:  17%|█▋        | 124/729 [00:04<00:16, 36.84it/s]Loading weights:  19%|█▊        | 136/729 [00:04<00:11, 49.59it/s]Loading weights:  19%|█▉        | 142/729 [00:04<00:13, 44.95it/s]Loading weights:  20%|██        | 149/729 [00:04<00:13, 43.27it/s]Loading weights:  21%|██        | 154/729 [00:04<00:12, 44.51it/s]Loading weights:  22%|██▏       | 161/729 [00:05<00:13, 41.92it/s]Loading weights:  23%|██▎       | 168/729 [00:05<00:12, 46.44it/s]Loading weights:  24%|██▍       | 174/729 [00:05<00:15, 36.77it/s]Loading weights:  25%|██▌       | 184/729 [00:05<00:11, 47.44it/s]Loading weights:  26%|██▌       | 190/729 [00:05<00:12, 43.05it/s]Loading weights:  27%|██▋       | 196/729 [00:05<00:11, 46.47it/s]Loading weights:  28%|██▊       | 202/729 [00:06<00:12, 42.10it/s]Loading weights:  29%|██▊       | 209/729 [00:06<00:12, 40.90it/s]Loading weights:  30%|██▉       | 216/729 [00:06<00:11, 45.69it/s]Loading weights:  30%|███       | 221/729 [00:06<00:12, 40.87it/s]Loading weights:  31%|███       | 227/729 [00:06<00:11, 45.02it/s]Loading weights:  32%|███▏      | 233/729 [00:06<00:12, 41.12it/s]Loading weights:  33%|███▎      | 240/729 [00:06<00:10, 46.30it/s]Loading weights:  34%|███▎      | 245/729 [00:07<00:11, 41.07it/s]Loading weights:  35%|███▍      | 252/729 [00:07<00:10, 46.27it/s]Loading weights:  35%|███▌      | 257/729 [00:07<00:11, 40.94it/s]Loading weights:  36%|███▌      | 263/729 [00:07<00:10, 43.83it/s]Loading weights:  37%|███▋      | 269/729 [00:07<00:12, 35.62it/s]Loading weights:  38%|███▊      | 280/729 [00:07<00:10, 41.83it/s]Loading weights:  39%|███▉      | 286/729 [00:07<00:09, 45.23it/s]Loading weights:  40%|████      | 292/729 [00:08<00:09, 46.84it/s]Loading weights:  41%|████      | 297/729 [00:08<00:10, 40.77it/s]Loading weights:  42%|████▏     | 304/729 [00:08<00:09, 44.79it/s]Loading weights:  42%|████▏     | 309/729 [00:08<00:10, 39.77it/s]Loading weights:  43%|████▎     | 316/729 [00:08<00:09, 42.07it/s]Loading weights:  44%|████▍     | 321/729 [00:08<00:10, 38.22it/s]Loading weights:  45%|████▍     | 328/729 [00:09<00:09, 43.63it/s]Loading weights:  46%|████▌     | 333/729 [00:09<00:10, 39.37it/s]Loading weights:  51%|█████     | 369/729 [00:09<00:03, 110.93it/s]Loading weights:  57%|█████▋    | 415/729 [00:09<00:01, 194.46it/s]Loading weights:  63%|██████▎   | 457/729 [00:09<00:01, 250.82it/s]Loading weights:  69%|██████▉   | 503/729 [00:09<00:00, 305.75it/s]Loading weights:  75%|███████▌  | 549/729 [00:09<00:00, 345.74it/s]Loading weights:  82%|████████▏ | 595/729 [00:09<00:00, 373.15it/s]Loading weights:  87%|████████▋ | 637/729 [00:09<00:00, 385.30it/s]Loading weights:  94%|█████████▍| 685/729 [00:09<00:00, 412.13it/s]Loading weights: 100%|█████████▉| 728/729 [00:10<00:00, 380.65it/s]Loading weights: 100%|██████████| 729/729 [00:10<00:00, 72.09it/s] 
+  181 pair rows (dropped: {'no_label': 4, 'same_label': 50, 'model_wrong': 120, 'no_divergence': 0, 'modality_mismatch': 29})
+  crossmodal/capture 1
+  crossmodal/capture 2
+  crossmodal/capture 3
+  crossmodal/capture 4
+  crossmodal/capture 5
+  crossmodal/capture 6
+
+CROSSMODAL representation: n=384 rows, chance top-1 0.8%
+  site                    top1 ctr  top1 ridge i>t  same-diff cos
+  resid@0                    0.0%            0.0%          0.000
+  resid@1                    8.6%            7.3%          0.125
+  resid@2                    9.4%            4.9%          0.088
+  resid@3                   18.5%           13.8%          0.153
+  resid@4                    5.7%            7.3%          0.102
+  resid@5                    6.0%            9.1%          0.096
+  resid@6                    7.3%            8.6%          0.087
+  resid@7                    8.3%            7.3%          0.089
+  resid@8                    8.3%           11.7%          0.094
+  resid@9                   14.6%           15.9%          0.121
+  resid@10                  21.6%           24.2%          0.151
+  resid@11                  19.5%           21.4%          0.146
+  resid@12                  16.9%           20.1%          0.133
+  resid@13                  15.4%           21.6%          0.121
+  resid@14                  18.0%           20.6%          0.124
+  resid@15                  14.3%           21.9%          0.118
+  resid@16                  10.7%           24.7%          0.113
+  resid@17                  10.7%           28.9%          0.116
+  resid@18                  24.0%           36.2%          0.190
+  resid@19                  31.2%           48.2%          0.239
+  resid@20                  71.6%           65.9%          0.433
+  resid@21                  67.2%           60.9%          0.464
+  resid@22                  77.3%           70.1%          0.558
+  resid@23                  88.5%           79.4%          0.699
+  resid@24                  89.6%           78.4%          0.751
+  resid@25                  87.2%           75.0%          0.761
+  resid@26                  87.0%           72.9%          0.760
+  resid@27                  89.1%           72.4%          0.753
+  entity@0                  20.3%            7.0%          0.024
+  entity@1                  65.6%           14.1%          0.155
+  entity@2                  69.5%           20.3%          0.227
+  entity@3                  69.5%           18.8%          0.307
+  entity@4                  75.0%           21.1%          0.381
+  entity@5                  78.9%           25.0%          0.405
+  entity@6                  79.7%           27.3%          0.418
+  entity@7                  78.9%           31.2%          0.414
+  entity@8                  81.2%           43.0%          0.451
+  entity@9                  80.5%           43.0%          0.447
+  entity@10                 81.2%           46.9%          0.479
+  entity@11                 79.7%           46.9%          0.471
+  entity@12                 78.9%           50.0%          0.461
+  entity@13                 77.3%           46.1%          0.458
+  entity@14                 78.9%           45.3%          0.438
+  entity@15                 77.3%           43.0%          0.428
+  entity@16                 77.3%           43.8%          0.412
+  entity@17                 77.3%           43.8%          0.403
+  entity@18                 75.8%           40.6%          0.396
+  entity@19                 75.0%           42.2%          0.402
+  entity@20                 76.6%           40.6%          0.395
+  entity@21                 76.6%           39.8%          0.393
+  entity@22                 77.3%           35.2%          0.395
+  entity@23                 77.3%           39.1%          0.389
+  entity@24                 83.6%           43.8%          0.421
+  entity@25                 82.0%           40.6%          0.411
+  entity@26                 82.0%           41.4%          0.389
+  entity@27                 76.6%           35.9%          0.365
+  movers (concat z)         96.6%           93.0%          0.796
+  movers (joint write)      96.9%           95.8%          0.865
+  head 21.1                 57.8%           58.3%          0.582
+  head 21.5                 64.8%           67.2%          0.613
+  head 22.13                81.0%           51.3%          0.646
+  head 22.15                95.8%           91.9%          0.892
+  head 22.17                88.0%           75.5%          0.810
+  head 22.19                87.8%           84.1%          0.802
+  head 23.3                 94.3%           90.4%          0.860
+  head 23.4                 94.5%           88.3%          0.802
+  head 23.6                 94.5%           87.2%          0.802
+  head 23.17                92.2%           78.9%          0.779
+  crossmodal/install 1/8
+  crossmodal/install 2/8
+  crossmodal/install 3/8
+  crossmodal/install 4/8
+  crossmodal/install 5/8
+  crossmodal/install 6/8
+  crossmodal/install 7/8
+  crossmodal/install 8/8
+
+CROSSMODAL install into the image condition (donor = cross/same condition), n=175 eligible
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                          175     0.0%         0%-2% 100.0%   0.0%    -8.31    0.00
+  source_clean                                   175   100.0%      98%-100%   0.0%   0.0%     8.44    1.00
+  install:movers<-same                           175    50.9%       44%-58%  43.4%   5.7%    -1.07    0.43
+  install:random10<-same                         175     0.0%         0%-2%  99.4%   0.6%    -8.22    0.01
+  install:movers<-cross                          175    49.7%       42%-57%  43.4%   6.9%    -0.70    0.45
+  install:random10<-cross                        175     0.0%         0%-2% 100.0%   0.0%    -8.24    0.00
+  install:movers<-cross:normmatch                175    49.7%       42%-57%  44.0%   6.3%    -0.88    0.44
+  install:movers<-cross:self                     175     0.0%         0%-2% 100.0%   0.0%    -8.42   -0.01
+  install:mlp23-26<-same                         175    68.6%       61%-75%  30.9%   0.6%     1.79    0.60
+  install:mlp23-26<-cross                        175    71.4%       64%-78%  28.6%   0.0%     2.60    0.65
+  install:mlp23-26<-cross:self                   175     0.0%         0%-2%  98.3%   1.7%    -8.74   -0.03
+
+CROSSMODAL install into the text condition (donor = cross/same condition), n=181 eligible
+  arm                                              n  transfer        95% CI    base   other   meanLD  normLD
+  clean                                          181     0.0%         0%-2% 100.0%   0.0%    -8.05    0.00
+  source_clean                                   181   100.0%      98%-100%   0.0%   0.0%     8.23    1.00
+  install:movers<-cross                          181    49.7%       43%-57%  42.5%   7.7%    -0.39    0.47
+  install:random10<-cross                        181     0.0%         0%-2% 100.0%   0.0%    -8.00    0.00
+  install:movers<-cross:normmatch                181    49.7%       43%-57%  42.5%   7.7%    -0.36    0.47
+  install:movers<-cross:self                     181     0.0%         0%-2% 100.0%   0.0%    -7.97    0.00
+  install:movers<-same                           181    48.6%       41%-56%  40.9%  10.5%     0.01    0.50
+  install:random10<-same                         181     0.0%         0%-2% 100.0%   0.0%    -7.99    0.00
+  install:mlp23-26<-cross                        181    80.7%       74%-86%  13.8%   5.5%     2.54    0.65
+  install:mlp23-26<-cross:self                   181     0.0%         0%-2%  99.4%   0.6%    -7.56    0.03
+  install:mlp23-26<-same                         181    86.2%       80%-90%  12.2%   1.7%     3.33    0.70
+
+wrote results/review_gpu/x22_crossmodal_mlp/brands/summary.json
